@@ -1,0 +1,373 @@
+{
+ "id": "attendance",
+ "package": "com.roidnet.attendance",
+ "nameEn": "Attendance Tracker: Teacher",
+ "nameAr": "سجل الحضور للمعلم",
+ "shortNameEn": "Attendance",
+ "taglineEn": "Daily attendance per class, with the rate and the record",
+ "taglineAr": "حضور يومي لكل صف، مع النسبة والسجل",
+ "descriptionEn": "A teacher's attendance register: present, absent, late and excused per student and class, an attendance rate per student, and a CSV or PDF for the office. Offline, no account, Arabic and English.",
+ "readmeEn": "Records one line per student per day, counts the rate per student and per class, and exports the register the way a school office asks for it. Built for the teacher who keeps attendance on paper today: no student accounts, no server, no analytics.",
+ "motif": "rows",
+ "homeVariant": "grid",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#F3F6F2",
+  "ink": "#16211A",
+  "primary": "#2F6B45",
+  "accent": "#D08A2C"
+ },
+ "record": {
+  "oneEn": "Attendance line",
+  "oneAr": "سطر حضور",
+  "manyEn": "Attendance lines",
+  "manyAr": "أسطر الحضور",
+  "titleField": "student",
+  "amountField": "minutesLate",
+  "dateField": "date",
+  "groupField": "class",
+  "doneField": "notified",
+  "badgeField": "status"
+ },
+ "fields": [
+  {
+   "id": "student",
+   "type": "text",
+   "labelEn": "Student",
+   "labelAr": "الطالب",
+   "required": true,
+   "hintEn": "Name on the register",
+   "hintAr": "الاسم في السجل"
+  },
+  {
+   "id": "class",
+   "type": "text",
+   "labelEn": "Class",
+   "labelAr": "الصف",
+   "required": true,
+   "hintEn": "Grade 8B",
+   "hintAr": "الصف الثامن ب"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date",
+   "labelAr": "التاريخ",
+   "required": true
+  },
+  {
+   "id": "status",
+   "type": "choice",
+   "labelEn": "Status",
+   "labelAr": "الحالة",
+   "options": [
+    {
+     "id": "present",
+     "en": "Present",
+     "ar": "حاضر"
+    },
+    {
+     "id": "absent",
+     "en": "Absent",
+     "ar": "غائب"
+    },
+    {
+     "id": "late",
+     "en": "Late",
+     "ar": "متأخر"
+    },
+    {
+     "id": "excused",
+     "en": "Excused",
+     "ar": "بعذر"
+    }
+   ]
+  },
+  {
+   "id": "minutesLate",
+   "type": "number",
+   "labelEn": "Minutes late",
+   "labelAr": "دقائق التأخير"
+  },
+  {
+   "id": "reason",
+   "type": "text",
+   "labelEn": "Reason",
+   "labelAr": "السبب",
+   "hintEn": "Only what you were told",
+   "hintAr": "فقط ما أُخبرت به"
+  },
+  {
+   "id": "notified",
+   "type": "bool",
+   "labelEn": "Guardian notified",
+   "labelAr": "أُبلغ ولي الأمر"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Note",
+   "labelAr": "ملاحظة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "rate",
+   "titleEn": "Attendance rate",
+   "titleAr": "نسبة الحضور",
+   "bodyEn": "Sessions attended out of sessions held, as a percentage.",
+   "bodyAr": "الجلسات التي حضرها الطالب من الجلسات المنعقدة، كنسبة مئوية.",
+   "inputs": [
+    {
+     "id": "attended",
+     "labelEn": "Attended",
+     "labelAr": "حضر",
+     "type": "number"
+    },
+    {
+     "id": "held",
+     "labelEn": "Sessions held",
+     "labelAr": "جلسات منعقدة",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Rate",
+   "resultLabelAr": "النسبة",
+   "unit": "number",
+   "noteEn": "Count a late arrival as attended, and record the minutes separately.",
+   "noteAr": "احسب المتأخر حاضراً، وسجّل الدقائق منفصلة."
+  },
+  {
+   "id": "allowed",
+   "titleEn": "Absences allowed",
+   "titleAr": "الغياب المسموح",
+   "bodyEn": "The number of sessions a student can miss before falling under the required rate.",
+   "bodyAr": "عدد الجلسات التي يمكن للطالب غيابها قبل النزول تحت النسبة المطلوبة.",
+   "inputs": [
+    {
+     "id": "held",
+     "labelEn": "Sessions held",
+     "labelAr": "جلسات منعقدة",
+     "type": "number"
+    },
+    {
+     "id": "missing",
+     "labelEn": "Allowed absence %",
+     "labelAr": "نسبة الغياب المسموحة %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Sessions",
+   "resultLabelAr": "جلسات",
+   "unit": "number",
+   "noteEn": "School policy sets the percentage, not this app.",
+   "noteAr": "سياسة المدرسة تحدد النسبة، لا هذا التطبيق."
+  },
+  {
+   "id": "late",
+   "titleEn": "Total late minutes",
+   "titleAr": "مجموع دقائق التأخير",
+   "bodyEn": "Late minutes added up over a term.",
+   "bodyAr": "دقائق التأخير مجموعها على مدى فصل دراسي.",
+   "inputs": [
+    {
+     "id": "a",
+     "labelEn": "Minutes",
+     "labelAr": "الدقائق",
+     "type": "number"
+    },
+    {
+     "id": "b",
+     "labelEn": "More minutes",
+     "labelAr": "دقائق أخرى",
+     "type": "number"
+    }
+   ],
+   "formula": "sum",
+   "resultLabelEn": "Total",
+   "resultLabelAr": "المجموع",
+   "unit": "number",
+   "noteEn": "Punctuality is a separate record from attendance; keep both.",
+   "noteAr": "الانتظام سجل منفصل عن الحضور؛ احفظ الاثنين."
+  },
+  {
+   "id": "missed",
+   "titleEn": "Sessions missed",
+   "titleAr": "جلسات فائتة",
+   "bodyEn": "Weeks times sessions per week, to see how much a student has missed.",
+   "bodyAr": "الأسابيع مضروبة في الجلسات الأسبوعية لمعرفة ما فاته الطالب.",
+   "inputs": [
+    {
+     "id": "weeks",
+     "labelEn": "Weeks",
+     "labelAr": "الأسابيع",
+     "type": "number"
+    },
+    {
+     "id": "perweek",
+     "labelEn": "Sessions a week",
+     "labelAr": "جلسات أسبوعياً",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Sessions",
+   "resultLabelAr": "جلسات",
+   "unit": "number",
+   "noteEn": "A missed session is not a missed lesson; a double period is two.",
+   "noteAr": "الجلسة ليست الحصة؛ الحصة المزدوجة جلستان."
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "daily",
+    "titleEn": "The daily register",
+    "titleAr": "السجل اليومي",
+    "subtitleEn": "Five minutes that decides a term",
+    "subtitleAr": "خمس دقائق تحدد فصلاً",
+    "items": [
+     {
+      "id": "take",
+      "titleEn": "Take it at the start, not the end",
+      "titleAr": "خذه في البداية لا في النهاية",
+      "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
+      "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Take the register in the first five minutes",
+        "ar": "خذ السجل في الدقائق الخمس الأولى"
+       }
+      ]
+     },
+     {
+      "id": "pattern",
+      "titleEn": "Look for the pattern, not the day",
+      "titleAr": "ابحث عن النمط لا عن اليوم",
+      "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
+      "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Read one student's absences by weekday",
+        "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "policy",
+    "titleEn": "Policy and fairness",
+    "titleAr": "السياسة والعدالة",
+    "subtitleEn": "What the school requires, and what you record",
+    "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
+    "items": [
+     {
+      "id": "threshold",
+      "titleEn": "Know the threshold",
+      "titleAr": "اعرف الحد",
+      "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
+      "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write down the school's threshold",
+        "ar": "اكتب نسبة مدرستك"
+       }
+      ]
+     },
+     {
+      "id": "excused",
+      "titleEn": "Excused is not absent",
+      "titleAr": "بعذر ليس غياباً",
+      "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
+      "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Keep excused in its own status",
+        "ar": "أبقِ بعذر حالة مستقلة"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "records",
+    "titleEn": "Records and privacy",
+    "titleAr": "السجلات والخصوصية",
+    "subtitleEn": "Attendance data about children",
+    "subtitleAr": "بيانات حضور عن أطفال",
+    "items": [
+     {
+      "id": "local",
+      "titleEn": "On this device only",
+      "titleAr": "على هذا الجهاز فقط",
+      "bodyEn": "Names and absences stay on this phone. No account, no sync, no server. Export the register each week to where the school keeps records, then treat the phone as a draft.",
+      "bodyAr": "الأسماء والغياب تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر السجل أسبوعياً إلى حيث تحفظ المدرسة سجلاتها، واعتبر الهاتف مسودة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export weekly to the school record",
+        "ar": "صدّر أسبوعياً إلى سجل المدرسة"
+       }
+      ]
+     },
+     {
+      "id": "minimum",
+      "titleEn": "Record no more than you need",
+      "titleAr": "لا تسجل أكثر مما تحتاج",
+      "bodyEn": "A reason field is for what you were told, not for your opinion of the family. Keep health details out of it; they belong in the school's confidential file, not a free-text box.",
+      "bodyAr": "حقل السبب لما أُخبرت به، لا لرأيك في الأسرة. أبقِ التفاصيل الصحية خارجه؛ مكانها الملف السري في المدرسة لا مربع نص حر.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Keep health notes out of the register",
+        "ar": "أبقِ الملاحظات الصحية خارج السجل"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signature": "registergrid",
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Register",
+   "labelAr": "السجل",
+   "icon": "checklist"
+  },
+  {
+   "id": "records",
+   "labelEn": "Students",
+   "labelAr": "الطلاب",
+   "icon": "people"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Export",
+   "labelAr": "تصدير",
+   "icon": "export"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ],
+ "strings": {
+  "homeUpcoming": {
+   "en": "Today's register",
+   "ar": "سجل اليوم"
+  }
+ }
+}

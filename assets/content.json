@@ -1,0 +1,115 @@
+{
+ "chapters": [
+  {
+   "id": "daily",
+   "titleEn": "The daily register",
+   "titleAr": "السجل اليومي",
+   "subtitleEn": "Five minutes that decides a term",
+   "subtitleAr": "خمس دقائق تحدد فصلاً",
+   "items": [
+    {
+     "id": "take",
+     "titleEn": "Take it at the start, not the end",
+     "titleAr": "خذه في البداية لا في النهاية",
+     "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
+     "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Take the register in the first five minutes",
+       "ar": "خذ السجل في الدقائق الخمس الأولى"
+      }
+     ]
+    },
+    {
+     "id": "pattern",
+     "titleEn": "Look for the pattern, not the day",
+     "titleAr": "ابحث عن النمط لا عن اليوم",
+     "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
+     "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Read one student's absences by weekday",
+       "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "titleEn": "Policy and fairness",
+   "titleAr": "السياسة والعدالة",
+   "subtitleEn": "What the school requires, and what you record",
+   "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
+   "items": [
+    {
+     "id": "threshold",
+     "titleEn": "Know the threshold",
+     "titleAr": "اعرف الحد",
+     "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
+     "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write down the school's threshold",
+       "ar": "اكتب نسبة مدرستك"
+      }
+     ]
+    },
+    {
+     "id": "excused",
+     "titleEn": "Excused is not absent",
+     "titleAr": "بعذر ليس غياباً",
+     "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
+     "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Keep excused in its own status",
+       "ar": "أبقِ بعذر حالة مستقلة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "titleEn": "Records and privacy",
+   "titleAr": "السجلات والخصوصية",
+   "subtitleEn": "Attendance data about children",
+   "subtitleAr": "بيانات حضور عن أطفال",
+   "items": [
+    {
+     "id": "local",
+     "titleEn": "On this device only",
+     "titleAr": "على هذا الجهاز فقط",
+     "bodyEn": "Names and absences stay on this phone. No account, no sync, no server. Export the register each week to where the school keeps records, then treat the phone as a draft.",
+     "bodyAr": "الأسماء والغياب تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر السجل أسبوعياً إلى حيث تحفظ المدرسة سجلاتها، واعتبر الهاتف مسودة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Export weekly to the school record",
+       "ar": "صدّر أسبوعياً إلى سجل المدرسة"
+      }
+     ]
+    },
+    {
+     "id": "minimum",
+     "titleEn": "Record no more than you need",
+     "titleAr": "لا تسجل أكثر مما تحتاج",
+     "bodyEn": "A reason field is for what you were told, not for your opinion of the family. Keep health details out of it; they belong in the school's confidential file, not a free-text box.",
+     "bodyAr": "حقل السبب لما أُخبرت به، لا لرأيك في الأسرة. أبقِ التفاصيل الصحية خارجه؛ مكانها الملف السري في المدرسة لا مربع نص حر.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Keep health notes out of the register",
+       "ar": "أبقِ الملاحظات الصحية خارج السجل"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
