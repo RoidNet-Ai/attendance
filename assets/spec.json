@@ -369,5 +369,61 @@
    "en": "Today's register",
    "ar": "سجل اليوم"
   }
- }
+ },
+ "examples": [
+  {
+   "id": "1",
+   "student": "Ali Hassan",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "present",
+   "minutesLate": 0,
+   "notified": false
+  },
+  {
+   "id": "2",
+   "student": "Mariam Yusuf",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "late",
+   "minutesLate": 7,
+   "notified": true
+  },
+  {
+   "id": "3",
+   "student": "Omar Khalid",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "absent",
+   "minutesLate": 0,
+   "notified": true
+  },
+  {
+   "id": "4",
+   "student": "Layla Nasser",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "present",
+   "minutesLate": 0,
+   "notified": false
+  },
+  {
+   "id": "5",
+   "student": "Yousef Amin",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "excused",
+   "minutesLate": 0,
+   "notified": false
+  },
+  {
+   "id": "6",
+   "student": "Sara Idris",
+   "class": "Grade 8B",
+   "date": "2026-12-19",
+   "status": "present",
+   "minutesLate": 0,
+   "notified": false
+  }
+ ]
 }

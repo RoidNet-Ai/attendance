@@ -92,6 +92,9 @@ void main() {
     await tester.pumpWidget(RoidApp(controller: controller));
     await tester.pump(const Duration(milliseconds: 400));
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/signature.png'));
+    await tester.tap(find.text('Export').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/export.png'));
     debugDisableShadows = true;
   });
 }
