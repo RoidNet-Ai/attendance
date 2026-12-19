@@ -14,6 +14,10 @@ on:
     branches: ['**']
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
 jobs:
   tests-intact:
     runs-on: ubuntu-latest
