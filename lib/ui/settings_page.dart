@@ -189,7 +189,20 @@ class SettingsPage extends StatelessWidget {
         ],
       ),
     );
-    if (raw == null || raw.trim().isEmpty) return;
+    if (raw == null) return; // the dialog was dismissed, nothing to say
+    if (!context.mounted) return; // the screen went away while the dialog was open
+    if (raw.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            c.arabic
+                ? 'الصق نص النسخة الاحتياطية أولاً.'
+                : 'Paste the backup text first.',
+          ),
+        ),
+      );
+      return;
+    }
     final ok = await c.restoreJson(raw);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(

@@ -16,6 +16,9 @@ Future<void> showSeatClassSheet(BuildContext context) async {
   final names = TextEditingController();
   var layout = 0; // 0 rows, 1 pairs, 2 horseshoe
   var columns = 6;
+  // An empty box and a tap used to return in silence, which reads as a broken
+  // button. The sheet now says what is missing, in the field's own error line.
+  var emptyTap = false;
 
   await showModalBottomSheet<void>(
     context: context,
@@ -48,8 +51,16 @@ Future<void> showSeatClassSheet(BuildContext context) async {
               controller: names,
               maxLines: 5,
               minLines: 3,
+              onChanged: (_) {
+                if (emptyTap) setSheet(() => emptyTap = false);
+              },
               decoration: InputDecoration(
                 hintText: 'Ali Hassan\nMariam Yusuf\nOmar Khalid',
+                errorText: emptyTap
+                    ? (arabic
+                          ? 'الصق اسماً واحداً على الأقل.'
+                          : 'Paste at least one name.')
+                    : null,
                 border: const OutlineInputBorder(),
                 isDense: true,
               ),
@@ -103,7 +114,10 @@ Future<void> showSeatClassSheet(BuildContext context) async {
                           .map((e) => e.trim())
                           .where((e) => e.isNotEmpty)
                           .toList();
-                      if (list.isEmpty) return;
+                      if (list.isEmpty) {
+                        setSheet(() => emptyTap = true);
+                        return;
+                      }
                       final seated = _seat(
                         c,
                         names: list,

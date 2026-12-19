@@ -11,6 +11,7 @@ import 'package:attendance/core/theme.dart';
 import 'package:attendance/data/store.dart';
 import 'package:attendance/ui/settings_page.dart';
 import 'package:attendance/ui/tools_page.dart';
+import 'package:attendance/ui/record_editor.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
