@@ -27,7 +27,13 @@ FIELDS = [
     ('descriptionAr', FULL, 'full description'),
 ]
 
-FREE = re.compile(r'\bfree\b', re.IGNORECASE)
+# "free trial" is a subscription term, not a price claim on the app, so it is
+# allowed; a bare "free" is what both stores police.
+# A price in listing text goes stale the moment pricing changes, and it is the one
+# thing a store reviewer can hold against the listing. Describe plans, not numbers.
+PRICE = re.compile(r'(\d+[.,]\d{2}|\$\s?\d|£|€|\d+\s?(?:USD|EUR|TRY|SAR|AED))')
+
+FREE = re.compile(r'\bfree\b(?!\s+trials?\b)', re.IGNORECASE)
 
 
 def main() -> int:
@@ -48,6 +54,11 @@ def main() -> int:
             failures.append(
                 f'listing: {field} is {len(value)} characters, the {what} limit is {limit}: '
                 f'{value[:40]}...')
+        for match in PRICE.finditer(value):
+            start = max(0, match.start() - 30)
+            failures.append(
+                f'listing: {field} contains a price ({what}): '
+                f'...{value[start:match.end() + 20]}...')
         for match in FREE.finditer(value):
             start = max(0, match.start() - 30)
             failures.append(

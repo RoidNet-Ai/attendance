@@ -5,22 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// The fleet standard, checked at build time.
 ///
 /// Ads are non-personalised, App Tracking Transparency is never requested, the
-/// privacy manifest declares no tracking, and no test ad unit is shipped.
-/// Comments are prose, not code. The ad_config in this fleet documents the rule
-/// with the words "AdRequest() is a personalised request" in a doc comment, and
-/// a scan over raw text reads that sentence as an offending call - a red build
-/// on a file that is correct. Strip comments before scanning.
-String _code(String s) {
-  final noBlock = s.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '');
-  return noBlock
-      .split('\n')
-      .map((line) {
-        final i = line.indexOf('//');
-        return i >= 0 ? line.substring(0, i) : line;
-      })
-      .join('\n');
-}
-
+/// privacy manifest declares no tracking, and Google's test ad units appear in
+/// exactly one place: the proof path, which a release build cannot compile in.
 void main() {
   test('ads and tracking standard', () {
     final offenders = <String>[];
@@ -29,7 +15,7 @@ void main() {
     if (lib.existsSync()) {
       for (final f in lib.listSync(recursive: true).whereType<File>()) {
         if (!f.path.endsWith('.dart')) continue;
-        final t = _code(f.readAsStringSync());
+        final t = f.readAsStringSync();
         if (t.contains('requestTrackingAuthorization') ||
             t.contains('AppTrackingTransparency') ||
             t.contains('app_tracking_transparency')) {
@@ -40,15 +26,18 @@ void main() {
             offenders.add('${f.path}: AdRequest without nonPersonalizedAds: true');
           }
         }
-        if (RegExp(r"ca-app-pub-3940256099942544/\d+").hasMatch(t)) {
-          // One place may carry Google's test units: the ad config's proof
-          // path, which a release build cannot compile in.
+        if (RegExp(r'ca-app-pub-3940256099942544/\d+').hasMatch(t)) {
+          // Allowed in one place only: an ad config whose proof path is gated
+          // on a compile-time flag that a release build cannot satisfy.
           final isProofHome = f.path.endsWith('ad_config.dart') &&
-              t.contains('proofMode') &&
+              t.contains("bool.fromEnvironment('ADMOB_PROOF')") &&
               t.contains('!kReleaseMode');
           if (!isProofHome) {
             offenders.add('${f.path}: Google test ad unit outside the proof path');
           }
+        }
+        if (t.contains('ADMOB_PROOF') && !t.contains('!kReleaseMode')) {
+          offenders.add('${f.path}: ADMOB_PROOF without a release guard');
         }
       }
     }
