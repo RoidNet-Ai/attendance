@@ -69,7 +69,7 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  planner,lessons,rubric,grades,marking,objectives,standards,curriculum,homework,offline,arabic
+    EN  planner,lessons,rubric,register,attendance,grades,marking,objectives,standards,curriculum,offline
     AR  مخطط,دروس,تصحيح,أهداف,معايير,منهج,واجب,طلاب,دون,إنترنت,عربي
 
 ### Description

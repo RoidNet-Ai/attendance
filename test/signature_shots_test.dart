@@ -151,13 +151,6 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/signature.png'),
     );
-    await tester.tap(find.text('Export').last);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/export.png'),
-    );
     debugDisableShadows = true;
   });
 }

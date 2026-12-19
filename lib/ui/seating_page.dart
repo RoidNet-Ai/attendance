@@ -100,6 +100,17 @@ class SeatingPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           FloatingActionButton.small(
+            heroTag: 'add-student',
+            tooltip: arabic ? 'أضف طالباً' : 'Add a student',
+            onPressed: () async {
+              final name = await showAddStudentDialog(context);
+              if (name == null) return;
+              await c.ensureOnRoster(name);
+            },
+            child: const Icon(Icons.person_add_alt),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton.small(
             heroTag: 'seat-cards',
             tooltip: arabic ? 'بطاقات المقاعد' : 'Print seat cards',
             onPressed: () async {
@@ -471,4 +482,41 @@ String _arSeated(int n) {
   if (n == 2) return 'طالبان';
   if (n <= 10) return '$n طلاب';
   return '$n طالباً';
+}
+
+/// One child, one name: the roster is the only list of children the app has,
+/// and this is where a teacher adds to it. The register and the marking grid
+/// read the same rows.
+Future<String?> showAddStudentDialog(BuildContext context) async {
+  final c = AppScope.of(context);
+  final arabic = c.arabic;
+  final field = TextEditingController();
+  final name = await showDialog<String>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(arabic ? 'أضف طالباً' : 'Add a student'),
+      content: TextField(
+        controller: field,
+        autofocus: true,
+        decoration: InputDecoration(
+          labelText: arabic ? 'الاسم' : 'Name',
+          hintText: arabic ? 'مثال: منى صالح' : 'e.g. Mona Saleh',
+        ),
+        onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(c.strings.t('cancel')),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(field.text.trim()),
+          child: Text(c.strings.t('save')),
+        ),
+      ],
+    ),
+  );
+  field.dispose();
+  if (name == null || name.isEmpty) return null;
+  return name;
 }

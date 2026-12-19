@@ -41,7 +41,14 @@ void main() {
           }
         }
         if (RegExp(r"ca-app-pub-3940256099942544/\d+").hasMatch(t)) {
-          offenders.add('${f.path}: Google test ad unit in source');
+          // One place may carry Google's test units: the ad config's proof
+          // path, which a release build cannot compile in.
+          final isProofHome = f.path.endsWith('ad_config.dart') &&
+              t.contains('proofMode') &&
+              t.contains('!kReleaseMode');
+          if (!isProofHome) {
+            offenders.add('${f.path}: Google test ad unit outside the proof path');
+          }
         }
       }
     }

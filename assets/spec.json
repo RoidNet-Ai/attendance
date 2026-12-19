@@ -969,18 +969,6 @@
    "icon": "rubric"
   },
   {
-   "id": "records",
-   "labelEn": "Students",
-   "labelAr": "الطلاب",
-   "icon": "people"
-  },
-  {
-   "id": "tools",
-   "labelEn": "Export",
-   "labelAr": "تصدير",
-   "icon": "export"
-  },
-  {
    "id": "settings",
    "labelEn": "Settings",
    "labelAr": "الإعدادات",
