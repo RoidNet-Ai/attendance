@@ -1,5 +1,5 @@
 name: attendance
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "A teacher's attendance register: present, absent, late and excused per student and class, an attendance rate per student, and a CSV or PDF for the office."
 publish_to: 'none'
 version: 1.0.0+1
 
