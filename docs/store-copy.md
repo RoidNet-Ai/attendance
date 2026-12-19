@@ -1,4 +1,4 @@
-# Store copy: Attendance Tracker: Teacher
+# Store copy: Teacher Kit: Plan, Seat, Mark
 
 The listing text for this app, English and Arabic side by side. Paste each block
 as it stands; nothing here is a translation of a block that will be rewritten.
@@ -7,64 +7,70 @@ as it stands; nothing here is a translation of a block that will be rewritten.
 
 ### Title (limit 30)
 
-    EN  Attendance Tracker: Teacher
-    AR  سجل الحضور للمعلم
+    EN  Teacher Kit: Plan, Seat, Mark
+    AR  حقيبة المعلم: خطط ومقاعد
 
 ### Short description (limit 80)
 
-    EN  Daily attendance per class, with the rate and the record.
-    AR  حضور يومي لكل صف، مع النسبة والسجل.
+    EN  The week plan, the seating and the marking, in one app.
+    AR  خطة الأسبوع والجلوس والتقييم في تطبيق واحد.
 
 ### Full description (limit 4000)
 
 English:
 
-Attendance Tracker is a register, not a spreadsheet: one line per student per day, marked present, absent, late or excused.
+Teacher Kit is three things a teacher does every week, in one app: the plan, the seating, and the marking.
 
-It counts the rate per student and per class from those lines, shows how many absences are left before a limit is reached, and exports the register the way a school office asks for it.
+The plan holds a unit as lessons with an objective, a standard, the resources and the homework each one needs, and shows the week with the minutes each day runs to. Copy last week's plan and change what moved.
 
-No student accounts, no server, no analytics.
+The seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend. It also prints one card per student, four to a row, sorted by row and seat, which is what Monday morning actually asks for: cut, and walk the room.
 
-- Present, absent, late and excused per student per day
-- An attendance rate per student and per class
-- Absences left before a limit
-- CSV and PDF export
-- Arabic and English, offline
+The rubric is the marking grid: criteria down the side, four bands across, a weight for each. The weighted total is printed with its own arithmetic beside it, which is what a mark has to have when a student or a parent asks.
 
-The app holds up to 20 students as it stands. The one-time Pro unlock removes the ads and lifts that limit.
+- One home that shows today: the lessons and the minutes they run
+- Week plan with minutes per day and copy last week's plan
+- Seating grid with keep-apart and front-row warnings, and the room counted
+- Seat cards printed one per student, four to a row, sorted by row and seat
+- Rubric with a weighted total and the sum that produced it
+- Arabic and English, offline, no account
+
+The app holds up to 25 lessons as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
-سجل الحضور دفتر لا جدول بيانات: سطر لكل طالب في اليوم، يُعلَّم حاضراً أو غائباً أو متأخراً أو بإذن.
+حقيبة المعلم ثلاث مهام يقوم بها المعلم كل أسبوع في تطبيق واحد: الخطة، والجلوس، والتقييم.
 
-ويحسب النسبة لكل طالب ولكل صف من هذه السطور، ويبيّن كم غياباً بقي قبل بلوغ حدّ ما، ويصدّر السجل بالشكل الذي يطلبه مكتب المدرسة.
+تحفظ الخطة الوحدة دروساً، لكل درس هدفه ومعياره وموارده وواجبه، وتعرض الأسبوع بدقائق كل يوم. انسخ خطة الأسبوع الماضي وغيّر ما تغيّر.
 
-لا حسابات طلاب، ولا خادم، ولا تحليلات.
+يرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه. وتطبع بطاقة لكل طالب، أربعاً في السطر، مرتّبة بالصف ثم بالمقعد، وهو ما يطلبه صباح الاثنين فعلاً: قصّ، ثم جولة على الغرفة.
 
-- حاضر وغائب ومتأخر وبإذن لكل طالب في اليوم
-- نسبة حضور لكل طالب ولكل صف
-- الغيابات المتبقية قبل الحد
-- تصدير CSV وPDF
-- العربية والإنجليزية، دون إنترنت
+وسلّم التقييم شبكة التصحيح: المعايير في جانب، وأربعة مستويات في الأعلى، ووزن لكل معيار. ويُطبع المجموع الموزون ومعه حسابه، وهو ما تحتاجه الدرجة إذا سأل طالب أو والد.
 
-يحفظ التطبيق ما يصل إلى 20 طالباً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
+- شاشة واحدة تعرض اليوم: الدروس ودقائقها
+- خطة أسبوعية بدقائق كل يوم ونسخ خطة الأسبوع الماضي
+- شبكة جلوس بتحذيرات التفريق والمقدمة، والغرفة محسوبة
+- بطاقات مقاعد تُطبع واحدة لكل طالب، أربعاً في السطر، مرتّبة بالصف والمقعد
+- سلّم تقييم بمجموع موزون والمجموع الذي أنتجه
+- العربية والإنجليزية، دون إنترنت، وبلا حساب
+
+يحفظ التطبيق ما يصل إلى 25 درساً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
 ## App Store
 
 ### Name (limit 30)
 
-    EN  Attendance Tracker: Teacher
-    AR  سجل الحضور للمعلم
+    EN  Teacher Kit: Plan, Seat, Mark
+    AR  حقيبة المعلم: خطط ومقاعد
 
 ### Subtitle (limit 30)
 
-    EN  Daily attendance and rates
-    AR  حضور يومي ونسب
+    EN  Plans, seating and rubrics
+    AR  خطط ومقاعد وسلالم تقييم
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  register,absent,late,excused,class,rate,students,roll,record,offline,arabic
-    AR  غياب,تأخر,إذن,صف,نسبة,طلاب,دون,إنترنت,عربي
+    EN  planner,lessons,rubric,grades,marking,objectives,standards,curriculum,homework,offline,arabic
+    AR  مخطط,دروس,تصحيح,أهداف,معايير,منهج,واجب,طلاب,دون,إنترنت,عربي
 
 ### Description
 
@@ -87,7 +93,7 @@ the Arabic listing the /ar/ page.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the limit of 20 students.
+  the ads and lifts the limit of 25 lessons.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim

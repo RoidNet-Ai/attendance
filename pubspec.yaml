@@ -1,5 +1,5 @@
 name: attendance
-description: "A teacher's attendance register: present, absent, late and excused per student and class, an attendance rate per student, and a CSV or PDF for the office."
+description: "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic."
 publish_to: 'none'
 version: 1.0.0+1
 

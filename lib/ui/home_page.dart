@@ -98,10 +98,20 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
+                if (c.spec.extraStores.isNotEmpty) TodayLine(controller: c),
                 if (signatureBlock(c, context) case final block?)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: block,
+                  ),
+                // A merged app holds more than one tool, so home says what each
+                // one holds right now: the seats and the warnings, the criteria
+                // and the mark they add to. The teacher's day is the list under
+                // this, and the tools are one line each, not a second app each.
+                if (c.spec.extraStores.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ToolStrip(controller: c),
                   ),
                 if (variant == 'counter')
                   SectionCard(

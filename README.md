@@ -1,8 +1,8 @@
-# Attendance Tracker: Teacher
+# Teacher Kit: Plan, Seat, Mark
 
-Daily attendance per class, with the rate and the record
+The week plan, the seating and the marking, in one place
 
-Records one line per student per day, counts the rate per student and per class, and exports the register the way a school office asks for it. Built for the teacher who keeps attendance on paper today: no student accounts, no server, no analytics.
+Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.
 
 - Package: `com.roidnet.attendance`
 - Repo: `attendance`
