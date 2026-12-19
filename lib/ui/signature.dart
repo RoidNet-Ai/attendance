@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 import '../data/store.dart';
+import 'seat_class.dart';
 
 /// The one screen an app has and no other does.
 ///
@@ -136,6 +137,51 @@ class _RegisterGridState extends State<_RegisterGrid> {
           d.day == newest.day;
     }).toList();
     if (today.isEmpty) return const SizedBox.shrink();
+
+    // The class list is the roster on the newest register; starting today's
+    // register is one tap that marks everyone present, and the teacher then taps
+    // only the exceptions. That is the whole speed advantage a register app has.
+    final now = DateTime.now();
+    final roster = <String, String>{};
+    for (final r in today) {
+      final name = _text(r, 'student');
+      if (name.isNotEmpty) roster[name] = _text(r, 'class');
+    }
+    final alreadyToday = records
+        .where((r) {
+          final d = _date(r, 'date');
+          return d != null &&
+              d.year == now.year &&
+              d.month == now.month &&
+              d.day == now.day;
+        })
+        .map((r) => _text(r, 'student'))
+        .toSet();
+    final missing = roster.keys
+        .where((n) => !alreadyToday.contains(n))
+        .toList();
+
+    Future<void> startToday() async {
+      final stamp = DateTime.now().microsecondsSinceEpoch;
+      final next = [...records];
+      for (var i = 0; i < missing.length; i++) {
+        next.add({
+          'id': '${stamp + i}',
+          'createdAt': now.toIso8601String(),
+          'updatedAt': now.toIso8601String(),
+          'student': missing[i],
+          'class': roster[missing[i]] ?? '',
+          'date': isoDate(now),
+          'status': 'present',
+          'minutesLate': 0,
+          'reason': '',
+          'notified': false,
+          'notes': '',
+        });
+      }
+      await c.replaceAll(next);
+    }
+
     final klass = _text(today.first, 'class');
 
     String label(String status) => switch (status) {
@@ -162,55 +208,74 @@ class _RegisterGridState extends State<_RegisterGrid> {
           color: p.ink.withValues(alpha: 0.6),
         ),
       ),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final r in today)
-            InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () async {
-                final current = _text(r, 'status');
-                final next =
-                    _cycle[(_cycle.indexOf(current) + 1) % _cycle.length];
-                final copy = Map<String, dynamic>.from(r)..['status'] = next;
-                await c.saveRecord(copy);
-                if (mounted) setState(() {});
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: colour(_text(r, 'status')).withValues(alpha: 0.12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final r in today)
+                InkWell(
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: colour(_text(r, 'status')),
-                    width: 1.4,
+                  onTap: () async {
+                    final current = _text(r, 'status');
+                    final next =
+                        _cycle[(_cycle.indexOf(current) + 1) % _cycle.length];
+                    final copy = Map<String, dynamic>.from(r)
+                      ..['status'] = next;
+                    await c.saveRecord(copy);
+                    if (mounted) setState(() {});
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colour(_text(r, 'status')).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: colour(_text(r, 'status')),
+                        width: 1.4,
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _text(r, 'student'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          label(_text(r, 'status')),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: colour(_text(r, 'status')),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      _text(r, 'student'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      label(_text(r, 'status')),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colour(_text(r, 'status')),
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+            ],
+          ),
+          if (missing.isNotEmpty)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: startToday,
+                icon: const Icon(Icons.done_all, size: 18),
+                label: Text(
+                  arabic
+                      ? 'ابدأ سجل اليوم (${missing.length} غائب عن السجل)'
+                      : "Start today's register (${missing.length} not on it)",
                 ),
               ),
             ),
@@ -590,7 +655,7 @@ class _ReferencePreview extends StatefulWidget {
 class _ReferencePreviewState extends State<_ReferencePreview> {
   int _style = 0;
 
-  static const _styles = ['APA 7', 'MLA 9', 'Harvard'];
+  static const _styles = ['APA 7', 'MLA 9', 'Harvard', 'Chicago', 'IEEE'];
 
   String _format(Map<String, dynamic> r, int style) {
     final author = _text(r, 'author');
@@ -598,6 +663,13 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
     final year = _text(r, 'year');
     final publisher = _text(r, 'publisher');
     final url = _text(r, 'url');
+    final journal = _text(r, 'journal');
+    final pages = _text(r, 'pages');
+    final accessed = _text(r, 'accessed');
+    // A journal article and a web page do not read alike in any style, so the
+    // source type decides where the journal, the pages and the access date sit.
+    final isArticle = journal.isNotEmpty;
+    final isWeb = journal.isEmpty && url.isNotEmpty;
     switch (style) {
       case 1: // MLA 9
         final parts = <String>[
@@ -608,6 +680,26 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
           if (url.isNotEmpty) '$url.',
         ];
         return parts.join(' ');
+      case 3: // Chicago (bibliography form)
+        final parts = <String>[
+          if (author.isNotEmpty) '$author.',
+          _dot(title),
+          if (publisher.isNotEmpty && year.isNotEmpty)
+            '$publisher, $year.'
+          else if (year.isNotEmpty)
+            '$year.',
+          if (url.isNotEmpty) url,
+        ];
+        return parts.join(' ').trim();
+      case 4: // IEEE, numbered in order of appearance
+        final parts = <String>[
+          if (author.isNotEmpty) '$author,',
+          if (title.isNotEmpty) '"$title,"',
+          if (publisher.isNotEmpty) '$publisher,',
+          if (year.isNotEmpty) '$year.',
+          if (url.isNotEmpty) url,
+        ];
+        return parts.join(' ').trim();
       case 2: // Harvard
         final parts = <String>[
           if (author.isNotEmpty) author,
@@ -622,8 +714,11 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
           if (author.isNotEmpty) author,
           if (year.isNotEmpty) '($year).',
           _dot(title),
-          _dot(publisher),
-          if (url.isNotEmpty) url,
+          if (isArticle) _dot(journal),
+          if (!isArticle) _dot(publisher),
+          if (pages.isNotEmpty) 'pp. $pages.',
+          if (isWeb) url,
+          if (isWeb && accessed.isNotEmpty) '(Accessed $accessed).',
         ];
         return parts.join(' ').trim();
     }
@@ -684,10 +779,14 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
             children: [
               OutlinedButton.icon(
                 onPressed: () {
-                  final all = records.map((r) => _format(r, _style)).toList()
-                    ..sort(
+                  final all = records.map((r) => _format(r, _style)).toList();
+                  // IEEE numbers references by first citation, so its list keeps
+                  // the record order; every other style sorts alphabetically.
+                  if (_style != 4) {
+                    all.sort(
                       (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
                     );
+                  }
                   Clipboard.setData(ClipboardData(text: all.join('\n\n')));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -1399,6 +1498,15 @@ class _RoomGrid extends StatelessWidget {
             const SizedBox(height: 6),
           ],
           const SizedBox(height: 2),
+          if (c.spec.signature == 'roomgrid')
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => showSeatClassSheet(context),
+                icon: const Icon(Icons.event_seat_outlined, size: 18),
+                label: Text(arabic ? 'أجلس الصف' : 'Seat the class'),
+              ),
+            ),
           Text(
             warnings == 0
                 ? (arabic

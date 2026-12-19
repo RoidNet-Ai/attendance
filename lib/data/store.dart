@@ -336,6 +336,15 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Replaces the whole set in one write, for an action that seats a class at
+  /// once: thirty saves would be thirty writes and thirty rebuilds of the grid.
+  Future<void> replaceAll(List<Map<String, dynamic>> next) async {
+    records = next;
+    examplesActive = false;
+    await _persistRecords();
+    notifyListeners();
+  }
+
   Future<void> saveRecord(Map<String, dynamic> record) async {
     examplesActive = false;
     final id = record['id'];

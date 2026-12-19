@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
+import '../data/lookup.dart';
 import '../data/store.dart';
 import 'paywall.dart';
 
@@ -22,6 +23,8 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
   final Map<String, TextEditingController> _text = {};
   final Map<String, dynamic> _values = {};
   bool _saving = false;
+  final _identifier = TextEditingController();
+  bool _looking = false;
 
   bool get _isNew => widget.record == null;
 
@@ -75,6 +78,32 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     final picker = ImagePicker();
     final file = await picker.pickImage(source: ImageSource.gallery, maxWidth: 1600);
     if (file != null) setState(() => _values[field.id] = file.path);
+  }
+
+  Future<void> _lookup() async {
+    final c = AppScope.of(context);
+    setState(() => _looking = true);
+    final result = await lookupIdentifier(_identifier.text);
+    if (!mounted) return;
+    setState(() {
+      _looking = false;
+      for (final entry in result.fields.entries) {
+        final field = c.spec.field(entry.key);
+        if (field == null) continue;
+        final value = entry.value;
+        if (_text.containsKey(entry.key)) {
+          _text[entry.key]!.text = value == null ? '' : '$value';
+        } else {
+          _values[entry.key] = value;
+        }
+      }
+    });
+    final missing = result.missing.isEmpty
+        ? ''
+        : ' ${c.arabic ? 'لم يُعطَ:' : 'Not supplied:'} ${result.missing.join(', ')}.';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${result.message}$missing')),
+    );
   }
 
   Future<void> _save() async {
@@ -168,6 +197,53 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
+            // A DOI or an ISBN fills the form before the user types anything.
+            // Whatever the lookup cannot supply is named, so a half-filled form
+            // never looks complete.
+            if (c.spec.lookup == 'citation' && _isNew) ...[
+              Card(
+                elevation: 0,
+                color: p.ink.withValues(alpha: 0.04),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        arabic ? 'املأ من DOI أو ISBN' : 'Fill from a DOI or an ISBN',
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: _identifier,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: '10.1037/0003-066X.59.1.29  ·  9780140328721',
+                          isDense: true,
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FilledButton.tonalIcon(
+                          onPressed: _looking ? null : _lookup,
+                          icon: _looking
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(Icons.travel_explore, size: 18),
+                          label: Text(arabic ? 'ابحث واملأ' : 'Look up and fill'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             for (final field in c.spec.fields) ...[
               _buildField(context, c, field),
               const SizedBox(height: 14),

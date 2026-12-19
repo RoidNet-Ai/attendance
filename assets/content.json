@@ -34,6 +34,34 @@
        "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
       }
      ]
+    },
+    {
+     "id": "speed",
+     "titleEn": "Mark the whole class present, then the exceptions",
+     "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
+     "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
+     "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Start from all present every morning",
+       "ar": "ابدأ من «الكل حاضر» كل صباح"
+      }
+     ]
+    },
+    {
+     "id": "late",
+     "titleEn": "Late is not absent",
+     "titleAr": "المتأخر ليس غائباً",
+     "bodyEn": "A student who arrives at nine has attended, and recording them absent turns a punctuality problem into an attendance problem. Record late, note the minutes, and let the attendance rate stay true while the lateness pattern stays visible.",
+     "bodyAr": "الطالب الذي يصل التاسعة قد حضر، وتسجيله غائباً يحوّل مشكلة انضباط إلى مشكلة حضور. سجّله متأخراً واذكر الدقائق، ليبقى معدل الحضور صحيحاً ويبقى نمط التأخر ظاهراً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Record late with the minutes, never absent",
+       "ar": "سجّل المتأخر بدقائقه ولا تسجله غائباً"
+      }
+     ]
     }
    ]
   },
@@ -71,6 +99,34 @@
        "ar": "أبقِ بعذر حالة مستقلة"
       }
      ]
+    },
+    {
+     "id": "excused",
+     "titleEn": "Excused needs a reason on file",
+     "titleAr": "العذر يحتاج سبباً محفوظاً",
+     "bodyEn": "Excused without a reason is a gap in the record that nobody can defend in June. One line saying what the reason was and who gave it turns an excused mark into evidence, and takes four seconds at the time.",
+     "bodyAr": "العذر بلا سبب ثغرة في السجل لا يدافع عنها أحد في يونيو. سطر يذكر السبب ومن أعطاه يحوّل علامة العذر إلى دليل، ويكلّف أربع ثوانٍ وقتها.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the reason and who gave it",
+       "ar": "اكتب السبب ومن أعطاه"
+      }
+     ]
+    },
+    {
+     "id": "same",
+     "titleEn": "The same rule for every student",
+     "titleAr": "القاعدة نفسها لكل طالب",
+     "bodyEn": "A register is evidence, and evidence with exceptions applied by mood is worth nothing. Whatever your policy on lateness or excused absence, write it once and apply it to the student you like and the one you do not.",
+     "bodyAr": "السجل دليل، والدليل الذي تُطبَّق عليه استثناءات بحسب المزاج لا قيمة له. أي سياسة تتخذها للتأخر أو العذر اكتبها مرة وطبّقها على الطالب الذي تحبه والذي لا تحبه.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Apply the policy to the difficult case first",
+       "ar": "طبّق السياسة على الحالة الصعبة أولاً"
+      }
+     ]
     }
    ]
   },
@@ -106,6 +162,159 @@
        "id": "t1",
        "en": "Keep health notes out of the register",
        "ar": "أبقِ الملاحظات الصحية خارج السجل"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "titleEn": "Across the term",
+   "titleAr": "عبر الفصل",
+   "subtitleEn": "What a term of marks is for",
+   "subtitleAr": "لماذا تُجمع سجلات فصل كامل",
+   "items": [
+    {
+     "id": "threshold",
+     "titleEn": "A threshold you set, not one you discover",
+     "titleAr": "حد تحدده لا تكتشفه",
+     "bodyEn": "Decide in week one what counts as a concern, say 90 percent, and apply it to everyone from the first month. A threshold invented in the last week catches the students you already noticed and misses the quiet ones.",
+     "bodyAr": "حدد في الأسبوع الأول ما يعد مبعث قلق، مثل ٩٠٪، وطبّقه على الجميع من الشهر الأول. والحد المستحدث في الأسبوع الأخير يلتقط من لاحظته أصلاً ويفوّت الهادئين.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Set the concern threshold before term starts",
+       "ar": "حدد حد القلق قبل بدء الفصل"
+      }
+     ]
+    },
+    {
+     "id": "summary",
+     "titleEn": "The one-page term summary",
+     "titleAr": "ملخص الفصل في صفحة",
+     "bodyEn": "At the end of a term, one page per class answers the questions a head of year asks: the rate, the students under the threshold, the days that cluster, and what changed after the first calls.",
+     "bodyAr": "في نهاية الفصل تجيب صفحة واحدة لكل صف عن أسئلة رئاسة السنة: المعدل، والطلاب تحت الحد، والأيام المتجمعة، وما تغيّر بعد الاتصالات الأولى.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Print the term summary for each class",
+       "ar": "اطبع ملخص الفصل لكل صف"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "letters",
+   "titleEn": "When the register becomes a letter",
+   "titleAr": "حين يصبح السجل خطاباً",
+   "subtitleEn": "What a school can stand behind",
+   "subtitleAr": "ما تستطيع المدرسة الدفاع عنه",
+   "items": [
+    {
+     "id": "dates",
+     "titleEn": "Dates, not totals",
+     "titleAr": "تواريخ لا مجاميع",
+     "bodyEn": "\"Absent 14 times\" invites an argument; a list of the fourteen dates with the day of the week invites a conversation. The dates can be checked against the class register by anyone, which is exactly why they end the argument.",
+     "bodyAr": "«غاب ١٤ مرة» تفتح جدالاً، وقائمة التواريخ الأربعة عشر مع أيام الأسبوع تفتح حديثاً. والتواريخ يمكن لأي أحد مطابقتها مع سجل الصف، وهذا بالضبط ما ينهي الجدال.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "List the dates, not the count",
+       "ar": "اسرد التواريخ لا العدد"
+      }
+     ]
+    },
+    {
+     "id": "balance",
+     "titleEn": "Say what was done before the letter",
+     "titleAr": "اذكر ما فُعل قبل الخطاب",
+     "bodyEn": "A letter that opens with a warning reads as a first contact even when it is the fifth. Put the calls and the dates in the first paragraph, so the letter is the record of a process rather than the start of one.",
+     "bodyAr": "الخطاب الذي يبدأ بتحذير يُقرأ كأول تواصل ولو كان الخامس. ضع الاتصالات وتواريخها في الفقرة الأولى، ليكون الخطاب سجل عملية لا بدايتها.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Put the earlier contacts in the first paragraph",
+       "ar": "ضع التواصل السابق في الفقرة الأولى"
+      }
+     ]
+    },
+    {
+     "id": "next",
+     "titleEn": "End with what happens next",
+     "titleAr": "اختم بما سيحدث بعد",
+     "bodyEn": "Every letter should say what the school will do next and what the family is asked to do, with a date. A letter that only reports the past leaves the reader with nothing to act on and the problem where it was.",
+     "bodyAr": "كل خطاب ينبغي أن يقول ما ستفعله المدرسة بعد ذلك وما يُطلب من الأسرة، مع تاريخ. والخطاب الذي يكتفي بالإخبار عن الماضي يترك القارئ بلا فعل والمشكلة مكانها.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Name the next step and the date",
+       "ar": "سمِّ الخطوة التالية والتاريخ"
+      }
+     ]
+    },
+    {
+     "id": "copy",
+     "titleEn": "Keep a copy of what you sent",
+     "titleAr": "احفظ نسخة مما أرسلت",
+     "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
+     "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "File the sent copy with the register",
+       "ar": "أرشِف النسخة المرسلة مع السجل"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "titleEn": "Sharing attendance safely",
+   "titleAr": "مشاركة الحضور بأمان",
+   "subtitleEn": "One student's record, not the class sheet",
+   "subtitleAr": "سجل طالب واحد لا ورقة الصف",
+   "items": [
+    {
+     "id": "one",
+     "titleEn": "Export one student, not the class",
+     "titleAr": "صدّر طالباً لا الصف",
+     "bodyEn": "When a parent asks about their child, the export is that child's dates. A whole-class export sent to one family is thirty students' attendance in the wrong hands, and it happens most often because it is the easier file to make.",
+     "bodyAr": "حين يسأل ولي أمر عن ابنه فالملف المصدر هو تواريخ ابنه. وتصدير الصف كله إلى أسرة واحدة يعني حضور ثلاثين طالباً في يد غير أهله، ويحدث غالباً لأنه الملف الأسهل إعداده.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Export the one student before you reply",
+       "ar": "صدّر الطالب الواحد قبل أن ترد"
+      }
+     ]
+    },
+    {
+     "id": "device",
+     "titleEn": "The register on one phone",
+     "titleAr": "السجل على هاتف واحد",
+     "bodyEn": "A register that lives on one device is a register that ends when the device does. Export on a schedule, keep the file somewhere else, and check once that it opens: the term summary is only as good as the copy you still have.",
+     "bodyAr": "السجل على جهاز واحد ينتهي بانتهائه. صدّر بجدول منتظم واحفظ الملف في مكان آخر وتحقق مرة أنه يُفتح: ملخص الفصل بقيمة النسخة التي ما زالت لديك.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Export the register and open the export once",
+       "ar": "صدّر السجل وافتح النسخة مرة"
+      }
+     ]
+    },
+    {
+     "id": "handover",
+     "titleEn": "What a cover teacher gets",
+     "titleAr": "ما يحصل عليه البديل",
+     "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
+     "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Leave today's roster for a cover teacher",
+       "ar": "اترك قائمة اليوم للمدرّس البديل"
       }
      ]
     }
