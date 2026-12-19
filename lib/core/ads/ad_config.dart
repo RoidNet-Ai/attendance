@@ -21,33 +21,42 @@ class AdConfig {
   /// AdRequest() is a personalised request, so the one request object lives
   /// here and the banner builds from it: no call site can pass the flag and no
   /// rebuild can quietly drop it.
-  static const AdRequest nonPersonalized =
-      AdRequest(nonPersonalizedAds: true);
+  static const AdRequest nonPersonalized = AdRequest(nonPersonalizedAds: true);
 
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
-  static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
-  static const String _androidAppId =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
+  static const String _androidAppId = String.fromEnvironment(
+    'ADMOB_APP_ID_ANDROID',
+  );
   static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
-  static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
+  static const String _androidBanner = String.fromEnvironment(
+    'ADMOB_BANNER_ANDROID',
+  );
   static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
-  static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
-  static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
-  static const String _androidAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
-  static const String _iosAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
-  static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
+  static const String _androidInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_ANDROID',
+  );
+  static const String _iosInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_IOS',
+  );
+  static const String _androidAppOpen = String.fromEnvironment(
+    'ADMOB_APP_OPEN_ANDROID',
+  );
+  static const String _iosAppOpen = String.fromEnvironment(
+    'ADMOB_APP_OPEN_IOS',
+  );
+  static const String _androidNative = String.fromEnvironment(
+    'ADMOB_NATIVE_ANDROID',
+  );
   static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
-  static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
-  static const String _iosRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+  static const String _androidRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
+  );
+  static const String _iosRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+  );
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -69,4 +78,3 @@ class AdConfig {
   static bool get isConfigured =>
       !captureMode && isUsable(appId) && isUsable(bannerUnitId);
 }
-
