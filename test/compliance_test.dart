@@ -7,6 +7,20 @@ import 'package:flutter_test/flutter_test.dart';
 /// Ads are non-personalised, App Tracking Transparency is never requested, the
 /// privacy manifest declares no tracking, and Google's test ad units appear in
 /// exactly one place: the proof path, which a release build cannot compile in.
+/// Comments are prose. ad_config documents the rule with the words
+/// "AdRequest() is a personalised request", and a scan over raw text reads that
+/// sentence as an offending call. Strip comments before scanning.
+String _code(String s) {
+  final noBlock = s.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '');
+  return noBlock
+      .split('\n')
+      .map((line) {
+        final i = line.indexOf('//');
+        return i >= 0 ? line.substring(0, i) : line;
+      })
+      .join('\n');
+}
+
 void main() {
   test('ads and tracking standard', () {
     final offenders = <String>[];
@@ -15,7 +29,7 @@ void main() {
     if (lib.existsSync()) {
       for (final f in lib.listSync(recursive: true).whereType<File>()) {
         if (!f.path.endsWith('.dart')) continue;
-        final t = f.readAsStringSync();
+        final t = _code(f.readAsStringSync());
         if (t.contains('requestTrackingAuthorization') ||
             t.contains('AppTrackingTransparency') ||
             t.contains('app_tracking_transparency')) {
