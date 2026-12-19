@@ -138,6 +138,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'privacyBody':
         'Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. Ads are served by Google and are off if you unlock Pro.',
     'version': 'Version',
+    'packageLabel': 'Package',
     'restorePurchases': 'Restore purchases',
     'proTitle': 'Unlock everything',
     'proBody': 'One payment. No subscription, no renewal, nothing to cancel.',
@@ -274,6 +275,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'privacyBody':
         'كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة.',
     'version': 'الإصدار',
+    'packageLabel': 'الحزمة',
     'restorePurchases': 'استعادة المشتريات',
     'proTitle': 'افتح كل شيء',
     'proBody': 'دفعة واحدة. بلا اشتراك، بلا تجديد، ولا شيء لإلغائه.',

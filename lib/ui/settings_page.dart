@@ -110,6 +110,25 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SectionCard(
+          title: s.t('privacyTitle'),
+          child: Text(
+            s.t('privacyBody'),
+            style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: s.t('aboutTitle'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              FactRow(label: s.t('version'), value: '1.0.0'),
+              FactRow(label: s.t('packageLabel'), value: c.spec.package),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
           title: s.t('proTitle'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,25 +152,6 @@ class SettingsPage extends StatelessWidget {
                 },
                 child: Text(s.t('restorePurchases')),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: s.t('privacyTitle'),
-          child: Text(
-            s.t('privacyBody'),
-            style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft),
-          ),
-        ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: s.t('aboutTitle'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              FactRow(label: s.t('version'), value: '1.0.0'),
-              FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
         ),
