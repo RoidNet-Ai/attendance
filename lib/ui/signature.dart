@@ -356,29 +356,10 @@ class _ReportCard extends StatelessWidget {
     // weight banked, an unmarked one still has its weight to come.
     // Weight belongs to the assignment, not to each student's row, so an
     // assignment counts once however many students sit it.
-    final weightByAssignment = <String, double>{};
-    final gradedAssignment = <String, bool>{};
-    for (final r in records) {
-      final w = _num(r, 'weight').toDouble();
-      if (w <= 0) continue;
-      final key = _text(r, 'assignment').isEmpty
-          ? '${r['id']}'
-          : _text(r, 'assignment');
-      weightByAssignment[key] = w;
-      final marked =
-          r['graded'] == true ||
-          (r['score'] != null && '${r['score']}'.trim().isNotEmpty);
-      gradedAssignment[key] = (gradedAssignment[key] ?? false) || marked;
-    }
-    final termWeight = weightByAssignment.values.fold<double>(
-      0,
-      (a, b) => a + b,
-    );
-    var decidedWeight = 0.0;
-    weightByAssignment.forEach((key, w) {
-      if (gradedAssignment[key] == true) decidedWeight += w;
-    });
-    final remainingWeight = termWeight - decidedWeight;
+    final split = termWeightSplit(records);
+    final termWeight = split.decided + split.remaining;
+    final decidedWeight = split.decided;
+    final remainingWeight = split.remaining;
     final decidedPct = termWeight == 0 ? 0.0 : decidedWeight / termWeight * 100;
     final remainingPct = 100 - decidedPct;
 

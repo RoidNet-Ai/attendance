@@ -114,6 +114,38 @@ String resolveExampleDate(String token) {
   return isoDate(base.add(Duration(days: n)));
 }
 
+/// How much of the term's weight is already graded and how much is still to
+/// come, counting each assignment once however many students sit it.
+({double decided, double remaining}) termWeightSplit(
+  List<Map<String, dynamic>> records, {
+  String assignmentField = 'assignment',
+  String weightField = 'weight',
+  String scoreField = 'score',
+  String gradedField = 'graded',
+}) {
+  final weightByAssignment = <String, double>{};
+  final graded = <String, bool>{};
+  for (final r in records) {
+    final w = (r[weightField] is num)
+        ? (r[weightField] as num).toDouble()
+        : double.tryParse('${r[weightField] ?? ''}') ?? 0;
+    if (w <= 0) continue;
+    final name = '${r[assignmentField] ?? ''}'.trim();
+    final key = name.isEmpty ? '${r['id']}' : name;
+    weightByAssignment[key] = w;
+    final marked = r[gradedField] == true ||
+        (r[scoreField] != null && '${r[scoreField]}'.trim().isNotEmpty);
+    graded[key] = (graded[key] ?? false) || marked;
+  }
+  var decided = 0.0;
+  var total = 0.0;
+  weightByAssignment.forEach((key, w) {
+    total += w;
+    if (graded[key] == true) decided += w;
+  });
+  return (decided: decided, remaining: total - decided);
+}
+
 DateTime? parseDate(Object? value) {
   if (value is String && value.isNotEmpty) return DateTime.tryParse(value);
   return null;

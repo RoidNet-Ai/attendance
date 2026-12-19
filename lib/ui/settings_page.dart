@@ -27,34 +27,36 @@ class SettingsPage extends StatelessWidget {
         PageHeader(kicker: s.t('tabSettings'), title: s.t('tabSettings')),
         const SizedBox(height: 16),
         SectionCard(
-          title: s.t('language'),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          title: arabic ? 'اللغة والعملة' : 'Language and currency',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final entry in [
-                ('system', s.t('languageSystem')),
-                ('en', 'English'),
-                ('ar', 'العربية'),
-              ])
-                ChoiceChip(
-                  label: Text(entry.$2),
-                  selected: c.language == entry.$1,
-                  onSelected: (_) => c.setLanguage(entry.$1),
-                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final entry in [
+                    ('system', s.t('languageSystem')),
+                    ('en', 'English'),
+                    ('ar', 'العربية'),
+                  ])
+                    ChoiceChip(
+                      label: Text(entry.$2),
+                      selected: c.language == entry.$1,
+                      onSelected: (_) => c.setLanguage(entry.$1),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                initialValue: c.currency,
+                items: [
+                  for (final code in currencyList)
+                    DropdownMenuItem(value: code, child: Text(code)),
+                ],
+                onChanged: (value) => c.setCurrency(value ?? 'USD'),
+              ),
             ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: s.t('currency'),
-          child: DropdownButtonFormField<String>(
-            initialValue: c.currency,
-            items: [
-              for (final code in currencyList)
-                DropdownMenuItem(value: code, child: Text(code)),
-            ],
-            onChanged: (value) => c.setCurrency(value ?? 'USD'),
           ),
         ),
         const SizedBox(height: 12),
@@ -118,8 +120,12 @@ class SettingsPage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               FilledButton(
-                onPressed: Billing.isPro.value ? null : () => showPaywall(context),
-                child: Text(Billing.isPro.value ? s.t('proActive') : s.t('unlockPro')),
+                onPressed: Billing.isPro.value
+                    ? null
+                    : () => showPaywall(context),
+                child: Text(
+                  Billing.isPro.value ? s.t('proActive') : s.t('unlockPro'),
+                ),
               ),
               TextButton(
                 onPressed: () async {
@@ -163,7 +169,10 @@ class SettingsPage extends StatelessWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(s.t('restoreHint'), style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              s.t('restoreHint'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 10),
             TextField(controller: controller, maxLines: 4),
           ],
