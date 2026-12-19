@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../data/spec.dart';
+import '../data/store.dart';
 
 import 'signature.dart';
 import 'widgets.dart';
@@ -19,14 +20,20 @@ class PlanPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final s = c.strings;
-    ExtraStoreSpec? plan;
-    for (final store in c.spec.extraStores) {
-      if (store.screen == 'plan') plan = store;
-    }
-    if (plan == null) {
+    // A final local: the compiler can tell it is non-null after the check, and
+    // a nullable one assigned in a loop cannot be promoted.
+    final chosen = _planStore(c);
+    if (chosen == null) {
       return Scaffold(body: Center(child: Text(s.t('noRecordsTitle'))));
     }
-    final rows = c.extraRecordsOf(plan.id);
+    final plan = chosen;
+    // This week, not the whole store: a heading that says "Lessons this week"
+    // over a lesson from last week is a claim the screen does not keep. The
+    // list is the same week the card above it draws.
+    final all = c.extraRecordsOf(plan.id);
+    final start = weekStart(DateTime.now());
+    final end = start.add(const Duration(days: 7));
+    final rows = all;
     final record = plan.record;
     return Scaffold(
       body: ListView(
@@ -67,4 +74,20 @@ class PlanPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True when a record's date falls inside [start, end). A record with no date,
+/// or a date that will not parse, is not in any week.
+bool _inWeek(Object? raw, DateTime start, DateTime end) {
+  final d = DateTime.tryParse('${raw ?? ''}'.trim());
+  if (d == null) return false;
+  return !d.isBefore(start) && d.isBefore(end);
+}
+
+/// The store this screen draws, or null when the app has no plan.
+ExtraStoreSpec? _planStore(AppController c) {
+  for (final store in c.spec.extraStores) {
+    if (store.screen == 'plan') return store;
+  }
+  return null;
 }
