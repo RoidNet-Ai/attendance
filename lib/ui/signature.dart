@@ -370,7 +370,10 @@ class _ReportCard extends StatelessWidget {
           (r['score'] != null && '${r['score']}'.trim().isNotEmpty);
       gradedAssignment[key] = (gradedAssignment[key] ?? false) || marked;
     }
-    final termWeight = weightByAssignment.values.fold<double>(0, (a, b) => a + b);
+    final termWeight = weightByAssignment.values.fold<double>(
+      0,
+      (a, b) => a + b,
+    );
     var decidedWeight = 0.0;
     weightByAssignment.forEach((key, w) {
       if (gradedAssignment[key] == true) decidedWeight += w;
@@ -880,15 +883,27 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: 8,
+          Row(
             children: [
-              for (var i = 0; i < _styles.length; i++)
-                ChoiceChip(
-                  label: Text(_styles[i]),
-                  selected: _style == i,
-                  onSelected: (_) => setState(() => _style = i),
+              Expanded(
+                child: DropdownButtonFormField<int>(
+                  initialValue: _style,
+                  isDense: true,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                  ),
+                  items: [
+                    for (var i = 0; i < _styles.length; i++)
+                      DropdownMenuItem(value: i, child: Text(_styles[i])),
+                  ],
+                  onChanged: (v) => setState(() => _style = v ?? 0),
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -1582,6 +1597,16 @@ class _RoomGrid extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (c.spec.signature == 'roomgrid')
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.tonalIcon(
+                onPressed: () => showSeatClassSheet(context),
+                icon: const Icon(Icons.event_seat_outlined, size: 18),
+                label: Text(arabic ? 'أجلس الصف' : 'Seat the class'),
+              ),
+            ),
+          if (c.spec.signature == 'roomgrid') const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 6),
             decoration: BoxDecoration(
@@ -1628,16 +1653,6 @@ class _RoomGrid extends StatelessWidget {
             ),
             const SizedBox(height: 6),
           ],
-          const SizedBox(height: 2),
-          if (c.spec.signature == 'roomgrid')
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () => showSeatClassSheet(context),
-                icon: const Icon(Icons.event_seat_outlined, size: 18),
-                label: Text(arabic ? 'أجلس الصف' : 'Seat the class'),
-              ),
-            ),
           Text(
             warnings == 0
                 ? (arabic
