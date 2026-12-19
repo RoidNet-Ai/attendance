@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 import '../data/store.dart';
+import 'figures.dart';
 import 'seat_class.dart';
 
 /// The one screen an app has and no other does.
@@ -266,6 +267,22 @@ class _RegisterGridState extends State<_RegisterGrid> {
                 ),
             ],
           ),
+          const SizedBox(height: 10),
+          RegisterFigure(
+            counts: [
+              today.where((r) => _text(r, 'status') == 'present').length,
+              today.where((r) => _text(r, 'status') == 'late').length,
+              today.where((r) => _text(r, 'status') == 'absent').length,
+              today.where((r) => _text(r, 'status') == 'excused').length,
+            ],
+            colours: [
+              p.primary,
+              p.accent,
+              const Color(0xFFB3261E),
+              p.ink.withValues(alpha: 0.35),
+            ],
+            label: arabic ? 'لا سجل اليوم' : 'No register today',
+          ),
           if (missing.isNotEmpty)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -334,6 +351,33 @@ class _ReportCard extends StatelessWidget {
       weighted += avg * w;
     });
     final finalPct = totalWeight == 0 ? 0.0 : weighted / totalWeight;
+
+    // How much of the term is already decided: a marked assignment has its
+    // weight banked, an unmarked one still has its weight to come.
+    // Weight belongs to the assignment, not to each student's row, so an
+    // assignment counts once however many students sit it.
+    final weightByAssignment = <String, double>{};
+    final gradedAssignment = <String, bool>{};
+    for (final r in records) {
+      final w = _num(r, 'weight').toDouble();
+      if (w <= 0) continue;
+      final key = _text(r, 'assignment').isEmpty
+          ? '${r['id']}'
+          : _text(r, 'assignment');
+      weightByAssignment[key] = w;
+      final marked =
+          r['graded'] == true ||
+          (r['score'] != null && '${r['score']}'.trim().isNotEmpty);
+      gradedAssignment[key] = (gradedAssignment[key] ?? false) || marked;
+    }
+    final termWeight = weightByAssignment.values.fold<double>(0, (a, b) => a + b);
+    var decidedWeight = 0.0;
+    weightByAssignment.forEach((key, w) {
+      if (gradedAssignment[key] == true) decidedWeight += w;
+    });
+    final remainingWeight = termWeight - decidedWeight;
+    final decidedPct = termWeight == 0 ? 0.0 : decidedWeight / termWeight * 100;
+    final remainingPct = 100 - decidedPct;
 
     return _SignatureCard(
       title: arabic ? 'بطاقة الطالب' : 'Report card',
@@ -412,6 +456,16 @@ class _ReportCard extends StatelessWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 12),
+          WeightFigure(
+            decided: decidedWeight,
+            remaining: remainingWeight,
+            colour: p.primary,
+            track: p.ink.withValues(alpha: 0.08),
+            label: arabic
+                ? '${decidedPct.toStringAsFixed(0)}٪ من وزن الفصل محسوم، و${remainingPct.toStringAsFixed(0)}٪ لم يُقيَّم بعد'
+                : '${decidedPct.toStringAsFixed(0)}% of the term weight decided, ${remainingPct.toStringAsFixed(0)}% still to grade',
+          ),
         ],
       ),
     );
@@ -478,94 +532,171 @@ class _WeekGridState extends State<_WeekGrid> {
       'الأحد',
     ];
 
+    final thisMonday = monday;
+    final lastMonday = monday.subtract(const Duration(days: 7));
+    bool inWeek(DateTime d, DateTime start) {
+      final end = start.add(const Duration(days: 7));
+      return !d.isBefore(start) && d.isBefore(end);
+    }
+
+    final lastWeek = records.where((r) {
+      final d = _date(r, 'date');
+      return d != null && inWeek(d, lastMonday);
+    }).toList();
+    final already = records
+        .where((r) {
+          final d = _date(r, 'date');
+          return d != null && inWeek(d, thisMonday);
+        })
+        .map((r) => '${_text(r, 'klass')}|${_text(r, 'topic')}')
+        .toSet();
+
+    Future<void> copyLastWeek() async {
+      final stamp = DateTime.now().microsecondsSinceEpoch;
+      final next = [...c.records];
+      var i = 0;
+      for (final r in lastWeek) {
+        final key = '${_text(r, 'klass')}|${_text(r, 'topic')}';
+        if (already.contains(key)) continue;
+        final d = _date(r, 'date')!.add(const Duration(days: 7));
+        next.add({
+          ...r,
+          'id': '${stamp + i++}',
+          'createdAt': now.toIso8601String(),
+          'updatedAt': now.toIso8601String(),
+          'date': isoDate(d),
+          'taught': false,
+        });
+      }
+      await c.replaceAll(next);
+    }
+
     return _SignatureCard(
       title: arabic ? 'أسبوعي' : 'This week',
-      child: ShaderMask(
-        // Fades the last sliver of the strip so a partial column reads as
-        // "the week continues" rather than as a cut-off card.
-        shaderCallback: (rect) => const LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
-          stops: [0.0, 0.90, 1.0],
-        ).createShader(rect),
-        blendMode: BlendMode.dstIn,
-        child: SingleChildScrollView(
-          controller: _scroll,
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < 7; i++)
-                Container(
-                  width: _columnWidth,
-                  margin: const EdgeInsetsDirectional.only(end: _gap),
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: p.ink.withValues(
-                      alpha: i == now.weekday - 1 ? 0.08 : 0.04,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    border: i == now.weekday - 1
-                        ? Border.all(color: p.primary, width: 1.5)
-                        : null,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ShaderMask(
+            // Fades the last sliver of the strip so a partial column reads as
+            // "the week continues" rather than as a cut-off card.
+            shaderCallback: (rect) => const LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
+              stops: [0.0, 0.90, 1.0],
+            ).createShader(rect),
+            blendMode: BlendMode.dstIn,
+            child: SingleChildScrollView(
+              controller: _scroll,
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < 7; i++)
+                    Container(
+                      width: _columnWidth,
+                      margin: const EdgeInsetsDirectional.only(end: _gap),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: p.ink.withValues(
+                          alpha: i == now.weekday - 1 ? 0.08 : 0.04,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                        border: i == now.weekday - 1
+                            ? Border.all(color: p.primary, width: 1.5)
+                            : null,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            arabic ? namesAr[i] : namesEn[i],
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                            ),
+                          Row(
+                            children: [
+                              Text(
+                                arabic ? namesAr[i] : namesEn[i],
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              if (i == now.weekday - 1) ...[
+                                const SizedBox(width: 4),
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: BoxDecoration(
+                                    color: p.primary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
-                          if (i == now.weekday - 1) ...[
-                            const SizedBox(width: 4),
+                          const SizedBox(height: 6),
+                          for (final r in records.where((r) {
+                            final d = _date(r, 'date');
+                            return d != null &&
+                                d.year == days[i].year &&
+                                d.month == days[i].month &&
+                                d.day == days[i].day;
+                          }))
                             Container(
-                              width: 6,
-                              height: 6,
+                              margin: const EdgeInsets.only(bottom: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
-                                color: p.primary,
-                                shape: BoxShape.circle,
+                                color: p.primary.withValues(
+                                  alpha: c.isDone(r) ? 0.2 : 0.1,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '${_text(r, 'klass')} · ${_text(r, 'topic')}',
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  height: 1.3,
+                                ),
                               ),
                             ),
-                          ],
                         ],
                       ),
-                      const SizedBox(height: 6),
-                      for (final r in records.where((r) {
-                        final d = _date(r, 'date');
-                        return d != null &&
-                            d.year == days[i].year &&
-                            d.month == days[i].month &&
-                            d.day == days[i].day;
-                      }))
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 6),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: p.primary.withValues(
-                              alpha: c.isDone(r) ? 0.2 : 0.1,
-                            ),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            '${_text(r, 'klass')} · ${_text(r, 'topic')}',
-                            style: const TextStyle(fontSize: 11, height: 1.3),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-            ],
+                    ),
+                ],
+              ),
+            ),
           ),
-        ),
+          const SizedBox(height: 10),
+          WeekFigure(
+            counts: [
+              for (var i = 0; i < 7; i++)
+                records.where((r) {
+                  final d = _date(r, 'date');
+                  return d != null &&
+                      d.year == days[i].year &&
+                      d.month == days[i].month &&
+                      d.day == days[i].day;
+                }).length,
+            ],
+            todayIndex: now.weekday - 1,
+            colour: p.primary,
+            track: p.ink.withValues(alpha: 0.06),
+            names: arabic
+                ? const ['اث', 'ثل', 'أر', 'خم', 'جم', 'سب', 'أح']
+                : const ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+          ),
+          if (lastWeek.isNotEmpty)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: copyLastWeek,
+                icon: const Icon(Icons.content_copy, size: 18),
+                label: Text(
+                  arabic ? 'انسخ خطة الأسبوع الماضي' : "Copy last week's plan",
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
