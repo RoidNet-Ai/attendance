@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+"""The Teacher Kit store set, frame by frame.
+
+Every frame is a real capture from test/goldens, placed inside a frame drawn by
+canvas2.py. Nothing here draws an app screen: if a capture is missing, the
+frame cannot be built, which is the point.
+
+`offset` moves the capture up inside the card, in logical pixels, for the few
+frames that open on a block lower down the screen. A tuple is (en, ar) when the
+two languages lay out differently.
+"""
+
+APP = {
+    "name_en": "Teacher Kit: Plan, Seat, Mark",
+    "name_ar": "حقيبة المعلم: خطط ومقاعد",
+    "palette": dict(primary="#8A3B2E", paper="#FAF6EF", accent="#2F6B63", ink="#20201C"),
+    "motif": "notebook",
+    # The commit whose test/goldens the current set was drawn from.
+    "captures_commit": "c1debb2",
+}
+
+# capture, offset, caption en, caption ar
+APPLE = [
+    ("home",          0, "The register takes minutes, the rate is already there",
+                          "السجل دقائق، والنسبة جاهزة"),
+    ("plan",          0, "The week adds up before you commit to it",
+                          "الأسبوع يُجمع قبل أن تلتزم به"),
+    ("seating",       0, "The pair that must not sit together is flagged first",
+                          "الثنائي الممنوع يُنبَّه إليه قبل الطباعة"),
+    ("rubric",        0, "A mark that shows the sum behind it",
+                          "درجة تُظهر الحساب الذي جاءت منه"),
+    ("calc",          0, "The rate, worked out while you mark",
+                          "النسبة تُحسب وأنت تسجّل"),
+    ("tools",         0, "Eight calculators, and no spreadsheet",
+                          "ثماني حاسبات، بلا جداول"),
+    ("add_line",      0, "Present, late, absent, excused, in one pass",
+                          "حاضر، متأخر، غائب، بعذر، في تمريرة واحدة"),
+    ("export_screen", 0, "What the office asks for, exported in a tap",
+                          "ما يطلبه المكتب يُصدَّر بضغطة"),
+    ("settings",      0, "Your records leave as a file you own",
+                          "سجلاتك تخرج ملفاً تملكه"),
+]
+
+PLAY = APPLE[:8]
+
+# The search image: a short claim over the register, sized to read as a thumbnail.
+SEARCH = {
+    "capture": "home",
+    "claim_en": "The plan, the seats and the marks in one app",
+    "claim_ar": "الخطة والمقاعد والتقييم في تطبيق واحد",
+    "phone_top": 1080,
+    "headline_size": 124,
+}
+
+FEATURE = {
+    "capture": "home",
+    "promise_en": "The week plan, the seating and the marking, in one place",
+    "promise_ar": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
+}
