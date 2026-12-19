@@ -1,612 +1,761 @@
 {
- "chapters": [
-  {
-   "id": "unit",
-   "titleEn": "Plan the unit before the lesson",
-   "titleAr": "خطط الوحدة قبل الدرس",
-   "subtitleEn": "A unit is a promise about what students can do",
-   "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
-   "items": [
+  "chapters": [
     {
-     "id": "backwards",
-     "titleEn": "Start from the assessment",
-     "titleAr": "ابدأ من التقييم",
-     "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
-     "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the end-of-unit question",
-       "ar": "اكتب سؤال نهاية الوحدة"
-      },
-      {
-       "id": "t2",
-       "en": "Give every lesson a job toward it",
-       "ar": "اجعل لكل درس وظيفة نحوه"
-      }
-     ]
+      "id": "unit",
+      "titleEn": "Plan the unit before the lesson",
+      "titleAr": "خطط الوحدة قبل الدرس",
+      "subtitleEn": "A unit is a promise about what students can do",
+      "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
+      "items": [
+        {
+          "id": "backwards",
+          "titleEn": "Start from the assessment",
+          "titleAr": "ابدأ من التقييم",
+          "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
+          "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the end-of-unit question",
+              "ar": "اكتب سؤال نهاية الوحدة"
+            },
+            {
+              "id": "t2",
+              "en": "Give every lesson a job toward it",
+              "ar": "اجعل لكل درس وظيفة نحوه"
+            }
+          ]
+        },
+        {
+          "id": "objective",
+          "titleEn": "An objective is observable",
+          "titleAr": "الهدف قابل للملاحظة",
+          "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
+          "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Rewrite one objective as an observable",
+              "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
+            }
+          ]
+        },
+        {
+          "id": "buffer",
+          "titleEn": "Leave a buffer lesson",
+          "titleAr": "اترك درساً احتياطياً",
+          "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
+          "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Add one buffer lesson per unit",
+              "ar": "أضف درساً احتياطياً لكل وحدة"
+            }
+          ]
+        },
+        {
+          "id": "sequence",
+          "titleEn": "Sequence the unit before the first lesson",
+          "titleAr": "رتّب الوحدة قبل الدرس الأول",
+          "bodyEn": "Write the unit's five or six lessons in order, each with the one thing students should be able to do at its end. If two lessons have the same objective, one of them is practice, and naming it practice stops you planning the same lesson twice.",
+          "bodyAr": "اكتب دروس الوحدة الخمسة أو الستة بالترتيب، ولكل درس الشيء الواحد الذي ينبغي أن يستطيعه الطالب في نهايته. وإن تشابه هدفا درسين فأحدهما تدريب، وتسميته تدريباً تمنعك من تخطيط الدرس نفسه مرتين.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the unit's lessons in order with one outcome each",
+              "ar": "اكتب دروس الوحدة بالترتيب بهدف واحد لكل درس"
+            }
+          ]
+        },
+        {
+          "id": "assess",
+          "titleEn": "Plan the assessment second",
+          "titleAr": "خطّط التقييم ثانياً",
+          "bodyEn": "Write the assessment before the lessons that lead to it. A unit planned forwards usually ends with a test that asks for something no lesson taught; planned backwards, every lesson has a reason to exist.",
+          "bodyAr": "اكتب التقييم قبل الدروس التي تفضي إليه. الوحدة المخططة إلى الأمام تنتهي عادة باختبار يسأل عما لم يدرّسه درس، والمخططة إلى الخلف يكون لكل درس فيها سبب.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the assessment before the lessons",
+              "ar": "اكتب التقييم قبل الدروس"
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "objective",
-     "titleEn": "An objective is observable",
-     "titleAr": "الهدف قابل للملاحظة",
-     "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
-     "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Rewrite one objective as an observable",
-       "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
-      }
-     ]
+      "id": "daily",
+      "titleEn": "The shape of one lesson",
+      "titleAr": "شكل الدرس الواحد",
+      "subtitleEn": "Five parts that fit any subject",
+      "subtitleAr": "خمسة أجزاء تناسب أي مادة",
+      "items": [
+        {
+          "id": "opening",
+          "titleEn": "Retrieve, do not review",
+          "titleAr": "استرجع لا راجع",
+          "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
+          "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write three retrieval questions",
+              "ar": "اكتب ثلاثة أسئلة استرجاع"
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "titleEn": "Model before practice",
+          "titleAr": "اعرض المثال قبل التدريب",
+          "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
+          "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Plan the worked example",
+              "ar": "خطط للمثال المحلول"
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "titleEn": "The exit ticket decides tomorrow",
+          "titleAr": "تذكرة الخروج تحدد الغد",
+          "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
+          "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the exit question before the lesson",
+              "ar": "اكتب سؤال الخروج قبل الدرس"
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "buffer",
-     "titleEn": "Leave a buffer lesson",
-     "titleAr": "اترك درساً احتياطياً",
-     "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
-     "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Add one buffer lesson per unit",
-       "ar": "أضف درساً احتياطياً لكل وحدة"
-      }
-     ]
+      "id": "records",
+      "titleEn": "Records and privacy",
+      "titleAr": "السجلات والخصوصية",
+      "subtitleEn": "A plan is a document other people read",
+      "subtitleAr": "الخطة وثيقة يقرأها آخرون",
+      "items": [
+        {
+          "id": "local",
+          "titleEn": "On this device, exported weekly",
+          "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
+          "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
+          "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Export the week every Friday",
+              "ar": "صدّر الأسبوع كل جمعة"
+            }
+          ]
+        },
+        {
+          "id": "pupils",
+          "titleEn": "No pupil data in the plan",
+          "titleAr": "لا بيانات طلاب في الخطة",
+          "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
+          "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Keep pupil names out of lesson notes",
+              "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "sequence",
-     "titleEn": "Sequence the unit before the first lesson",
-     "titleAr": "رتّب الوحدة قبل الدرس الأول",
-     "bodyEn": "Write the unit's five or six lessons in order, each with the one thing students should be able to do at its end. If two lessons have the same objective, one of them is practice, and naming it practice stops you planning the same lesson twice.",
-     "bodyAr": "اكتب دروس الوحدة الخمسة أو الستة بالترتيب، ولكل درس الشيء الواحد الذي ينبغي أن يستطيعه الطالب في نهايته. وإن تشابه هدفا درسين فأحدهما تدريب، وتسميته تدريباً تمنعك من تخطيط الدرس نفسه مرتين.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the unit's lessons in order with one outcome each",
-       "ar": "اكتب دروس الوحدة بالترتيب بهدف واحد لكل درس"
-      }
-     ]
+      "id": "week",
+      "titleEn": "The week you actually teach",
+      "titleAr": "الأسبوع الذي تدرّسه فعلاً",
+      "subtitleEn": "Five lessons and the things that interrupt them",
+      "subtitleAr": "خمس حصص وما يعترضها",
+      "items": [
+        {
+          "id": "slack",
+          "titleEn": "Leave one lesson of slack",
+          "titleAr": "اترك حصة احتياطية",
+          "bodyEn": "A week planned to the minute breaks on the first fire drill. Plan four lessons and keep the fifth for the thing that ran long, and the unit finishes on time instead of finishing short.",
+          "bodyAr": "الأسبوع المخطط بالدقيقة ينكسر عند أول تجربة إخلاء. خطّط أربع حصص واحفظ الخامسة لما طال، فتنتهي الوحدة في وقتها بدل أن تنتهي ناقصة.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Leave one lesson unplanned as slack",
+              "ar": "اترك حصة واحدة غير مخططة كاحتياط"
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "titleEn": "Copy last week, then change two things",
+          "titleAr": "انسخ الأسبوع الماضي ثم غيّر أمرين",
+          "bodyEn": "Most weeks repeat their shape: same classes, same rhythm. Copying last week's plan and changing the topic and the activity takes ten minutes; writing the week from an empty page takes forty and produces the same week.",
+          "bodyAr": "معظم الأسابيع تكرر شكلها: الصفوف نفسها والإيقاع نفسه. نسخ خطة الأسبوع الماضي وتغيير الموضوع والنشاط يستغرق عشر دقائق، وكتابة الأسبوع من صفحة فارغة تستغرق أربعين وتنتج الأسبوع نفسه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Copy last week before you write anything new",
+              "ar": "انسخ الأسبوع الماضي قبل كتابة أي جديد"
+            }
+          ]
+        },
+        {
+          "id": "buffer",
+          "titleEn": "The lesson after a break",
+          "titleAr": "الدرس بعد العطلة",
+          "bodyEn": "The first lesson back is not a teaching lesson, whatever the plan says. Put retrieval of the last unit there rather than new content, and the new content lands in a class that remembers what it needs.",
+          "bodyAr": "الدرس الأول بعد العطلة ليس درس تعليم مهما قال المخطط. ضع فيه استرجاع الوحدة السابقة لا محتوى جديداً، فيصل المحتوى الجديد إلى صف يتذكر ما يحتاجه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Put retrieval, not new content, in the first lesson back",
+              "ar": "ضع الاسترجاع لا المحتوى الجديد في أول درس بعد العطلة"
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "assess",
-     "titleEn": "Plan the assessment second",
-     "titleAr": "خطّط التقييم ثانياً",
-     "bodyEn": "Write the assessment before the lessons that lead to it. A unit planned forwards usually ends with a test that asks for something no lesson taught; planned backwards, every lesson has a reason to exist.",
-     "bodyAr": "اكتب التقييم قبل الدروس التي تفضي إليه. الوحدة المخططة إلى الأمام تنتهي عادة باختبار يسأل عما لم يدرّسه درس، والمخططة إلى الخلف يكون لكل درس فيها سبب.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the assessment before the lessons",
-       "ar": "اكتب التقييم قبل الدروس"
-      }
-     ]
+      "id": "plans",
+      "titleEn": "Plans that survive the year",
+      "titleAr": "خطط تصمد السنة",
+      "subtitleEn": "Write once, reuse next term",
+      "subtitleAr": "اكتبها مرة وأعد استخدامها الفصل القادم",
+      "items": [
+        {
+          "id": "resources",
+          "titleEn": "Name the resource, not the topic",
+          "titleAr": "سمِّ المورد لا الموضوع",
+          "bodyEn": "\"Worksheet 3.4, questions 1 to 6\" can be found next year; \"the fractions sheet\" cannot. A plan that names the file, the page and the link is a plan you can hand to a colleague or to yourself in twelve months.",
+          "bodyAr": "«ورقة العمل ٣٫٤، الأسئلة ١ إلى ٦» يمكن إيجادها العام القادم، و«ورقة الكسور» لا يمكن. الخطة التي تسمي الملف والصفحة والرابط خطة تسلمها لزميل أو لنفسك بعد عام.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Name the file and page for every resource",
+              "ar": "سمِّ الملف والصفحة لكل مورد"
+            }
+          ]
+        },
+        {
+          "id": "reflect",
+          "titleEn": "One line after the lesson",
+          "titleAr": "سطر بعد الدرس",
+          "bodyEn": "Thirty seconds after the lesson, write what you would change. The note is worth more than the plan, because next year the plan tells you what you intended and the note tells you what happened.",
+          "bodyAr": "ثلاثون ثانية بعد الدرس اكتب ما كنت ستغيّره. الملاحظة أنفع من الخطة، لأن الخطة تخبرك العام القادم بما نويت والملاحظة بما حدث.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write one line after teaching it",
+              "ar": "اكتب سطراً بعد تدريس الدرس"
+            }
+          ]
+        },
+        {
+          "id": "standards",
+          "titleEn": "Tag the standard once",
+          "titleAr": "علّم المعيار مرة",
+          "bodyEn": "Attach the standard code to the lesson, not to the unit, and the coverage question answers itself at the end of term: which codes were taught, which were assessed, which never appeared.",
+          "bodyAr": "أرفق رمز المعيار بالدرس لا بالوحدة، فيجيب سؤال التغطية نفسه في نهاية الفصل: أي الرموز دُرست، وأيها قُيّم، وأيها لم يظهر.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Tag each lesson with its standard code",
+              "ar": "علّم كل درس برمز معياره"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "titleEn": "A plan someone else can teach",
+      "titleAr": "خطة يستطيع غيرك تدريسها",
+      "subtitleEn": "Cover, sickness, and the file you leave behind",
+      "subtitleAr": "التغطية والمرض والملف الذي تتركه",
+      "items": [
+        {
+          "id": "cover",
+          "titleEn": "One page a cover teacher can run",
+          "titleAr": "صفحة يديرها البديل",
+          "bodyEn": "The cover page is not the unit plan: it is today's lesson, the resources, the two students who need a nudge and what to do if the class finishes early. A cover teacher with the unit plan will teach the wrong lesson confidently.",
+          "bodyAr": "صفحة التغطية ليست خطة الوحدة: هي درس اليوم والموارد والطالبان اللذان يحتاجان دفعة وما يُفعل إن انتهى الصف مبكراً. والبديل الذي بيده خطة الوحدة سيدرّس الدرس الخطأ بثقة.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the cover page from today's lesson",
+              "ar": "اكتب صفحة التغطية من درس اليوم"
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "titleEn": "Where the files live",
+          "titleAr": "أين تعيش الملفات",
+          "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
+          "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Name the folder the way you name the unit",
+              "ar": "سمِّ المجلد كما تسمي الوحدة"
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "titleEn": "Archive the year, do not delete it",
+          "titleAr": "أرشِف السنة ولا تحذفها",
+          "bodyEn": "The plan you taught this year is next year's first draft. Keep it by year and unit, and the second time through a course takes a third of the time the first one did.",
+          "bodyAr": "خطة هذه السنة هي مسودة العام القادم الأولى. احفظها بالسنة والوحدة، فتأخذ المرة الثانية في المقرر ثلث وقت الأولى.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Archive this year's plans by unit",
+              "ar": "أرشِف خطط هذه السنة بالوحدة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seating",
+      "titleEn": "Seats that do a job",
+      "titleAr": "مقاعد لها وظيفة",
+      "subtitleEn": "A seating plan is a decision about the room, not a chart of names",
+      "subtitleAr": "خطة الجلوس قرارٌ في الغرفة لا جدول أسماء",
+      "items": [
+        {
+          "id": "front",
+          "titleEn": "Who sits at the front, and why",
+          "titleAr": "من يجلس في المقدمة ولماذا",
+          "bodyEn": "The front row is a working seat: a child who cannot see the board, one who cannot hear you from the back, and one who loses the thread within a minute all belong there, and the reason is written on the roster so nobody has to guess next term. Sitting at the front is not a punishment and must never be used as one, or the child who needs it starts the year embarrassed about the seat that helps them.",
+          "bodyAr": "الصف الأول مقعد عمل: من لا يرى السبورة، ومن لا يسمعك من المؤخرة، ومن يفقد الخيط في دقيقة، مكانهم هناك، والسبب مكتوب في القائمة حتى لا يخمّن أحد في الفصل القادم. والجلوس في المقدمة ليس عقاباً ولا يجوز استخدامه كذلك، وإلا بدأ الطالب الذي يحتاجه عامه محرجاً من المقعد الذي ينفعه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Mark the children who need the front, with the reason",
+              "ar": "أشّر الطلاب الذين يحتاجون المقدمة مع ذكر السبب"
+            },
+            {
+              "id": "t2",
+              "en": "Say in one sentence why that seat is not a sanction",
+              "ar": "اشرح بجملة واحدة لماذا ليس هذا المقعد عقاباً"
+            }
+          ]
+        },
+        {
+          "id": "pairs",
+          "titleEn": "Keep-apart pairs",
+          "titleAr": "الثنائيات التي تُفرَّق",
+          "bodyEn": "A keep-apart pair is recorded once, on the roster, and checked before the room is printed: two children who talk instead of work, or a pair with a history that ended badly. Record it without a reason in the open, because the roster may be seen; the seating screen flags the pair when they land side by side, which is the moment to move one of them, not in front of the class.",
+          "bodyAr": "الثنائي الذي يجب تفريقه يُسجَّل مرة واحدة في القائمة ويُفحص قبل طباعة الغرفة: طالبان يتحدثان بدل العمل، أو ثنائي انتهت علاقته بشكل سيئ. سجّله دون سبب مكتوب في العلن لأن القائمة قد تُرى؛ وشاشة الجلوس تنبّه إذا جلسا متجاورين، وهي لحظة نقل أحدهما لا لحظة مواجهتهما أمام الصف.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Record the pair, then seat the class and check the flag",
+              "ar": "سجّل الثنائي ثم اجلس الصف وتحقّق من التنبيه"
+            }
+          ]
+        },
+        {
+          "id": "reseat",
+          "titleEn": "When to reseat",
+          "titleAr": "متى تعيد ترتيب الجلوس",
+          "bodyEn": "Reseat between units, not between incidents. A room that changes after every difficult lesson teaches the class that the seating is a reaction to behaviour, and the children start reading their seat as a verdict. One arrangement per unit gives you a fair comparison when you ask whether the change helped.",
+          "bodyAr": "أعد الترتيب بين الوحدات لا بعد كل حادثة. فالغرفة التي تتغير بعد كل درس صعب تعلّم الصف أن الجلوس ردّ فعل على السلوك، ويبدأ الطلاب بقراءة مقاعدهم كحكم عليهم. وترتيب واحد لكل وحدة يمنحك مقارنة عادلة حين تسأل هل أفاد التغيير.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Change the room at a unit boundary, not mid-week",
+              "ar": "غيّر الغرفة عند حدّ الوحدة لا في منتصف الأسبوع"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "titleEn": "The room decides what you can teach",
+          "titleAr": "الغرفة تحدّد ما تستطيع تدريسه",
+          "bodyEn": "Rows suit explanation and testing; groups suit talk and joint work; a horseshoe suits discussion. Whichever you choose, every child needs a clear line to the board and a way out that does not cross the teacher's desk. The seating screen counts the room and the seats per row so that what you print is what is there, not what you hoped was there.",
+          "bodyAr": "الصفوف تناسب الشرح والاختبار، والمجموعات تناسب الحوار والعمل المشترك، والترتيب الهلالي يناسب المناقشة. وأياً اخترت فكل طالب يحتاج خط نظر واضحاً إلى السبورة ومخرجاً لا يمر فوق مكتب المعلم. وتحصي شاشة الجلوس الغرفة والمقاعد في كل صف ليكون المطبوع ما هو موجود لا ما تتمناه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Walk the room and check every seat can see the board",
+              "ar": "امشِ في الغرفة وتأكد أن كل مقعد يرى السبورة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "titleEn": "Marking with a grid",
+      "titleAr": "التصحيح بسلّم تقييم",
+      "subtitleEn": "Weights, bands and a mark you can defend to a parent",
+      "subtitleAr": "الأوزان والمستويات ودرجة تستطيع الدفاع عنها أمام والد",
+      "items": [
+        {
+          "id": "weights",
+          "titleEn": "Weights are a claim about what matters",
+          "titleAr": "الوزن تصريح بما يهم",
+          "bodyEn": "A criterion weighted 70% says that most of the mark is that thing; 30% says the rest is the remainder. If the weights do not add to 100 the arithmetic still works, but the percentage on the screen stops meaning what a parent will read into it, so set the weights before the first piece of work and leave them alone for the term.",
+          "bodyAr": "معيار وزنه ٧٠٪ يقول إن معظم الدرجة من هذا الشيء، و٣٠٪ يقول إن الباقي تكميل. وإن لم تجمع الأوزان ١٠٠ فالحساب يبقى صحيحاً، لكن النسبة على الشاشة تتوقف عن معنى ما سيقرأه والد فيها، فاضبط الأوزان قبل أول عمل واتركها طوال الفصل.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Set the weights before the first assignment, not after",
+              "ar": "اضبط الأوزان قبل أول تكليف لا بعده"
+            }
+          ]
+        },
+        {
+          "id": "bands",
+          "titleEn": "Four bands, each described",
+          "titleAr": "أربعة مستويات لكل منها وصف",
+          "bodyEn": "A band is only usable if two teachers reading the same script would place it in the same band. That means describing what the work does, not how good it is: \"position stated and sustained with evidence\" rather than \"excellent\". The grid asks for a line at level 1 and a line at level 4, because those two are the ones a student argues about.",
+          "bodyAr": "المستوى لا يُستخدم إلا إذا وضع معلمان يقرآن النص نفسه العمل في المستوى نفسه. وهذا يعني وصف ما يفعله العمل لا جودته: «موقف معلن ومدعوم بالأدلة» بدل «ممتاز». ويسأل السلّم عن سطر عند المستوى ١ وسطر عند المستوى ٤، لأنهما المستويان اللذان يجادل فيهما الطالب.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the level 1 and level 4 descriptors for every criterion",
+              "ar": "اكتب وصفي المستوى ١ و٤ لكل معيار"
+            }
+          ]
+        },
+        {
+          "id": "moderation",
+          "titleEn": "Two teachers, one grid",
+          "titleAr": "معلمان وسلّم واحد",
+          "bodyEn": "Before marks go out, swap three scripts with a colleague and mark them on the same grid. Where the two marks differ by a whole band, the descriptor is the problem more often than the script is, and fixing the descriptor fixes every future disagreement at once.",
+          "bodyAr": "قبل إعلان الدرجات بادل ثلاث أوراق مع زميل وصححاها على السلّم نفسه. وحيث تختلف الدرجتان بمستوى كامل فالوصف هو المشكلة في أكثر الأحيان لا الورقة، وإصلاح الوصف يحل كل خلاف قادم مرة واحدة.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Swap three scripts before the marks are published",
+              "ar": "بادل ثلاث أوراق قبل إعلان الدرجات"
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "titleEn": "From the mark to the next step",
+          "titleAr": "من الدرجة إلى الخطوة التالية",
+          "bodyEn": "The lowest criterion on the grid is the feedback: it names exactly what to do next, and it is already weighted, so the student can see how much it is worth. One strength and one next step beats a paragraph of comments that repeats the mark back to the child.",
+          "bodyAr": "المعيار الأدنى في السلّم هو التغذية الراجعة: يسمّي ما يجب فعله تالياً، وهو موزون سلفاً فيرى الطالب قيمته. وقوة واحدة وخطوة تالية أفضل من فقرة تعيد على الطالب درجته بصياغة أخرى.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write one next step from the lowest criterion",
+              "ar": "اكتب خطوة تالية واحدة من المعيار الأدنى"
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "titleEn": "The mark belongs in the class record",
+          "titleAr": "الدرجة مكانها سجل الصف",
+          "bodyEn": "A mark on a screen nobody can hand back is not a record. Save it against the student it was made for, with the date and the levels that produced it, so a parent meeting in March can be answered from the same numbers the student saw in October - and so a second teacher covering the class knows where each child stands.",
+          "bodyAr": "الدرجة على شاشة لا يمكن تسليمها ليست سجلاً. احفظها باسم الطالب الذي صُنعت له مع التاريخ والمستويات التي أنتجتها، ليكون لقاء الوالد في مارس مجاباً من الأرقام نفسها التي رآها الطالب في أكتوبر، وليعرف المعلم البديل أين يقف كل طالب.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Save every mark against its student on the day you mark it",
+              "ar": "احفظ كل درجة باسم طالبها يوم تصححها"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "titleEn": "The daily register",
+      "titleAr": "السجل اليومي",
+      "subtitleEn": "Five minutes that decides a term",
+      "subtitleAr": "خمس دقائق تحدد فصلاً",
+      "items": [
+        {
+          "id": "take",
+          "titleEn": "Take it at the start, not the end",
+          "titleAr": "خذه في البداية لا في النهاية",
+          "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
+          "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Take the register in the first five minutes",
+              "ar": "خذ السجل في الدقائق الخمس الأولى"
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "titleEn": "Look for the pattern, not the day",
+          "titleAr": "ابحث عن النمط لا عن اليوم",
+          "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
+          "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Read one student's absences by weekday",
+              "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "titleEn": "Mark the whole class present, then the exceptions",
+          "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
+          "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
+          "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Start from all present every morning",
+              "ar": "ابدأ من «الكل حاضر» كل صباح"
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "titleEn": "Late is not absent",
+          "titleAr": "المتأخر ليس غائباً",
+          "bodyEn": "A student who arrives at nine has attended, and recording them absent turns a punctuality problem into an attendance problem. Record late, note the minutes, and let the attendance rate stay true while the lateness pattern stays visible.",
+          "bodyAr": "الطالب الذي يصل التاسعة قد حضر، وتسجيله غائباً يحوّل مشكلة انضباط إلى مشكلة حضور. سجّله متأخراً واذكر الدقائق، ليبقى معدل الحضور صحيحاً ويبقى نمط التأخر ظاهراً.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Record late with the minutes, never absent",
+              "ar": "سجّل المتأخر بدقائقه ولا تسجله غائباً"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "titleEn": "Policy and fairness",
+      "titleAr": "السياسة والعدالة",
+      "subtitleEn": "What the school requires, and what you record",
+      "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
+      "items": [
+        {
+          "id": "threshold",
+          "titleEn": "Know the threshold",
+          "titleAr": "اعرف الحد",
+          "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
+          "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write down the school's threshold",
+              "ar": "اكتب نسبة مدرستك"
+            }
+          ]
+        },
+        {
+          "id": "excused",
+          "titleEn": "Excused is not absent",
+          "titleAr": "بعذر ليس غياباً",
+          "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
+          "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Keep excused in its own status",
+              "ar": "أبقِ بعذر حالة مستقلة"
+            }
+          ]
+        },
+        {
+          "id": "excusedreason",
+          "titleEn": "Excused needs a reason on file",
+          "titleAr": "العذر يحتاج سبباً محفوظاً",
+          "bodyEn": "Excused without a reason is a gap in the record that nobody can defend in June. One line saying what the reason was and who gave it turns an excused mark into evidence, and takes four seconds at the time.",
+          "bodyAr": "العذر بلا سبب ثغرة في السجل لا يدافع عنها أحد في يونيو. سطر يذكر السبب ومن أعطاه يحوّل علامة العذر إلى دليل، ويكلّف أربع ثوانٍ وقتها.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Write the reason and who gave it",
+              "ar": "اكتب السبب ومن أعطاه"
+            }
+          ]
+        },
+        {
+          "id": "same",
+          "titleEn": "The same rule for every student",
+          "titleAr": "القاعدة نفسها لكل طالب",
+          "bodyEn": "A register is evidence, and evidence with exceptions applied by mood is worth nothing. Whatever your policy on lateness or excused absence, write it once and apply it to the student you like and the one you do not.",
+          "bodyAr": "السجل دليل، والدليل الذي تُطبَّق عليه استثناءات بحسب المزاج لا قيمة له. أي سياسة تتخذها للتأخر أو العذر اكتبها مرة وطبّقها على الطالب الذي تحبه والذي لا تحبه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Apply the policy to the difficult case first",
+              "ar": "طبّق السياسة على الحالة الصعبة أولاً"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "titleEn": "Across the term",
+      "titleAr": "عبر الفصل",
+      "subtitleEn": "What a term of marks is for",
+      "subtitleAr": "لماذا تُجمع سجلات فصل كامل",
+      "items": [
+        {
+          "id": "threshold",
+          "titleEn": "A threshold you set, not one you discover",
+          "titleAr": "حد تحدده لا تكتشفه",
+          "bodyEn": "Decide in week one what counts as a concern, say 90 percent, and apply it to everyone from the first month. A threshold invented in the last week catches the students you already noticed and misses the quiet ones.",
+          "bodyAr": "حدد في الأسبوع الأول ما يعد مبعث قلق، مثل ٩٠٪، وطبّقه على الجميع من الشهر الأول. والحد المستحدث في الأسبوع الأخير يلتقط من لاحظته أصلاً ويفوّت الهادئين.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Set the concern threshold before term starts",
+              "ar": "حدد حد القلق قبل بدء الفصل"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "titleEn": "The one-page term summary",
+          "titleAr": "ملخص الفصل في صفحة",
+          "bodyEn": "At the end of a term, one page per class answers the questions a head of year asks: the rate, the students under the threshold, the days that cluster, and what changed after the first calls.",
+          "bodyAr": "في نهاية الفصل تجيب صفحة واحدة لكل صف عن أسئلة رئاسة السنة: المعدل، والطلاب تحت الحد، والأيام المتجمعة، وما تغيّر بعد الاتصالات الأولى.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Print the term summary for each class",
+              "ar": "اطبع ملخص الفصل لكل صف"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "titleEn": "When the register becomes a letter",
+      "titleAr": "حين يصبح السجل خطاباً",
+      "subtitleEn": "What a school can stand behind",
+      "subtitleAr": "ما تستطيع المدرسة الدفاع عنه",
+      "items": [
+        {
+          "id": "dates",
+          "titleEn": "Dates, not totals",
+          "titleAr": "تواريخ لا مجاميع",
+          "bodyEn": "\"Absent 14 times\" invites an argument; a list of the fourteen dates with the day of the week invites a conversation. The dates can be checked against the class register by anyone, which is exactly why they end the argument.",
+          "bodyAr": "«غاب ١٤ مرة» تفتح جدالاً، وقائمة التواريخ الأربعة عشر مع أيام الأسبوع تفتح حديثاً. والتواريخ يمكن لأي أحد مطابقتها مع سجل الصف، وهذا بالضبط ما ينهي الجدال.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "List the dates, not the count",
+              "ar": "اسرد التواريخ لا العدد"
+            }
+          ]
+        },
+        {
+          "id": "balance",
+          "titleEn": "Say what was done before the letter",
+          "titleAr": "اذكر ما فُعل قبل الخطاب",
+          "bodyEn": "A letter that opens with a warning reads as a first contact even when it is the fifth. Put the calls and the dates in the first paragraph, so the letter is the record of a process rather than the start of one.",
+          "bodyAr": "الخطاب الذي يبدأ بتحذير يُقرأ كأول تواصل ولو كان الخامس. ضع الاتصالات وتواريخها في الفقرة الأولى، ليكون الخطاب سجل عملية لا بدايتها.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Put the earlier contacts in the first paragraph",
+              "ar": "ضع التواصل السابق في الفقرة الأولى"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "titleEn": "End with what happens next",
+          "titleAr": "اختم بما سيحدث بعد",
+          "bodyEn": "Every letter should say what the school will do next and what the family is asked to do, with a date. A letter that only reports the past leaves the reader with nothing to act on and the problem where it was.",
+          "bodyAr": "كل خطاب ينبغي أن يقول ما ستفعله المدرسة بعد ذلك وما يُطلب من الأسرة، مع تاريخ. والخطاب الذي يكتفي بالإخبار عن الماضي يترك القارئ بلا فعل والمشكلة مكانها.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Name the next step and the date",
+              "ar": "سمِّ الخطوة التالية والتاريخ"
+            }
+          ]
+        },
+        {
+          "id": "copy",
+          "titleEn": "Keep a copy of what you sent",
+          "titleAr": "احفظ نسخة مما أرسلت",
+          "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
+          "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "File the sent copy with the register",
+              "ar": "أرشِف النسخة المرسلة مع السجل"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "titleEn": "Sharing attendance safely",
+      "titleAr": "مشاركة الحضور بأمان",
+      "subtitleEn": "One student's record, not the class sheet",
+      "subtitleAr": "سجل طالب واحد لا ورقة الصف",
+      "items": [
+        {
+          "id": "one",
+          "titleEn": "Export one student, not the class",
+          "titleAr": "صدّر طالباً لا الصف",
+          "bodyEn": "When a parent asks about their child, the export is that child's dates. A whole-class export sent to one family is thirty students' attendance in the wrong hands, and it happens most often because it is the easier file to make.",
+          "bodyAr": "حين يسأل ولي أمر عن ابنه فالملف المصدر هو تواريخ ابنه. وتصدير الصف كله إلى أسرة واحدة يعني حضور ثلاثين طالباً في يد غير أهله، ويحدث غالباً لأنه الملف الأسهل إعداده.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Export the one student before you reply",
+              "ar": "صدّر الطالب الواحد قبل أن ترد"
+            }
+          ]
+        },
+        {
+          "id": "device",
+          "titleEn": "The register on one phone",
+          "titleAr": "السجل على هاتف واحد",
+          "bodyEn": "A register that lives on one device is a register that ends when the device does. Export on a schedule, keep the file somewhere else, and check once that it opens: the term summary is only as good as the copy you still have.",
+          "bodyAr": "السجل على جهاز واحد ينتهي بانتهائه. صدّر بجدول منتظم واحفظ الملف في مكان آخر وتحقق مرة أنه يُفتح: ملخص الفصل بقيمة النسخة التي ما زالت لديك.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Export the register and open the export once",
+              "ar": "صدّر السجل وافتح النسخة مرة"
+            }
+          ]
+        },
+        {
+          "id": "handover",
+          "titleEn": "What a cover teacher gets",
+          "titleAr": "ما يحصل عليه البديل",
+          "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
+          "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
+          "tasks": [
+            {
+              "id": "t1",
+              "en": "Leave today's roster for a cover teacher",
+              "ar": "اترك قائمة اليوم للمدرّس البديل"
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "daily",
-   "titleEn": "The shape of one lesson",
-   "titleAr": "شكل الدرس الواحد",
-   "subtitleEn": "Five parts that fit any subject",
-   "subtitleAr": "خمسة أجزاء تناسب أي مادة",
-   "items": [
-    {
-     "id": "opening",
-     "titleEn": "Retrieve, do not review",
-     "titleAr": "استرجع لا راجع",
-     "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
-     "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write three retrieval questions",
-       "ar": "اكتب ثلاثة أسئلة استرجاع"
-      }
-     ]
-    },
-    {
-     "id": "model",
-     "titleEn": "Model before practice",
-     "titleAr": "اعرض المثال قبل التدريب",
-     "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
-     "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Plan the worked example",
-       "ar": "خطط للمثال المحلول"
-      }
-     ]
-    },
-    {
-     "id": "exit",
-     "titleEn": "The exit ticket decides tomorrow",
-     "titleAr": "تذكرة الخروج تحدد الغد",
-     "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
-     "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the exit question before the lesson",
-       "ar": "اكتب سؤال الخروج قبل الدرس"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "records",
-   "titleEn": "Records and privacy",
-   "titleAr": "السجلات والخصوصية",
-   "subtitleEn": "A plan is a document other people read",
-   "subtitleAr": "الخطة وثيقة يقرأها آخرون",
-   "items": [
-    {
-     "id": "local",
-     "titleEn": "On this device, exported weekly",
-     "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
-     "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
-     "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Export the week every Friday",
-       "ar": "صدّر الأسبوع كل جمعة"
-      }
-     ]
-    },
-    {
-     "id": "pupils",
-     "titleEn": "No pupil data in the plan",
-     "titleAr": "لا بيانات طلاب في الخطة",
-     "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
-     "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Keep pupil names out of lesson notes",
-       "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "week",
-   "titleEn": "The week you actually teach",
-   "titleAr": "الأسبوع الذي تدرّسه فعلاً",
-   "subtitleEn": "Five lessons and the things that interrupt them",
-   "subtitleAr": "خمس حصص وما يعترضها",
-   "items": [
-    {
-     "id": "slack",
-     "titleEn": "Leave one lesson of slack",
-     "titleAr": "اترك حصة احتياطية",
-     "bodyEn": "A week planned to the minute breaks on the first fire drill. Plan four lessons and keep the fifth for the thing that ran long, and the unit finishes on time instead of finishing short.",
-     "bodyAr": "الأسبوع المخطط بالدقيقة ينكسر عند أول تجربة إخلاء. خطّط أربع حصص واحفظ الخامسة لما طال، فتنتهي الوحدة في وقتها بدل أن تنتهي ناقصة.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Leave one lesson unplanned as slack",
-       "ar": "اترك حصة واحدة غير مخططة كاحتياط"
-      }
-     ]
-    },
-    {
-     "id": "repeat",
-     "titleEn": "Copy last week, then change two things",
-     "titleAr": "انسخ الأسبوع الماضي ثم غيّر أمرين",
-     "bodyEn": "Most weeks repeat their shape: same classes, same rhythm. Copying last week's plan and changing the topic and the activity takes ten minutes; writing the week from an empty page takes forty and produces the same week.",
-     "bodyAr": "معظم الأسابيع تكرر شكلها: الصفوف نفسها والإيقاع نفسه. نسخ خطة الأسبوع الماضي وتغيير الموضوع والنشاط يستغرق عشر دقائق، وكتابة الأسبوع من صفحة فارغة تستغرق أربعين وتنتج الأسبوع نفسه.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Copy last week before you write anything new",
-       "ar": "انسخ الأسبوع الماضي قبل كتابة أي جديد"
-      }
-     ]
-    },
-    {
-     "id": "buffer",
-     "titleEn": "The lesson after a break",
-     "titleAr": "الدرس بعد العطلة",
-     "bodyEn": "The first lesson back is not a teaching lesson, whatever the plan says. Put retrieval of the last unit there rather than new content, and the new content lands in a class that remembers what it needs.",
-     "bodyAr": "الدرس الأول بعد العطلة ليس درس تعليم مهما قال المخطط. ضع فيه استرجاع الوحدة السابقة لا محتوى جديداً، فيصل المحتوى الجديد إلى صف يتذكر ما يحتاجه.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Put retrieval, not new content, in the first lesson back",
-       "ar": "ضع الاسترجاع لا المحتوى الجديد في أول درس بعد العطلة"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "plans",
-   "titleEn": "Plans that survive the year",
-   "titleAr": "خطط تصمد السنة",
-   "subtitleEn": "Write once, reuse next term",
-   "subtitleAr": "اكتبها مرة وأعد استخدامها الفصل القادم",
-   "items": [
-    {
-     "id": "resources",
-     "titleEn": "Name the resource, not the topic",
-     "titleAr": "سمِّ المورد لا الموضوع",
-     "bodyEn": "\"Worksheet 3.4, questions 1 to 6\" can be found next year; \"the fractions sheet\" cannot. A plan that names the file, the page and the link is a plan you can hand to a colleague or to yourself in twelve months.",
-     "bodyAr": "«ورقة العمل ٣٫٤، الأسئلة ١ إلى ٦» يمكن إيجادها العام القادم، و«ورقة الكسور» لا يمكن. الخطة التي تسمي الملف والصفحة والرابط خطة تسلمها لزميل أو لنفسك بعد عام.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Name the file and page for every resource",
-       "ar": "سمِّ الملف والصفحة لكل مورد"
-      }
-     ]
-    },
-    {
-     "id": "reflect",
-     "titleEn": "One line after the lesson",
-     "titleAr": "سطر بعد الدرس",
-     "bodyEn": "Thirty seconds after the lesson, write what you would change. The note is worth more than the plan, because next year the plan tells you what you intended and the note tells you what happened.",
-     "bodyAr": "ثلاثون ثانية بعد الدرس اكتب ما كنت ستغيّره. الملاحظة أنفع من الخطة، لأن الخطة تخبرك العام القادم بما نويت والملاحظة بما حدث.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write one line after teaching it",
-       "ar": "اكتب سطراً بعد تدريس الدرس"
-      }
-     ]
-    },
-    {
-     "id": "standards",
-     "titleEn": "Tag the standard once",
-     "titleAr": "علّم المعيار مرة",
-     "bodyEn": "Attach the standard code to the lesson, not to the unit, and the coverage question answers itself at the end of term: which codes were taught, which were assessed, which never appeared.",
-     "bodyAr": "أرفق رمز المعيار بالدرس لا بالوحدة، فيجيب سؤال التغطية نفسه في نهاية الفصل: أي الرموز دُرست، وأيها قُيّم، وأيها لم يظهر.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Tag each lesson with its standard code",
-       "ar": "علّم كل درس برمز معياره"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "handover",
-   "titleEn": "A plan someone else can teach",
-   "titleAr": "خطة يستطيع غيرك تدريسها",
-   "subtitleEn": "Cover, sickness, and the file you leave behind",
-   "subtitleAr": "التغطية والمرض والملف الذي تتركه",
-   "items": [
-    {
-     "id": "cover",
-     "titleEn": "One page a cover teacher can run",
-     "titleAr": "صفحة يديرها البديل",
-     "bodyEn": "The cover page is not the unit plan: it is today's lesson, the resources, the two students who need a nudge and what to do if the class finishes early. A cover teacher with the unit plan will teach the wrong lesson confidently.",
-     "bodyAr": "صفحة التغطية ليست خطة الوحدة: هي درس اليوم والموارد والطالبان اللذان يحتاجان دفعة وما يُفعل إن انتهى الصف مبكراً. والبديل الذي بيده خطة الوحدة سيدرّس الدرس الخطأ بثقة.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the cover page from today's lesson",
-       "ar": "اكتب صفحة التغطية من درس اليوم"
-      }
-     ]
-    },
-    {
-     "id": "files",
-     "titleEn": "Where the files live",
-     "titleAr": "أين تعيش الملفات",
-     "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
-     "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Name the folder the way you name the unit",
-       "ar": "سمِّ المجلد كما تسمي الوحدة"
-      }
-     ]
-    },
-    {
-     "id": "archive",
-     "titleEn": "Archive the year, do not delete it",
-     "titleAr": "أرشِف السنة ولا تحذفها",
-     "bodyEn": "The plan you taught this year is next year's first draft. Keep it by year and unit, and the second time through a course takes a third of the time the first one did.",
-     "bodyAr": "خطة هذه السنة هي مسودة العام القادم الأولى. احفظها بالسنة والوحدة، فتأخذ المرة الثانية في المقرر ثلث وقت الأولى.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Archive this year's plans by unit",
-       "ar": "أرشِف خطط هذه السنة بالوحدة"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "daily",
-   "titleEn": "The daily register",
-   "titleAr": "السجل اليومي",
-   "subtitleEn": "Five minutes that decides a term",
-   "subtitleAr": "خمس دقائق تحدد فصلاً",
-   "items": [
-    {
-     "id": "take",
-     "titleEn": "Take it at the start, not the end",
-     "titleAr": "خذه في البداية لا في النهاية",
-     "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
-     "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Take the register in the first five minutes",
-       "ar": "خذ السجل في الدقائق الخمس الأولى"
-      }
-     ]
-    },
-    {
-     "id": "pattern",
-     "titleEn": "Look for the pattern, not the day",
-     "titleAr": "ابحث عن النمط لا عن اليوم",
-     "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
-     "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Read one student's absences by weekday",
-       "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
-      }
-     ]
-    },
-    {
-     "id": "speed",
-     "titleEn": "Mark the whole class present, then the exceptions",
-     "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
-     "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
-     "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Start from all present every morning",
-       "ar": "ابدأ من «الكل حاضر» كل صباح"
-      }
-     ]
-    },
-    {
-     "id": "late",
-     "titleEn": "Late is not absent",
-     "titleAr": "المتأخر ليس غائباً",
-     "bodyEn": "A student who arrives at nine has attended, and recording them absent turns a punctuality problem into an attendance problem. Record late, note the minutes, and let the attendance rate stay true while the lateness pattern stays visible.",
-     "bodyAr": "الطالب الذي يصل التاسعة قد حضر، وتسجيله غائباً يحوّل مشكلة انضباط إلى مشكلة حضور. سجّله متأخراً واذكر الدقائق، ليبقى معدل الحضور صحيحاً ويبقى نمط التأخر ظاهراً.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Record late with the minutes, never absent",
-       "ar": "سجّل المتأخر بدقائقه ولا تسجله غائباً"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "policy",
-   "titleEn": "Policy and fairness",
-   "titleAr": "السياسة والعدالة",
-   "subtitleEn": "What the school requires, and what you record",
-   "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
-   "items": [
-    {
-     "id": "threshold",
-     "titleEn": "Know the threshold",
-     "titleAr": "اعرف الحد",
-     "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
-     "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write down the school's threshold",
-       "ar": "اكتب نسبة مدرستك"
-      }
-     ]
-    },
-    {
-     "id": "excused",
-     "titleEn": "Excused is not absent",
-     "titleAr": "بعذر ليس غياباً",
-     "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
-     "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Keep excused in its own status",
-       "ar": "أبقِ بعذر حالة مستقلة"
-      }
-     ]
-    },
-    {
-     "id": "excused",
-     "titleEn": "Excused needs a reason on file",
-     "titleAr": "العذر يحتاج سبباً محفوظاً",
-     "bodyEn": "Excused without a reason is a gap in the record that nobody can defend in June. One line saying what the reason was and who gave it turns an excused mark into evidence, and takes four seconds at the time.",
-     "bodyAr": "العذر بلا سبب ثغرة في السجل لا يدافع عنها أحد في يونيو. سطر يذكر السبب ومن أعطاه يحوّل علامة العذر إلى دليل، ويكلّف أربع ثوانٍ وقتها.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Write the reason and who gave it",
-       "ar": "اكتب السبب ومن أعطاه"
-      }
-     ]
-    },
-    {
-     "id": "same",
-     "titleEn": "The same rule for every student",
-     "titleAr": "القاعدة نفسها لكل طالب",
-     "bodyEn": "A register is evidence, and evidence with exceptions applied by mood is worth nothing. Whatever your policy on lateness or excused absence, write it once and apply it to the student you like and the one you do not.",
-     "bodyAr": "السجل دليل، والدليل الذي تُطبَّق عليه استثناءات بحسب المزاج لا قيمة له. أي سياسة تتخذها للتأخر أو العذر اكتبها مرة وطبّقها على الطالب الذي تحبه والذي لا تحبه.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Apply the policy to the difficult case first",
-       "ar": "طبّق السياسة على الحالة الصعبة أولاً"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "terms",
-   "titleEn": "Across the term",
-   "titleAr": "عبر الفصل",
-   "subtitleEn": "What a term of marks is for",
-   "subtitleAr": "لماذا تُجمع سجلات فصل كامل",
-   "items": [
-    {
-     "id": "threshold",
-     "titleEn": "A threshold you set, not one you discover",
-     "titleAr": "حد تحدده لا تكتشفه",
-     "bodyEn": "Decide in week one what counts as a concern, say 90 percent, and apply it to everyone from the first month. A threshold invented in the last week catches the students you already noticed and misses the quiet ones.",
-     "bodyAr": "حدد في الأسبوع الأول ما يعد مبعث قلق، مثل ٩٠٪، وطبّقه على الجميع من الشهر الأول. والحد المستحدث في الأسبوع الأخير يلتقط من لاحظته أصلاً ويفوّت الهادئين.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Set the concern threshold before term starts",
-       "ar": "حدد حد القلق قبل بدء الفصل"
-      }
-     ]
-    },
-    {
-     "id": "summary",
-     "titleEn": "The one-page term summary",
-     "titleAr": "ملخص الفصل في صفحة",
-     "bodyEn": "At the end of a term, one page per class answers the questions a head of year asks: the rate, the students under the threshold, the days that cluster, and what changed after the first calls.",
-     "bodyAr": "في نهاية الفصل تجيب صفحة واحدة لكل صف عن أسئلة رئاسة السنة: المعدل، والطلاب تحت الحد، والأيام المتجمعة، وما تغيّر بعد الاتصالات الأولى.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Print the term summary for each class",
-       "ar": "اطبع ملخص الفصل لكل صف"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "letters",
-   "titleEn": "When the register becomes a letter",
-   "titleAr": "حين يصبح السجل خطاباً",
-   "subtitleEn": "What a school can stand behind",
-   "subtitleAr": "ما تستطيع المدرسة الدفاع عنه",
-   "items": [
-    {
-     "id": "dates",
-     "titleEn": "Dates, not totals",
-     "titleAr": "تواريخ لا مجاميع",
-     "bodyEn": "\"Absent 14 times\" invites an argument; a list of the fourteen dates with the day of the week invites a conversation. The dates can be checked against the class register by anyone, which is exactly why they end the argument.",
-     "bodyAr": "«غاب ١٤ مرة» تفتح جدالاً، وقائمة التواريخ الأربعة عشر مع أيام الأسبوع تفتح حديثاً. والتواريخ يمكن لأي أحد مطابقتها مع سجل الصف، وهذا بالضبط ما ينهي الجدال.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "List the dates, not the count",
-       "ar": "اسرد التواريخ لا العدد"
-      }
-     ]
-    },
-    {
-     "id": "balance",
-     "titleEn": "Say what was done before the letter",
-     "titleAr": "اذكر ما فُعل قبل الخطاب",
-     "bodyEn": "A letter that opens with a warning reads as a first contact even when it is the fifth. Put the calls and the dates in the first paragraph, so the letter is the record of a process rather than the start of one.",
-     "bodyAr": "الخطاب الذي يبدأ بتحذير يُقرأ كأول تواصل ولو كان الخامس. ضع الاتصالات وتواريخها في الفقرة الأولى، ليكون الخطاب سجل عملية لا بدايتها.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Put the earlier contacts in the first paragraph",
-       "ar": "ضع التواصل السابق في الفقرة الأولى"
-      }
-     ]
-    },
-    {
-     "id": "next",
-     "titleEn": "End with what happens next",
-     "titleAr": "اختم بما سيحدث بعد",
-     "bodyEn": "Every letter should say what the school will do next and what the family is asked to do, with a date. A letter that only reports the past leaves the reader with nothing to act on and the problem where it was.",
-     "bodyAr": "كل خطاب ينبغي أن يقول ما ستفعله المدرسة بعد ذلك وما يُطلب من الأسرة، مع تاريخ. والخطاب الذي يكتفي بالإخبار عن الماضي يترك القارئ بلا فعل والمشكلة مكانها.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Name the next step and the date",
-       "ar": "سمِّ الخطوة التالية والتاريخ"
-      }
-     ]
-    },
-    {
-     "id": "copy",
-     "titleEn": "Keep a copy of what you sent",
-     "titleAr": "احفظ نسخة مما أرسلت",
-     "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
-     "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "File the sent copy with the register",
-       "ar": "أرشِف النسخة المرسلة مع السجل"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "share",
-   "titleEn": "Sharing attendance safely",
-   "titleAr": "مشاركة الحضور بأمان",
-   "subtitleEn": "One student's record, not the class sheet",
-   "subtitleAr": "سجل طالب واحد لا ورقة الصف",
-   "items": [
-    {
-     "id": "one",
-     "titleEn": "Export one student, not the class",
-     "titleAr": "صدّر طالباً لا الصف",
-     "bodyEn": "When a parent asks about their child, the export is that child's dates. A whole-class export sent to one family is thirty students' attendance in the wrong hands, and it happens most often because it is the easier file to make.",
-     "bodyAr": "حين يسأل ولي أمر عن ابنه فالملف المصدر هو تواريخ ابنه. وتصدير الصف كله إلى أسرة واحدة يعني حضور ثلاثين طالباً في يد غير أهله، ويحدث غالباً لأنه الملف الأسهل إعداده.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Export the one student before you reply",
-       "ar": "صدّر الطالب الواحد قبل أن ترد"
-      }
-     ]
-    },
-    {
-     "id": "device",
-     "titleEn": "The register on one phone",
-     "titleAr": "السجل على هاتف واحد",
-     "bodyEn": "A register that lives on one device is a register that ends when the device does. Export on a schedule, keep the file somewhere else, and check once that it opens: the term summary is only as good as the copy you still have.",
-     "bodyAr": "السجل على جهاز واحد ينتهي بانتهائه. صدّر بجدول منتظم واحفظ الملف في مكان آخر وتحقق مرة أنه يُفتح: ملخص الفصل بقيمة النسخة التي ما زالت لديك.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Export the register and open the export once",
-       "ar": "صدّر السجل وافتح النسخة مرة"
-      }
-     ]
-    },
-    {
-     "id": "handover",
-     "titleEn": "What a cover teacher gets",
-     "titleAr": "ما يحصل عليه البديل",
-     "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
-     "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
-     "tasks": [
-      {
-       "id": "t1",
-       "en": "Leave today's roster for a cover teacher",
-       "ar": "اترك قائمة اليوم للمدرّس البديل"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

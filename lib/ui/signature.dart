@@ -197,7 +197,9 @@ class _RegisterGridState extends State<_RegisterGrid> {
 
     Color colour(String status) => switch (status) {
       'present' => p.primary,
-      'late' => p.accent,
+      // Late is a warning state, so it takes the warning colour - the accent is
+      // a calm teal and reads as "fine" here.
+      'late' => p.warning,
       'absent' => const Color(0xFFB3261E),
       _ => p.ink.withValues(alpha: 0.45),
     };
@@ -279,7 +281,7 @@ class _RegisterGridState extends State<_RegisterGrid> {
             ],
             colours: [
               p.primary,
-              p.accent,
+              p.warning,
               const Color(0xFFB3261E),
               p.ink.withValues(alpha: 0.35),
             ],
@@ -1710,7 +1712,7 @@ class _RoomGrid extends StatelessWidget {
         style: TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 12,
-          color: warnings == 0 ? p.primary : p.accent,
+          color: warnings == 0 ? p.primary : p.warning,
         ),
       ),
       child: Column(
@@ -1832,11 +1834,11 @@ class _Seat extends StatelessWidget {
       height: 46,
       decoration: BoxDecoration(
         color: flagged
-            ? p.accent.withValues(alpha: 0.16)
+            ? p.warning.withValues(alpha: 0.16)
             : p.primary.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: flagged ? p.accent : p.primary.withValues(alpha: 0.35),
+          color: flagged ? p.warning : p.primary.withValues(alpha: 0.35),
           width: flagged ? 1.6 : 1,
         ),
       ),
@@ -1850,7 +1852,7 @@ class _Seat extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: flagged ? p.accent : p.primary,
+              color: flagged ? p.warning : p.primary,
             ),
           ),
         ),

@@ -80,13 +80,26 @@ class SeatingPage extends StatelessWidget {
     final warnings = frontCount + pairCount;
     final beyondFour = students.where((r) => _int(r['row']) > 4).length;
 
-    String initials(String name) {
-      final parts = name.trim().split(RegExp(r'\s+'));
-      // Arabic initials are the first letter of the first name: two Arabic
-      // letters side by side read as a word, not as initials.
-      if (arabic) return parts.first.characters.first.toString();
-      if (parts.length == 1) return parts.first.characters.take(2).toString();
-      return '${parts.first.characters.first}${parts.last.characters.first}';
+    // A seat tile shows the name the teacher calls the child by, not initials.
+    // With a class of thirty, "MY" and "MH" beside each other are not a list
+    // anyone can read across a room, and the whole claim of this screen is that
+    // what is shown is what can be defended. The first name fits the tile; when
+    // two children share one, the last initial follows it so they stay apart.
+    final firstNameCounts = <String, int>{};
+    for (final r in students) {
+      final name = '${r['student'] ?? ''}'.trim();
+      if (name.isEmpty) continue;
+      final first = name.split(RegExp(r'\s+')).first;
+      firstNameCounts[first] = (firstNameCounts[first] ?? 0) + 1;
+    }
+    String seatLabel(String name) {
+      final parts =
+          name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+      if (parts.isEmpty) return '';
+      final first = parts.first;
+      if (parts.length == 1) return first;
+      final shared = (firstNameCounts[first] ?? 0) > 1;
+      return shared ? '$first ${parts.last.characters.first}' : first;
     }
 
     return Scaffold(
@@ -178,7 +191,7 @@ class SeatingPage extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(horizontal: 2),
                               child: _SeatCell(
                                 student: at(row, seat),
-                                initials: initials,
+                                seatLabel: seatLabel,
                                 warn: (s) =>
                                     needsFront(s) || keepApartViolation(s),
                                 arabic: arabic,
@@ -309,7 +322,7 @@ class _Figures extends StatelessWidget {
           arabic
               ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
               : (warnings == 1 ? 'warning' : 'warnings'),
-          colour: warnings == 0 ? p.primary : p.accent,
+          colour: warnings == 0 ? p.primary : p.warning,
         ),
         figure('$beyondFour', arabic ? 'بعد الصف الرابع' : 'beyond row 4'),
       ],
@@ -320,13 +333,13 @@ class _Figures extends StatelessWidget {
 class _SeatCell extends StatelessWidget {
   const _SeatCell({
     required this.student,
-    required this.initials,
+    required this.seatLabel,
     required this.warn,
     required this.arabic,
   });
 
   final Map<String, dynamic>? student;
-  final String Function(String) initials;
+  final String Function(String) seatLabel;
   final bool Function(Map<String, dynamic>) warn;
   final bool arabic;
 
@@ -345,22 +358,22 @@ class _SeatCell extends StatelessWidget {
         // every desk and the count then contradicts the picture.
         color: s == null
             ? Colors.transparent
-            : (flagged ? p.accent.withValues(alpha: 0.22) : p.ink.withValues(alpha: 0.05)),
+            : (flagged ? p.warning.withValues(alpha: 0.22) : p.ink.withValues(alpha: 0.05)),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: s == null
               ? p.ink.withValues(alpha: 0.10)
-              : (flagged ? p.accent : p.ink.withValues(alpha: 0.18)),
+              : (flagged ? p.warning : p.ink.withValues(alpha: 0.18)),
         ),
       ),
       child: s == null
           ? const SizedBox.shrink()
           : Text(
-              initials('${s['student']}'),
+              seatLabel('${s['student']}'),
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                color: flagged ? p.accent : p.ink,
+                color: flagged ? p.warning : p.ink,
               ),
             ),
     );
@@ -421,7 +434,7 @@ class _WarningList extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.warning_amber_rounded, size: 16, color: p.accent),
+                Icon(Icons.warning_amber_rounded, size: 16, color: p.warning),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(line, style: TextStyle(fontSize: 12, color: p.ink)),

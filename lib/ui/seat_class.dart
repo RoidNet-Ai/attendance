@@ -159,21 +159,32 @@ List<Map<String, dynamic>> _seat(
   // In a merged app the class list is its own store, so the seating action reads
   // and writes that store and never the lesson records beside it.
   final source = storeId == null ? c.records : c.extraRecordsOf(storeId);
-  final existing = {for (final r in source) '${r['student'] ?? ''}': r};
-  final front = <String>{
-    for (final r in source)
-      if (r['front'] == true) '${r['student'] ?? ''}',
-  };
-  final pairs = <String, String>{
-    for (final r in source)
-      if ('${r['pair'] ?? ''}'.isNotEmpty) '${r['student'] ?? ''}': '${r['pair']}',
+  // Each pasted name is matched to its own row, one row each. A name -> row map
+  // collapses two children who share a name into one seat carrying one child's
+  // keep-apart flag, and in an Arabic class two Mohammeds in one room is
+  // ordinary rather than an edge case. Taking the first unmatched row for each
+  // name keeps them apart and keeps each child's flags with the right child.
+  final unmatched = [...source];
+  final entries = <_SeatEntry>[];
+  for (final name in names) {
+    final index =
+        unmatched.indexWhere((r) => '${r['student'] ?? ''}'.trim() == name);
+    entries.add(
+      _SeatEntry(name, index < 0 ? null : unmatched.removeAt(index)),
+    );
+  }
+  final front = <int>{
+    for (var i = 0; i < entries.length; i++)
+      if (entries[i].row?['front'] == true) i,
   };
 
   // Front-row needs are placed first so they can take the first two rows before
   // anyone else does; the rest follow in the order the teacher pasted them.
-  final ordered = [
-    ...names.where(front.contains),
-    ...names.where((n) => !front.contains(n)),
+  final ordered = <int>[
+    for (var i = 0; i < entries.length; i++)
+      if (front.contains(i)) i,
+    for (var i = 0; i < entries.length; i++)
+      if (!front.contains(i)) i,
   ];
 
   final rows = (ordered.length / columns).ceil().clamp(1, 20);
@@ -211,11 +222,13 @@ List<Map<String, dynamic>> _seat(
     }
   }
 
-  bool clashes(String name, int row, int seat, Map<String, List<int>> placed) {
-    final tag = pairs[name];
-    if (tag == null) return false;
+  String pairTag(int index) => '${entries[index].row?['pair'] ?? ''}'.trim();
+
+  bool clashes(int index, int row, int seat, Map<int, List<int>> placed) {
+    final tag = pairTag(index);
+    if (tag.isEmpty) return false;
     for (final entry in placed.entries) {
-      if (pairs[entry.key] != tag) continue;
+      if (pairTag(entry.key) != tag) continue;
       final other = entry.value;
       if (other[0] == row && (other[1] - seat).abs() == 1) return true;
       if (other[1] == seat && (other[0] - row).abs() == 1) return true;
@@ -223,18 +236,19 @@ List<Map<String, dynamic>> _seat(
     return false;
   }
 
-  final placed = <String, List<int>>{};
+  final placed = <int, List<int>>{};
   final used = <String>{};
   final today = isoDate(DateTime.now());
   final out = <Map<String, dynamic>>[];
 
-  for (final name in ordered) {
-    final wantsFront = front.contains(name);
+  for (final index in ordered) {
+    final name = entries[index].name;
+    final wantsFront = front.contains(index);
     List<int>? chosen;
     for (final seat in seats) {
       if (used.contains('${seat[0]}:${seat[1]}')) continue;
       if (wantsFront && seat[0] > 2) continue;
-      if (clashes(name, seat[0], seat[1], placed)) continue;
+      if (clashes(index, seat[0], seat[1], placed)) continue;
       chosen = seat;
       break;
     }
@@ -245,19 +259,28 @@ List<Map<String, dynamic>> _seat(
       orElse: () => [rows, columns],
     );
     used.add('${chosen[0]}:${chosen[1]}');
-    placed[name] = chosen;
-    final previous = existing[name];
+    placed[index] = chosen;
+    final previous = entries[index].row;
     out.add({
       ...?previous,
-      'id': previous?['id'] ?? '${DateTime.now().microsecondsSinceEpoch}$name'.hashCode.toString(),
+      'id': previous?['id'] ??
+          '${DateTime.now().microsecondsSinceEpoch}$index',
       'student': name,
       'row': chosen[0],
       'seat': chosen[1],
-      'pair': pairs[name] ?? '',
+      'pair': pairTag(index),
       'front': wantsFront,
       'added': previous?['added'] ?? today,
       'notes': previous?['notes'] ?? '',
     });
   }
   return out;
+}
+
+/// One pasted name and the roster row it belongs to, if the child is already
+/// on the roster.
+class _SeatEntry {
+  _SeatEntry(this.name, this.row);
+  final String name;
+  final Map<String, dynamic>? row;
 }

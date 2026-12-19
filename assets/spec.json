@@ -1,1750 +1,1809 @@
 {
- "id": "attendance",
- "package": "com.roidnet.attendance",
- "nameEn": "Teacher Kit: Plan, Seat, Mark",
- "nameAr": "حقيبة المعلم: خطط ومقاعد",
- "shortNameEn": "Teacher Kit",
- "taglineEn": "The week plan, the seating and the marking, in one place",
- "taglineAr": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
- "descriptionEn": "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic. Offline, no account, Arabic and English.",
- "readmeEn": "Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.",
- "motif": "notebook",
- "homeVariant": "grid",
- "defaultCurrency": "USD",
- "freeLimit": 25,
- "private": true,
- "palette": {
-  "paper": "#FAF6EF",
-  "ink": "#20201C",
-  "primary": "#8A3B2E",
-  "accent": "#2F6B63"
- },
- "record": {
-  "oneEn": "Attendance line",
-  "oneAr": "سطر حضور",
-  "manyEn": "Attendance lines",
-  "manyAr": "أسطر الحضور",
-  "titleField": "student",
-  "amountField": "minutesLate",
-  "dateField": "date",
-  "groupField": "class",
-  "doneField": "notified",
-  "badgeField": "status"
- },
- "fields": [
-  {
-   "id": "student",
-   "type": "text",
-   "labelEn": "Student",
-   "labelAr": "الطالب",
-   "required": true,
-   "hintEn": "Name on the register",
-   "hintAr": "الاسم في السجل"
+  "id": "attendance",
+  "package": "com.roidnet.attendance",
+  "nameEn": "Teacher Kit: Plan, Seat, Mark",
+  "nameAr": "حقيبة المعلم: خطط ومقاعد",
+  "shortNameEn": "Teacher Kit",
+  "taglineEn": "The week plan, the seating and the marking, in one place",
+  "taglineAr": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
+  "descriptionEn": "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic. Offline, no account, Arabic and English.",
+  "readmeEn": "Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.",
+  "motif": "notebook",
+  "homeVariant": "grid",
+  "defaultCurrency": "USD",
+  "freeLimit": 25,
+  "private": true,
+  "palette": {
+    "paper": "#FAF6EF",
+    "ink": "#20201C",
+    "primary": "#8A3B2E",
+    "accent": "#2F6B63"
   },
-  {
-   "id": "class",
-   "type": "text",
-   "labelEn": "Class",
-   "labelAr": "الصف",
-   "required": true,
-   "hintEn": "Grade 8B",
-   "hintAr": "الصف الثامن ب"
-  },
-  {
-   "id": "date",
-   "type": "date",
-   "labelEn": "Date",
-   "labelAr": "التاريخ",
-   "required": true
-  },
-  {
-   "id": "status",
-   "type": "choice",
-   "labelEn": "Status",
-   "labelAr": "الحالة",
-   "options": [
-    {
-     "id": "present",
-     "en": "Present",
-     "ar": "حاضر"
-    },
-    {
-     "id": "absent",
-     "en": "Absent",
-     "ar": "غائب"
-    },
-    {
-     "id": "late",
-     "en": "Late",
-     "ar": "متأخر"
-    },
-    {
-     "id": "excused",
-     "en": "Excused",
-     "ar": "بعذر"
-    }
-   ]
-  },
-  {
-   "id": "minutesLate",
-   "type": "number",
-   "labelEn": "Minutes late",
-   "labelAr": "دقائق التأخير"
-  },
-  {
-   "id": "reason",
-   "type": "text",
-   "labelEn": "Reason",
-   "labelAr": "السبب",
-   "hintEn": "Only what you were told",
-   "hintAr": "فقط ما أُخبرت به"
-  },
-  {
-   "id": "notified",
-   "type": "bool",
-   "labelEn": "Guardian notified",
-   "labelAr": "أُبلغ ولي الأمر"
-  },
-  {
-   "id": "notes",
-   "type": "text",
-   "labelEn": "Note",
-   "labelAr": "ملاحظة"
-  }
- ],
- "tools": [
-  {
-   "id": "rate",
-   "titleEn": "Attendance rate",
-   "titleAr": "نسبة الحضور",
-   "bodyEn": "Sessions attended out of sessions held, as a percentage.",
-   "bodyAr": "الجلسات التي حضرها الطالب من الجلسات المنعقدة، كنسبة مئوية.",
-   "inputs": [
-    {
-     "id": "attended",
-     "labelEn": "Attended",
-     "labelAr": "حضر",
-     "type": "number"
-    },
-    {
-     "id": "held",
-     "labelEn": "Sessions held",
-     "labelAr": "جلسات منعقدة",
-     "type": "number"
-    }
-   ],
-   "formula": "yield",
-   "resultLabelEn": "Rate",
-   "resultLabelAr": "النسبة",
-   "unit": "number",
-   "noteEn": "Count a late arrival as attended, and record the minutes separately.",
-   "noteAr": "احسب المتأخر حاضراً، وسجّل الدقائق منفصلة."
-  },
-  {
-   "id": "allowed",
-   "titleEn": "Absences allowed",
-   "titleAr": "الغياب المسموح",
-   "bodyEn": "The number of sessions a student can miss before falling under the required rate.",
-   "bodyAr": "عدد الجلسات التي يمكن للطالب غيابها قبل النزول تحت النسبة المطلوبة.",
-   "inputs": [
-    {
-     "id": "held",
-     "labelEn": "Sessions held",
-     "labelAr": "جلسات منعقدة",
-     "type": "number"
-    },
-    {
-     "id": "missing",
-     "labelEn": "Allowed absence %",
-     "labelAr": "نسبة الغياب المسموحة %",
-     "type": "number"
-    }
-   ],
-   "formula": "percent",
-   "resultLabelEn": "Sessions",
-   "resultLabelAr": "جلسات",
-   "unit": "number",
-   "noteEn": "School policy sets the percentage, not this app.",
-   "noteAr": "سياسة المدرسة تحدد النسبة، لا هذا التطبيق."
-  },
-  {
-   "id": "late",
-   "titleEn": "Total late minutes",
-   "titleAr": "مجموع دقائق التأخير",
-   "bodyEn": "Late minutes added up over a term.",
-   "bodyAr": "دقائق التأخير مجموعها على مدى فصل دراسي.",
-   "inputs": [
-    {
-     "id": "a",
-     "labelEn": "Minutes",
-     "labelAr": "الدقائق",
-     "type": "number"
-    },
-    {
-     "id": "b",
-     "labelEn": "More minutes",
-     "labelAr": "دقائق أخرى",
-     "type": "number"
-    }
-   ],
-   "formula": "sum",
-   "resultLabelEn": "Total",
-   "resultLabelAr": "المجموع",
-   "unit": "number",
-   "noteEn": "Punctuality is a separate record from attendance; keep both.",
-   "noteAr": "الانتظام سجل منفصل عن الحضور؛ احفظ الاثنين."
-  },
-  {
-   "id": "missed",
-   "titleEn": "Sessions missed",
-   "titleAr": "جلسات فائتة",
-   "bodyEn": "Weeks times sessions per week, to see how much a student has missed.",
-   "bodyAr": "الأسابيع مضروبة في الجلسات الأسبوعية لمعرفة ما فاته الطالب.",
-   "inputs": [
-    {
-     "id": "weeks",
-     "labelEn": "Weeks",
-     "labelAr": "الأسابيع",
-     "type": "number"
-    },
-    {
-     "id": "perweek",
-     "labelEn": "Sessions a week",
-     "labelAr": "جلسات أسبوعياً",
-     "type": "number"
-    }
-   ],
-   "formula": "multiply",
-   "resultLabelEn": "Sessions",
-   "resultLabelAr": "جلسات",
-   "unit": "number",
-   "noteEn": "A missed session is not a missed lesson; a double period is two.",
-   "noteAr": "الجلسة ليست الحصة؛ الحصة المزدوجة جلستان."
-  },
-  {
-   "id": "weeks",
-   "titleEn": "Weeks to cover a unit",
-   "titleAr": "أسابيع لتغطية وحدة",
-   "bodyEn": "Lessons in the unit divided by lessons a week.",
-   "bodyAr": "دروس الوحدة مقسومة على الدروس الأسبوعية.",
-   "inputs": [
-    {
-     "id": "lessons",
-     "labelEn": "Lessons in unit",
-     "labelAr": "دروس الوحدة",
-     "type": "number"
-    },
-    {
-     "id": "perweek",
-     "labelEn": "Lessons a week",
-     "labelAr": "دروس أسبوعياً",
-     "type": "number"
-    }
-   ],
-   "formula": "divide",
-   "resultLabelEn": "Weeks",
-   "resultLabelAr": "أسابيع",
-   "unit": "number",
-   "noteEn": "Round up: a half week is a week in the calendar.",
-   "noteAr": "قرّب للأعلى: نصف أسبوع أسبوع في التقويم."
-  },
-  {
-   "id": "periods",
-   "titleEn": "Periods needed",
-   "titleAr": "الحصص المطلوبة",
-   "bodyEn": "Total minutes divided by the length of one period.",
-   "bodyAr": "مجموع الدقائق مقسوماً على طول الحصة.",
-   "inputs": [
-    {
-     "id": "minutes",
-     "labelEn": "Total minutes",
-     "labelAr": "مجموع الدقائق",
-     "type": "number"
-    },
-    {
-     "id": "period",
-     "labelEn": "Period minutes",
-     "labelAr": "دقائق الحصة",
-     "type": "number"
-    }
-   ],
-   "formula": "divide",
-   "resultLabelEn": "Periods",
-   "resultLabelAr": "حصص",
-   "unit": "number",
-   "noteEn": "Include the assessment lesson; it is a lesson.",
-   "noteAr": "احسب حصة التقييم؛ فهي حصة."
-  },
-  {
-   "id": "weekly",
-   "titleEn": "Teaching minutes a week",
-   "titleAr": "دقائق التدريس أسبوعياً",
-   "bodyEn": "Periods a week times the minutes in each.",
-   "bodyAr": "الحصص الأسبوعية مضروبة في دقائق كل حصة.",
-   "inputs": [
-    {
-     "id": "periods",
-     "labelEn": "Periods a week",
-     "labelAr": "حصص أسبوعياً",
-     "type": "number"
-    },
-    {
-     "id": "minutes",
-     "labelEn": "Minutes per period",
-     "labelAr": "دقائق الحصة",
-     "type": "number"
-    }
-   ],
-   "formula": "multiply",
-   "resultLabelEn": "Minutes",
-   "resultLabelAr": "دقائق",
-   "unit": "number",
-   "noteEn": "Contact minutes, not the hours you spend marking.",
-   "noteAr": "دقائق التدريس، لا ساعات التصحيح."
-  },
-  {
-   "id": "pertopic",
-   "titleEn": "Minutes per topic",
-   "titleAr": "دقائق لكل موضوع",
-   "bodyEn": "Available minutes divided by the topics you must cover.",
-   "bodyAr": "الدقائق المتاحة مقسومة على المواضيع المطلوبة.",
-   "inputs": [
-    {
-     "id": "minutes",
-     "labelEn": "Minutes available",
-     "labelAr": "الدقائق المتاحة",
-     "type": "number"
-    },
-    {
-     "id": "topics",
-     "labelEn": "Topics",
-     "labelAr": "المواضيع",
-     "type": "number"
-    }
-   ],
-   "formula": "divide",
-   "resultLabelEn": "Minutes each",
-   "resultLabelAr": "دقائق لكل موضوع",
-   "unit": "number",
-   "noteEn": "Under ten minutes a topic, cut a topic rather than rush them all.",
-   "noteAr": "أقل من عشر دقائق للموضوع: احذف موضوعاً بدل أن تستعجلها كلها."
-  }
- ],
- "content": {
-  "chapters": [
-   {
-    "id": "unit",
-    "titleEn": "Plan the unit before the lesson",
-    "titleAr": "خطط الوحدة قبل الدرس",
-    "subtitleEn": "A unit is a promise about what students can do",
-    "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
-    "items": [
-     {
-      "id": "backwards",
-      "titleEn": "Start from the assessment",
-      "titleAr": "ابدأ من التقييم",
-      "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
-      "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the end-of-unit question",
-        "ar": "اكتب سؤال نهاية الوحدة"
-       },
-       {
-        "id": "t2",
-        "en": "Give every lesson a job toward it",
-        "ar": "اجعل لكل درس وظيفة نحوه"
-       }
-      ]
-     },
-     {
-      "id": "objective",
-      "titleEn": "An objective is observable",
-      "titleAr": "الهدف قابل للملاحظة",
-      "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
-      "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Rewrite one objective as an observable",
-        "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
-       }
-      ]
-     },
-     {
-      "id": "buffer",
-      "titleEn": "Leave a buffer lesson",
-      "titleAr": "اترك درساً احتياطياً",
-      "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
-      "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Add one buffer lesson per unit",
-        "ar": "أضف درساً احتياطياً لكل وحدة"
-       }
-      ]
-     },
-     {
-      "id": "sequence",
-      "titleEn": "Sequence the unit before the first lesson",
-      "titleAr": "رتّب الوحدة قبل الدرس الأول",
-      "bodyEn": "Write the unit's five or six lessons in order, each with the one thing students should be able to do at its end. If two lessons have the same objective, one of them is practice, and naming it practice stops you planning the same lesson twice.",
-      "bodyAr": "اكتب دروس الوحدة الخمسة أو الستة بالترتيب، ولكل درس الشيء الواحد الذي ينبغي أن يستطيعه الطالب في نهايته. وإن تشابه هدفا درسين فأحدهما تدريب، وتسميته تدريباً تمنعك من تخطيط الدرس نفسه مرتين.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the unit's lessons in order with one outcome each",
-        "ar": "اكتب دروس الوحدة بالترتيب بهدف واحد لكل درس"
-       }
-      ]
-     },
-     {
-      "id": "assess",
-      "titleEn": "Plan the assessment second",
-      "titleAr": "خطّط التقييم ثانياً",
-      "bodyEn": "Write the assessment before the lessons that lead to it. A unit planned forwards usually ends with a test that asks for something no lesson taught; planned backwards, every lesson has a reason to exist.",
-      "bodyAr": "اكتب التقييم قبل الدروس التي تفضي إليه. الوحدة المخططة إلى الأمام تنتهي عادة باختبار يسأل عما لم يدرّسه درس، والمخططة إلى الخلف يكون لكل درس فيها سبب.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the assessment before the lessons",
-        "ar": "اكتب التقييم قبل الدروس"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "daily",
-    "titleEn": "The shape of one lesson",
-    "titleAr": "شكل الدرس الواحد",
-    "subtitleEn": "Five parts that fit any subject",
-    "subtitleAr": "خمسة أجزاء تناسب أي مادة",
-    "items": [
-     {
-      "id": "opening",
-      "titleEn": "Retrieve, do not review",
-      "titleAr": "استرجع لا راجع",
-      "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
-      "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write three retrieval questions",
-        "ar": "اكتب ثلاثة أسئلة استرجاع"
-       }
-      ]
-     },
-     {
-      "id": "model",
-      "titleEn": "Model before practice",
-      "titleAr": "اعرض المثال قبل التدريب",
-      "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
-      "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Plan the worked example",
-        "ar": "خطط للمثال المحلول"
-       }
-      ]
-     },
-     {
-      "id": "exit",
-      "titleEn": "The exit ticket decides tomorrow",
-      "titleAr": "تذكرة الخروج تحدد الغد",
-      "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
-      "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the exit question before the lesson",
-        "ar": "اكتب سؤال الخروج قبل الدرس"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "records",
-    "titleEn": "Records and privacy",
-    "titleAr": "السجلات والخصوصية",
-    "subtitleEn": "A plan is a document other people read",
-    "subtitleAr": "الخطة وثيقة يقرأها آخرون",
-    "items": [
-     {
-      "id": "local",
-      "titleEn": "On this device, exported weekly",
-      "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
-      "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
-      "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Export the week every Friday",
-        "ar": "صدّر الأسبوع كل جمعة"
-       }
-      ]
-     },
-     {
-      "id": "pupils",
-      "titleEn": "No pupil data in the plan",
-      "titleAr": "لا بيانات طلاب في الخطة",
-      "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
-      "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Keep pupil names out of lesson notes",
-        "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "week",
-    "titleEn": "The week you actually teach",
-    "titleAr": "الأسبوع الذي تدرّسه فعلاً",
-    "subtitleEn": "Five lessons and the things that interrupt them",
-    "subtitleAr": "خمس حصص وما يعترضها",
-    "items": [
-     {
-      "id": "slack",
-      "titleEn": "Leave one lesson of slack",
-      "titleAr": "اترك حصة احتياطية",
-      "bodyEn": "A week planned to the minute breaks on the first fire drill. Plan four lessons and keep the fifth for the thing that ran long, and the unit finishes on time instead of finishing short.",
-      "bodyAr": "الأسبوع المخطط بالدقيقة ينكسر عند أول تجربة إخلاء. خطّط أربع حصص واحفظ الخامسة لما طال، فتنتهي الوحدة في وقتها بدل أن تنتهي ناقصة.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Leave one lesson unplanned as slack",
-        "ar": "اترك حصة واحدة غير مخططة كاحتياط"
-       }
-      ]
-     },
-     {
-      "id": "repeat",
-      "titleEn": "Copy last week, then change two things",
-      "titleAr": "انسخ الأسبوع الماضي ثم غيّر أمرين",
-      "bodyEn": "Most weeks repeat their shape: same classes, same rhythm. Copying last week's plan and changing the topic and the activity takes ten minutes; writing the week from an empty page takes forty and produces the same week.",
-      "bodyAr": "معظم الأسابيع تكرر شكلها: الصفوف نفسها والإيقاع نفسه. نسخ خطة الأسبوع الماضي وتغيير الموضوع والنشاط يستغرق عشر دقائق، وكتابة الأسبوع من صفحة فارغة تستغرق أربعين وتنتج الأسبوع نفسه.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Copy last week before you write anything new",
-        "ar": "انسخ الأسبوع الماضي قبل كتابة أي جديد"
-       }
-      ]
-     },
-     {
-      "id": "buffer",
-      "titleEn": "The lesson after a break",
-      "titleAr": "الدرس بعد العطلة",
-      "bodyEn": "The first lesson back is not a teaching lesson, whatever the plan says. Put retrieval of the last unit there rather than new content, and the new content lands in a class that remembers what it needs.",
-      "bodyAr": "الدرس الأول بعد العطلة ليس درس تعليم مهما قال المخطط. ضع فيه استرجاع الوحدة السابقة لا محتوى جديداً، فيصل المحتوى الجديد إلى صف يتذكر ما يحتاجه.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Put retrieval, not new content, in the first lesson back",
-        "ar": "ضع الاسترجاع لا المحتوى الجديد في أول درس بعد العطلة"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "plans",
-    "titleEn": "Plans that survive the year",
-    "titleAr": "خطط تصمد السنة",
-    "subtitleEn": "Write once, reuse next term",
-    "subtitleAr": "اكتبها مرة وأعد استخدامها الفصل القادم",
-    "items": [
-     {
-      "id": "resources",
-      "titleEn": "Name the resource, not the topic",
-      "titleAr": "سمِّ المورد لا الموضوع",
-      "bodyEn": "\"Worksheet 3.4, questions 1 to 6\" can be found next year; \"the fractions sheet\" cannot. A plan that names the file, the page and the link is a plan you can hand to a colleague or to yourself in twelve months.",
-      "bodyAr": "«ورقة العمل ٣٫٤، الأسئلة ١ إلى ٦» يمكن إيجادها العام القادم، و«ورقة الكسور» لا يمكن. الخطة التي تسمي الملف والصفحة والرابط خطة تسلمها لزميل أو لنفسك بعد عام.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Name the file and page for every resource",
-        "ar": "سمِّ الملف والصفحة لكل مورد"
-       }
-      ]
-     },
-     {
-      "id": "reflect",
-      "titleEn": "One line after the lesson",
-      "titleAr": "سطر بعد الدرس",
-      "bodyEn": "Thirty seconds after the lesson, write what you would change. The note is worth more than the plan, because next year the plan tells you what you intended and the note tells you what happened.",
-      "bodyAr": "ثلاثون ثانية بعد الدرس اكتب ما كنت ستغيّره. الملاحظة أنفع من الخطة، لأن الخطة تخبرك العام القادم بما نويت والملاحظة بما حدث.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write one line after teaching it",
-        "ar": "اكتب سطراً بعد تدريس الدرس"
-       }
-      ]
-     },
-     {
-      "id": "standards",
-      "titleEn": "Tag the standard once",
-      "titleAr": "علّم المعيار مرة",
-      "bodyEn": "Attach the standard code to the lesson, not to the unit, and the coverage question answers itself at the end of term: which codes were taught, which were assessed, which never appeared.",
-      "bodyAr": "أرفق رمز المعيار بالدرس لا بالوحدة، فيجيب سؤال التغطية نفسه في نهاية الفصل: أي الرموز دُرست، وأيها قُيّم، وأيها لم يظهر.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Tag each lesson with its standard code",
-        "ar": "علّم كل درس برمز معياره"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "handover",
-    "titleEn": "A plan someone else can teach",
-    "titleAr": "خطة يستطيع غيرك تدريسها",
-    "subtitleEn": "Cover, sickness, and the file you leave behind",
-    "subtitleAr": "التغطية والمرض والملف الذي تتركه",
-    "items": [
-     {
-      "id": "cover",
-      "titleEn": "One page a cover teacher can run",
-      "titleAr": "صفحة يديرها البديل",
-      "bodyEn": "The cover page is not the unit plan: it is today's lesson, the resources, the two students who need a nudge and what to do if the class finishes early. A cover teacher with the unit plan will teach the wrong lesson confidently.",
-      "bodyAr": "صفحة التغطية ليست خطة الوحدة: هي درس اليوم والموارد والطالبان اللذان يحتاجان دفعة وما يُفعل إن انتهى الصف مبكراً. والبديل الذي بيده خطة الوحدة سيدرّس الدرس الخطأ بثقة.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the cover page from today's lesson",
-        "ar": "اكتب صفحة التغطية من درس اليوم"
-       }
-      ]
-     },
-     {
-      "id": "files",
-      "titleEn": "Where the files live",
-      "titleAr": "أين تعيش الملفات",
-      "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
-      "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Name the folder the way you name the unit",
-        "ar": "سمِّ المجلد كما تسمي الوحدة"
-       }
-      ]
-     },
-     {
-      "id": "archive",
-      "titleEn": "Archive the year, do not delete it",
-      "titleAr": "أرشِف السنة ولا تحذفها",
-      "bodyEn": "The plan you taught this year is next year's first draft. Keep it by year and unit, and the second time through a course takes a third of the time the first one did.",
-      "bodyAr": "خطة هذه السنة هي مسودة العام القادم الأولى. احفظها بالسنة والوحدة، فتأخذ المرة الثانية في المقرر ثلث وقت الأولى.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Archive this year's plans by unit",
-        "ar": "أرشِف خطط هذه السنة بالوحدة"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "daily",
-    "titleEn": "The daily register",
-    "titleAr": "السجل اليومي",
-    "subtitleEn": "Five minutes that decides a term",
-    "subtitleAr": "خمس دقائق تحدد فصلاً",
-    "items": [
-     {
-      "id": "take",
-      "titleEn": "Take it at the start, not the end",
-      "titleAr": "خذه في البداية لا في النهاية",
-      "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
-      "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Take the register in the first five minutes",
-        "ar": "خذ السجل في الدقائق الخمس الأولى"
-       }
-      ]
-     },
-     {
-      "id": "pattern",
-      "titleEn": "Look for the pattern, not the day",
-      "titleAr": "ابحث عن النمط لا عن اليوم",
-      "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
-      "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Read one student's absences by weekday",
-        "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
-       }
-      ]
-     },
-     {
-      "id": "speed",
-      "titleEn": "Mark the whole class present, then the exceptions",
-      "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
-      "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
-      "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Start from all present every morning",
-        "ar": "ابدأ من «الكل حاضر» كل صباح"
-       }
-      ]
-     },
-     {
-      "id": "late",
-      "titleEn": "Late is not absent",
-      "titleAr": "المتأخر ليس غائباً",
-      "bodyEn": "A student who arrives at nine has attended, and recording them absent turns a punctuality problem into an attendance problem. Record late, note the minutes, and let the attendance rate stay true while the lateness pattern stays visible.",
-      "bodyAr": "الطالب الذي يصل التاسعة قد حضر، وتسجيله غائباً يحوّل مشكلة انضباط إلى مشكلة حضور. سجّله متأخراً واذكر الدقائق، ليبقى معدل الحضور صحيحاً ويبقى نمط التأخر ظاهراً.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Record late with the minutes, never absent",
-        "ar": "سجّل المتأخر بدقائقه ولا تسجله غائباً"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "policy",
-    "titleEn": "Policy and fairness",
-    "titleAr": "السياسة والعدالة",
-    "subtitleEn": "What the school requires, and what you record",
-    "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
-    "items": [
-     {
-      "id": "threshold",
-      "titleEn": "Know the threshold",
-      "titleAr": "اعرف الحد",
-      "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
-      "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write down the school's threshold",
-        "ar": "اكتب نسبة مدرستك"
-       }
-      ]
-     },
-     {
-      "id": "excused",
-      "titleEn": "Excused is not absent",
-      "titleAr": "بعذر ليس غياباً",
-      "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
-      "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Keep excused in its own status",
-        "ar": "أبقِ بعذر حالة مستقلة"
-       }
-      ]
-     },
-     {
-      "id": "excused",
-      "titleEn": "Excused needs a reason on file",
-      "titleAr": "العذر يحتاج سبباً محفوظاً",
-      "bodyEn": "Excused without a reason is a gap in the record that nobody can defend in June. One line saying what the reason was and who gave it turns an excused mark into evidence, and takes four seconds at the time.",
-      "bodyAr": "العذر بلا سبب ثغرة في السجل لا يدافع عنها أحد في يونيو. سطر يذكر السبب ومن أعطاه يحوّل علامة العذر إلى دليل، ويكلّف أربع ثوانٍ وقتها.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Write the reason and who gave it",
-        "ar": "اكتب السبب ومن أعطاه"
-       }
-      ]
-     },
-     {
-      "id": "same",
-      "titleEn": "The same rule for every student",
-      "titleAr": "القاعدة نفسها لكل طالب",
-      "bodyEn": "A register is evidence, and evidence with exceptions applied by mood is worth nothing. Whatever your policy on lateness or excused absence, write it once and apply it to the student you like and the one you do not.",
-      "bodyAr": "السجل دليل، والدليل الذي تُطبَّق عليه استثناءات بحسب المزاج لا قيمة له. أي سياسة تتخذها للتأخر أو العذر اكتبها مرة وطبّقها على الطالب الذي تحبه والذي لا تحبه.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Apply the policy to the difficult case first",
-        "ar": "طبّق السياسة على الحالة الصعبة أولاً"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "terms",
-    "titleEn": "Across the term",
-    "titleAr": "عبر الفصل",
-    "subtitleEn": "What a term of marks is for",
-    "subtitleAr": "لماذا تُجمع سجلات فصل كامل",
-    "items": [
-     {
-      "id": "threshold",
-      "titleEn": "A threshold you set, not one you discover",
-      "titleAr": "حد تحدده لا تكتشفه",
-      "bodyEn": "Decide in week one what counts as a concern, say 90 percent, and apply it to everyone from the first month. A threshold invented in the last week catches the students you already noticed and misses the quiet ones.",
-      "bodyAr": "حدد في الأسبوع الأول ما يعد مبعث قلق، مثل ٩٠٪، وطبّقه على الجميع من الشهر الأول. والحد المستحدث في الأسبوع الأخير يلتقط من لاحظته أصلاً ويفوّت الهادئين.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Set the concern threshold before term starts",
-        "ar": "حدد حد القلق قبل بدء الفصل"
-       }
-      ]
-     },
-     {
-      "id": "summary",
-      "titleEn": "The one-page term summary",
-      "titleAr": "ملخص الفصل في صفحة",
-      "bodyEn": "At the end of a term, one page per class answers the questions a head of year asks: the rate, the students under the threshold, the days that cluster, and what changed after the first calls.",
-      "bodyAr": "في نهاية الفصل تجيب صفحة واحدة لكل صف عن أسئلة رئاسة السنة: المعدل، والطلاب تحت الحد، والأيام المتجمعة، وما تغيّر بعد الاتصالات الأولى.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Print the term summary for each class",
-        "ar": "اطبع ملخص الفصل لكل صف"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "letters",
-    "titleEn": "When the register becomes a letter",
-    "titleAr": "حين يصبح السجل خطاباً",
-    "subtitleEn": "What a school can stand behind",
-    "subtitleAr": "ما تستطيع المدرسة الدفاع عنه",
-    "items": [
-     {
-      "id": "dates",
-      "titleEn": "Dates, not totals",
-      "titleAr": "تواريخ لا مجاميع",
-      "bodyEn": "\"Absent 14 times\" invites an argument; a list of the fourteen dates with the day of the week invites a conversation. The dates can be checked against the class register by anyone, which is exactly why they end the argument.",
-      "bodyAr": "«غاب ١٤ مرة» تفتح جدالاً، وقائمة التواريخ الأربعة عشر مع أيام الأسبوع تفتح حديثاً. والتواريخ يمكن لأي أحد مطابقتها مع سجل الصف، وهذا بالضبط ما ينهي الجدال.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "List the dates, not the count",
-        "ar": "اسرد التواريخ لا العدد"
-       }
-      ]
-     },
-     {
-      "id": "balance",
-      "titleEn": "Say what was done before the letter",
-      "titleAr": "اذكر ما فُعل قبل الخطاب",
-      "bodyEn": "A letter that opens with a warning reads as a first contact even when it is the fifth. Put the calls and the dates in the first paragraph, so the letter is the record of a process rather than the start of one.",
-      "bodyAr": "الخطاب الذي يبدأ بتحذير يُقرأ كأول تواصل ولو كان الخامس. ضع الاتصالات وتواريخها في الفقرة الأولى، ليكون الخطاب سجل عملية لا بدايتها.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Put the earlier contacts in the first paragraph",
-        "ar": "ضع التواصل السابق في الفقرة الأولى"
-       }
-      ]
-     },
-     {
-      "id": "next",
-      "titleEn": "End with what happens next",
-      "titleAr": "اختم بما سيحدث بعد",
-      "bodyEn": "Every letter should say what the school will do next and what the family is asked to do, with a date. A letter that only reports the past leaves the reader with nothing to act on and the problem where it was.",
-      "bodyAr": "كل خطاب ينبغي أن يقول ما ستفعله المدرسة بعد ذلك وما يُطلب من الأسرة، مع تاريخ. والخطاب الذي يكتفي بالإخبار عن الماضي يترك القارئ بلا فعل والمشكلة مكانها.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Name the next step and the date",
-        "ar": "سمِّ الخطوة التالية والتاريخ"
-       }
-      ]
-     },
-     {
-      "id": "copy",
-      "titleEn": "Keep a copy of what you sent",
-      "titleAr": "احفظ نسخة مما أرسلت",
-      "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
-      "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "File the sent copy with the register",
-        "ar": "أرشِف النسخة المرسلة مع السجل"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "share",
-    "titleEn": "Sharing attendance safely",
-    "titleAr": "مشاركة الحضور بأمان",
-    "subtitleEn": "One student's record, not the class sheet",
-    "subtitleAr": "سجل طالب واحد لا ورقة الصف",
-    "items": [
-     {
-      "id": "one",
-      "titleEn": "Export one student, not the class",
-      "titleAr": "صدّر طالباً لا الصف",
-      "bodyEn": "When a parent asks about their child, the export is that child's dates. A whole-class export sent to one family is thirty students' attendance in the wrong hands, and it happens most often because it is the easier file to make.",
-      "bodyAr": "حين يسأل ولي أمر عن ابنه فالملف المصدر هو تواريخ ابنه. وتصدير الصف كله إلى أسرة واحدة يعني حضور ثلاثين طالباً في يد غير أهله، ويحدث غالباً لأنه الملف الأسهل إعداده.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Export the one student before you reply",
-        "ar": "صدّر الطالب الواحد قبل أن ترد"
-       }
-      ]
-     },
-     {
-      "id": "device",
-      "titleEn": "The register on one phone",
-      "titleAr": "السجل على هاتف واحد",
-      "bodyEn": "A register that lives on one device is a register that ends when the device does. Export on a schedule, keep the file somewhere else, and check once that it opens: the term summary is only as good as the copy you still have.",
-      "bodyAr": "السجل على جهاز واحد ينتهي بانتهائه. صدّر بجدول منتظم واحفظ الملف في مكان آخر وتحقق مرة أنه يُفتح: ملخص الفصل بقيمة النسخة التي ما زالت لديك.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Export the register and open the export once",
-        "ar": "صدّر السجل وافتح النسخة مرة"
-       }
-      ]
-     },
-     {
-      "id": "handover",
-      "titleEn": "What a cover teacher gets",
-      "titleAr": "ما يحصل عليه البديل",
-      "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
-      "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
-      "tasks": [
-       {
-        "id": "t1",
-        "en": "Leave today's roster for a cover teacher",
-        "ar": "اترك قائمة اليوم للمدرّس البديل"
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- "signature": "registergrid",
- "tabs": [
-  {
-   "id": "home",
-   "labelEn": "Register",
-   "labelAr": "السجل",
-   "icon": "checklist"
-  },
-  {
-   "id": "plan",
-   "labelEn": "Plan",
-   "labelAr": "الخطة",
-   "icon": "calendar"
-  },
-  {
-   "id": "seating",
-   "labelEn": "Seats",
-   "labelAr": "المقاعد",
-   "icon": "grid"
-  },
-  {
-   "id": "rubric",
-   "labelEn": "Mark",
-   "labelAr": "التقييم",
-   "icon": "rubric"
-  },
-  {
-   "id": "settings",
-   "labelEn": "Settings",
-   "labelAr": "الإعدادات",
-   "icon": "settings"
-  }
- ],
- "strings": {
-  "homeUpcoming": {
-   "en": "Today's register",
-   "ar": "سجل اليوم"
-  },
-  "en": {
-   "exportTitle": "Export the register",
-   "exportBody": "One file with every student, date and status. CSV opens in a spreadsheet; PDF is the one you print."
-  },
-  "ar": {
-   "exportTitle": "تصدير السجل",
-   "exportBody": "ملف واحد فيه كل طالب والتاريخ والحالة. CSV يفتح في جدول، وPDF هو ما تطبعه."
-  }
- },
- "examples": [
-  {
-   "id": "1",
-   "student": "Ali Hassan",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "present",
-   "minutesLate": 0,
-   "notified": false
-  },
-  {
-   "id": "2",
-   "student": "Mariam Yusuf",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "late",
-   "minutesLate": 7,
-   "notified": true
-  },
-  {
-   "id": "3",
-   "student": "Omar Khalid",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "absent",
-   "minutesLate": 0,
-   "notified": true
-  },
-  {
-   "id": "4",
-   "student": "Layla Nasser",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "present",
-   "minutesLate": 0,
-   "notified": false
-  },
-  {
-   "id": "5",
-   "student": "Yousef Amin",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "excused",
-   "minutesLate": 0,
-   "notified": false
-  },
-  {
-   "id": "6",
-   "student": "Sara Idris",
-   "class": "Grade 8B",
-   "date": "@today",
-   "status": "present",
-   "minutesLate": 0,
-   "notified": false
-  }
- ],
- "shortNameAr": "حقيبة المعلم",
- "extraStores": [
-  {
-   "id": "students",
-   "record": {
-    "oneEn": "Student",
-    "oneAr": "طالب",
-    "manyEn": "Students",
-    "manyAr": "طلاب",
+  "record": {
+    "oneEn": "Attendance line",
+    "oneAr": "سطر حضور",
+    "manyEn": "Attendance lines",
+    "manyAr": "أسطر الحضور",
     "titleField": "student",
-    "amountField": "",
-    "dateField": "added",
-    "groupField": "pair",
-    "doneField": ""
-   },
-   "fields": [
-    {
-     "id": "student",
-     "type": "text",
-     "labelEn": "Student",
-     "labelAr": "الطالب",
-     "required": true,
-     "hintEn": "Name or initials",
-     "hintAr": "الاسم أو الأحرف"
-    },
-    {
-     "id": "row",
-     "type": "number",
-     "labelEn": "Row",
-     "labelAr": "الصف",
-     "hintEn": "1 is the front",
-     "hintAr": "١ هو المقدمة"
-    },
-    {
-     "id": "seat",
-     "type": "number",
-     "labelEn": "Seat",
-     "labelAr": "المقعد",
-     "hintEn": "Left to right",
-     "hintAr": "من اليسار لليمين"
-    },
-    {
-     "id": "pair",
-     "type": "text",
-     "labelEn": "Keep apart from",
-     "labelAr": "يُفرَّق عن",
-     "hintEn": "Same word for a pair that must not sit together",
-     "hintAr": "الكلمة نفسها للطالبين اللذين يجب تفريقهما"
-    },
-    {
-     "id": "front",
-     "type": "bool",
-     "labelEn": "Needs the front",
-     "labelAr": "يحتاج المقدمة"
-    },
-    {
-     "id": "added",
-     "type": "date",
-     "labelEn": "Date added",
-     "labelAr": "تاريخ الإضافة"
-    },
-    {
-     "id": "notes",
-     "type": "text",
-     "labelEn": "Note",
-     "labelAr": "ملاحظة",
-     "hintEn": "What the plan must respect",
-     "hintAr": "ما يجب أن تحترمه الخطة"
-    }
-   ],
-   "examples": [
-    {
-     "id": "e1",
-     "student": {
-      "en": "Ali Hassan",
-      "ar": "علي حسن"
-     },
-     "row": 1,
-     "seat": 2,
-     "pair": "",
-     "front": true,
-     "added": "@today-4",
-     "notes": {
-      "en": "Needs the front row",
-      "ar": "يحتاج الصف الأول"
-     }
-    },
-    {
-     "id": "e2",
-     "student": {
-      "en": "Mariam Yusuf",
-      "ar": "مريم يوسف"
-     },
-     "row": 1,
-     "seat": 1,
-     "pair": "",
-     "front": true,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e3",
-     "student": {
-      "en": "Omar Khalid",
-      "ar": "عمر خالد"
-     },
-     "row": 2,
-     "seat": 1,
-     "pair": {
-      "en": "quiet",
-      "ar": "هادئ"
-     },
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e4",
-     "student": {
-      "en": "Layla Nasser",
-      "ar": "ليلى ناصر"
-     },
-     "row": 2,
-     "seat": 2,
-     "pair": {
-      "en": "quiet",
-      "ar": "هادئ"
-     },
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e5",
-     "student": {
-      "en": "Yousef Amin",
-      "ar": "يوسف أمين"
-     },
-     "row": 3,
-     "seat": 1,
-     "pair": "",
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e6",
-     "student": {
-      "en": "Sara Idris",
-      "ar": "سارة إدريس"
-     },
-     "row": 3,
-     "seat": 2,
-     "pair": "",
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e7",
-     "student": {
-      "en": "Hana Saleh",
-      "ar": "هناء صالح"
-     },
-     "row": 2,
-     "seat": 3,
-     "pair": "",
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    },
-    {
-     "id": "e8",
-     "student": {
-      "en": "Karim Adel",
-      "ar": "كريم عادل"
-     },
-     "row": 3,
-     "seat": 3,
-     "pair": "",
-     "front": false,
-     "added": "@today-4",
-     "notes": ""
-    }
-   ],
-   "screen": "grid",
-   "roster": true,
-   "nameField": "student"
-  },
-  {
-   "id": "criteria",
-   "record": {
-    "oneEn": "Criterion",
-    "oneAr": "معيار",
-    "manyEn": "Criteria",
-    "manyAr": "معايير",
-    "titleField": "criterion",
-    "amountField": "weight",
+    "amountField": "minutesLate",
     "dateField": "date",
-    "groupField": "task",
-    "doneField": "published"
-   },
-   "fields": [
-    {
-     "id": "criterion",
-     "type": "text",
-     "labelEn": "Criterion",
-     "labelAr": "المعيار",
-     "required": true,
-     "hintEn": "Argument and evidence",
-     "hintAr": "الحجة والدليل"
-    },
-    {
-     "id": "task",
-     "type": "text",
-     "labelEn": "Assignment",
-     "labelAr": "التكليف",
-     "required": true,
-     "hintEn": "Essay 2, lab report",
-     "hintAr": "المقال ٢، تقرير المختبر"
-    },
-    {
-     "id": "weight",
-     "type": "number",
-     "labelEn": "Weight %",
-     "labelAr": "الوزن %",
-     "hintEn": "Share of the total",
-     "hintAr": "حصة من المجموع"
-    },
-    {
-     "id": "level",
-     "type": "number",
-     "labelEn": "Level (1-4)",
-     "labelAr": "المستوى (١-٤)",
-     "hintEn": "Band the work reached",
-     "hintAr": "المستوى الذي بلغه العمل"
-    },
-    {
-     "id": "band1",
-     "type": "text",
-     "labelEn": "Band 1 means",
-     "labelAr": "المستوى ١ يعني",
-     "hintEn": "What is missing",
-     "hintAr": "ما هو ناقص"
-    },
-    {
-     "id": "band4",
-     "type": "text",
-     "labelEn": "Band 4 means",
-     "labelAr": "المستوى ٤ يعني",
-     "hintEn": "What excellent looks like",
-     "hintAr": "كيف يبدو الممتاز"
-    },
-    {
-     "id": "date",
-     "type": "date",
-     "labelEn": "Date",
-     "labelAr": "التاريخ"
-    },
-    {
-     "id": "published",
-     "type": "bool",
-     "labelEn": "Shared with students",
-     "labelAr": "شورك مع الطلاب"
-    },
-    {
-     "id": "notes",
-     "type": "text",
-     "labelEn": "Feedback",
-     "labelAr": "ملاحظة",
-     "hintEn": "One sentence the student can act on",
-     "hintAr": "جملة يمكن للطالب العمل بها"
-    }
-   ],
-   "examples": [
-    {
-     "id": "1",
-     "criterion": {
-      "en": "Thesis and argument",
-      "ar": "الأطروحة والحجة"
-     },
-     "task": {
-      "en": "Persuasive essay",
-      "ar": "مقال إقناعي"
-     },
-     "weight": 30,
-     "level": 4,
-     "band1": {
-      "en": "No clear position stated",
-      "ar": "لا موقف واضح"
-     },
-     "band4": {
-      "en": "Position stated and sustained with evidence",
-      "ar": "موقف واضح مدعوم بالأدلة"
-     },
-     "date": "@today",
-     "published": true,
-     "notes": ""
-    },
-    {
-     "id": "2",
-     "criterion": {
-      "en": "Use of evidence",
-      "ar": "استخدام الأدلة"
-     },
-     "task": {
-      "en": "Persuasive essay",
-      "ar": "مقال إقناعي"
-     },
-     "weight": 30,
-     "level": 3,
-     "band1": {
-      "en": "No sources used",
-      "ar": "لا مصادر"
-     },
-     "band4": {
-      "en": "Sources chosen and quoted accurately",
-      "ar": "مصادر مختارة ومنقولة بدقة"
-     },
-     "date": "@today",
-     "published": true,
-     "notes": ""
-    },
-    {
-     "id": "3",
-     "criterion": {
-      "en": "Organization",
-      "ar": "التنظيم"
-     },
-     "task": {
-      "en": "Persuasive essay",
-      "ar": "مقال إقناعي"
-     },
-     "weight": 20,
-     "level": 3,
-     "band1": {
-      "en": "No paragraphing",
-      "ar": "لا تقسيم إلى فقرات"
-     },
-     "band4": {
-      "en": "Paragraphs build the argument step by step",
-      "ar": "فقرات تبني الحجة خطوة بخطوة"
-     },
-     "date": "@today",
-     "published": false,
-     "notes": ""
-    },
-    {
-     "id": "4",
-     "criterion": {
-      "en": "Language and grammar",
-      "ar": "اللغة والقواعد"
-     },
-     "task": {
-      "en": "Persuasive essay",
-      "ar": "مقال إقناعي"
-     },
-     "weight": 20,
-     "level": 4,
-     "band1": {
-      "en": "Frequent errors block meaning",
-      "ar": "أخطاء متكررة تحجب المعنى"
-     },
-     "band4": {
-      "en": "Accurate, varied sentences",
-      "ar": "جمل دقيقة ومتنوعة"
-     },
-     "date": "@today",
-     "published": false,
-     "notes": ""
-    }
-   ],
-   "screen": "rubric"
+    "groupField": "class",
+    "doneField": "notified",
+    "badgeField": "status"
   },
-  {
-   "id": "lessons",
-   "screen": "plan",
-   "record": {
-    "oneEn": "Lesson",
-    "oneAr": "درس",
-    "manyEn": "Lessons",
-    "manyAr": "دروس",
-    "titleField": "topic",
-    "amountField": "minutes",
-    "dateField": "date",
-    "groupField": "klass",
-    "doneField": "taught"
-   },
-   "fields": [
+  "fields": [
     {
-     "id": "topic",
-     "type": "text",
-     "labelEn": "Lesson topic",
-     "labelAr": "موضوع الدرس",
-     "required": true,
-     "hintEn": "Photosynthesis, part 2",
-     "hintAr": "البناء الضوئي، الجزء ٢"
+      "id": "student",
+      "type": "text",
+      "labelEn": "Student",
+      "labelAr": "الطالب",
+      "required": true,
+      "hintEn": "Name on the register",
+      "hintAr": "الاسم في السجل"
     },
     {
-     "id": "klass",
-     "type": "text",
-     "labelEn": "Class",
-     "labelAr": "الصف",
-     "required": true,
-     "hintEn": "Grade 8B",
-     "hintAr": "الصف الثامن ب"
+      "id": "class",
+      "type": "text",
+      "labelEn": "Class",
+      "labelAr": "الصف",
+      "required": true,
+      "hintEn": "Grade 8B",
+      "hintAr": "الصف الثامن ب"
     },
     {
-     "id": "subject",
-     "type": "text",
-     "labelEn": "Subject",
-     "labelAr": "المادة",
-     "hintEn": "Biology",
-     "hintAr": "الأحياء"
+      "id": "date",
+      "type": "date",
+      "labelEn": "Date",
+      "labelAr": "التاريخ",
+      "required": true
     },
     {
-     "id": "unit",
-     "type": "text",
-     "labelEn": "Unit",
-     "labelAr": "الوحدة",
-     "hintEn": "Unit 3: cells",
-     "hintAr": "الوحدة ٣: الخلايا"
+      "id": "status",
+      "type": "choice",
+      "labelEn": "Status",
+      "labelAr": "الحالة",
+      "options": [
+        {
+          "id": "present",
+          "en": "Present",
+          "ar": "حاضر"
+        },
+        {
+          "id": "absent",
+          "en": "Absent",
+          "ar": "غائب"
+        },
+        {
+          "id": "late",
+          "en": "Late",
+          "ar": "متأخر"
+        },
+        {
+          "id": "excused",
+          "en": "Excused",
+          "ar": "بعذر"
+        }
+      ]
     },
     {
-     "id": "objective",
-     "type": "text",
-     "labelEn": "Objective",
-     "labelAr": "الهدف",
-     "hintEn": "By the end, students can...",
-     "hintAr": "في النهاية يستطيع الطلاب..."
+      "id": "minutesLate",
+      "type": "number",
+      "labelEn": "Minutes late",
+      "labelAr": "دقائق التأخير"
     },
     {
-     "id": "standard",
-     "type": "text",
-     "labelEn": "Standard",
-     "labelAr": "المعيار",
-     "hintEn": "Code from your curriculum",
-     "hintAr": "رمز من منهجك"
+      "id": "reason",
+      "type": "text",
+      "labelEn": "Reason",
+      "labelAr": "السبب",
+      "hintEn": "Only what you were told",
+      "hintAr": "فقط ما أُخبرت به"
     },
     {
-     "id": "minutes",
-     "type": "number",
-     "labelEn": "Minutes",
-     "labelAr": "الدقائق",
-     "hintEn": "Lesson length",
-     "hintAr": "مدة الدرس"
+      "id": "notified",
+      "type": "bool",
+      "labelEn": "Guardian notified",
+      "labelAr": "أُبلغ ولي الأمر"
     },
     {
-     "id": "date",
-     "type": "date",
-     "labelEn": "Date",
-     "labelAr": "التاريخ"
-    },
-    {
-     "id": "resources",
-     "type": "text",
-     "labelEn": "Resources",
-     "labelAr": "المواد",
-     "hintEn": "Slides, worksheet, lab kit",
-     "hintAr": "شرائح، ورقة عمل، أدوات مختبر"
-    },
-    {
-     "id": "homework",
-     "type": "text",
-     "labelEn": "Homework",
-     "labelAr": "الواجب"
-    },
-    {
-     "id": "taught",
-     "type": "bool",
-     "labelEn": "Taught",
-     "labelAr": "تم تدريسه"
-    },
-    {
-     "id": "notes",
-     "type": "text",
-     "labelEn": "Reflection",
-     "labelAr": "تأمل",
-     "hintEn": "What to change next time",
-     "hintAr": "ما تغيّره في المرة القادمة"
+      "id": "notes",
+      "type": "text",
+      "labelEn": "Note",
+      "labelAr": "ملاحظة"
     }
-   ],
-   "examples": [
+  ],
+  "tools": [
     {
-     "id": "1",
-     "topic": {
-      "en": "Fractions on a number line",
-      "ar": "الكسور على خط الأعداد"
-     },
-     "klass": {
-      "en": "Grade 5A",
-      "ar": "الصف 5أ"
-     },
-     "subject": {
-      "en": "Maths",
-      "ar": "رياضيات"
-     },
-     "unit": {
-      "en": "Unit 3: Fractions",
-      "ar": "الوحدة 3: الكسور"
-     },
-     "objective": {
-      "en": "Place fractions on a number line and compare them",
-      "ar": "يضع الكسور على خط الأعداد ويقارن بينها"
-     },
-     "standard": "5.NF.A.2",
-     "minutes": 45,
-     "date": "@monday",
-     "resources": {
-      "en": "Fraction strips, whiteboards",
-      "ar": "شرائح الكسور وسبورات بيضاء"
-     },
-     "homework": {
-      "en": "Worksheet 3.4, questions 1 to 6",
-      "ar": "ورقة عمل 3.4، الأسئلة 1 إلى 6"
-     },
-     "taught": true,
-     "notes": {
-      "en": "Needs a slower start",
-      "ar": "يحتاج بداية أبطأ"
-     }
+      "id": "rate",
+      "titleEn": "Attendance rate",
+      "titleAr": "نسبة الحضور",
+      "bodyEn": "Sessions attended out of sessions held, as a percentage.",
+      "bodyAr": "الجلسات التي حضرها الطالب من الجلسات المنعقدة، كنسبة مئوية.",
+      "inputs": [
+        {
+          "id": "attended",
+          "labelEn": "Attended",
+          "labelAr": "حضر",
+          "type": "number"
+        },
+        {
+          "id": "held",
+          "labelEn": "Sessions held",
+          "labelAr": "جلسات منعقدة",
+          "type": "number"
+        }
+      ],
+      "formula": "yield",
+      "resultLabelEn": "Rate",
+      "resultLabelAr": "النسبة",
+      "unit": "number",
+      "noteEn": "Count a late arrival as attended, and record the minutes separately.",
+      "noteAr": "احسب المتأخر حاضراً، وسجّل الدقائق منفصلة."
     },
     {
-     "id": "2",
-     "topic": {
-      "en": "Photosynthesis",
-      "ar": "التركيب الضوئي"
-     },
-     "klass": {
-      "en": "Grade 8B",
-      "ar": "الصف 8ب"
-     },
-     "subject": {
-      "en": "Biology",
-      "ar": "أحياء"
-     },
-     "unit": {
-      "en": "Unit 5: Plants",
-      "ar": "الوحدة 5: النباتات"
-     },
-     "objective": {
-      "en": "Explain the inputs and outputs of photosynthesis",
-      "ar": "يشرح مدخلات التركيب الضوئي ومخرجاته"
-     },
-     "standard": "MS-LS1-6",
-     "minutes": 50,
-     "date": "@monday+1",
-     "resources": {
-      "en": "Leaf samples, lamp",
-      "ar": "عينات أوراق ومصباح"
-     },
-     "homework": {
-      "en": "Read pages 88 to 92",
-      "ar": "اقرأ الصفحات 88 إلى 92"
-     },
-     "taught": true,
-     "notes": ""
+      "id": "allowed",
+      "titleEn": "Absences allowed",
+      "titleAr": "الغياب المسموح",
+      "bodyEn": "The number of sessions a student can miss before falling under the required rate.",
+      "bodyAr": "عدد الجلسات التي يمكن للطالب غيابها قبل النزول تحت النسبة المطلوبة.",
+      "inputs": [
+        {
+          "id": "held",
+          "labelEn": "Sessions held",
+          "labelAr": "جلسات منعقدة",
+          "type": "number"
+        },
+        {
+          "id": "missing",
+          "labelEn": "Allowed absence %",
+          "labelAr": "نسبة الغياب المسموحة %",
+          "type": "number"
+        }
+      ],
+      "formula": "percent",
+      "resultLabelEn": "Sessions",
+      "resultLabelAr": "جلسات",
+      "unit": "number",
+      "noteEn": "School policy sets the percentage, not this app.",
+      "noteAr": "سياسة المدرسة تحدد النسبة، لا هذا التطبيق."
     },
     {
-     "id": "3",
-     "topic": {
-      "en": "Persuasive writing openings",
-      "ar": "افتتاحيات الكتابة الإقناعية"
-     },
-     "klass": {
-      "en": "Grade 7C",
-      "ar": "الصف 7ج"
-     },
-     "subject": {
-      "en": "English",
-      "ar": "إنجليزي"
-     },
-     "unit": {
-      "en": "Unit 4: Persuasion",
-      "ar": "الوحدة 4: الإقناع"
-     },
-     "objective": {
-      "en": "Write three kinds of opening paragraph",
-      "ar": "يكتب ثلاثة أنواع من فقرات الافتتاح"
-     },
-     "standard": "W.7.1",
-     "minutes": 45,
-     "date": "@monday+2",
-     "resources": {
-      "en": "Model paragraphs",
-      "ar": "فقرات نموذجية"
-     },
-     "homework": {
-      "en": "Draft one opening",
-      "ar": "اكتب افتتاحية واحدة"
-     },
-     "taught": true,
-     "notes": ""
+      "id": "late",
+      "titleEn": "Total late minutes",
+      "titleAr": "مجموع دقائق التأخير",
+      "bodyEn": "Late minutes added up over a term.",
+      "bodyAr": "دقائق التأخير مجموعها على مدى فصل دراسي.",
+      "inputs": [
+        {
+          "id": "a",
+          "labelEn": "Minutes",
+          "labelAr": "الدقائق",
+          "type": "number"
+        },
+        {
+          "id": "b",
+          "labelEn": "More minutes",
+          "labelAr": "دقائق أخرى",
+          "type": "number"
+        }
+      ],
+      "formula": "sum",
+      "resultLabelEn": "Total",
+      "resultLabelAr": "المجموع",
+      "unit": "number",
+      "noteEn": "Punctuality is a separate record from attendance; keep both.",
+      "noteAr": "الانتظام سجل منفصل عن الحضور؛ احفظ الاثنين."
     },
     {
-     "id": "4",
-     "topic": {
-      "en": "Map skills: scale",
-      "ar": "مهارات الخريطة: مقياس الرسم"
-     },
-     "klass": {
-      "en": "Grade 6A",
-      "ar": "الصف 6أ"
-     },
-     "subject": {
-      "en": "Geography",
-      "ar": "جغرافيا"
-     },
-     "unit": {
-      "en": "Unit 2: Maps",
-      "ar": "الوحدة 2: الخرائط"
-     },
-     "objective": {
-      "en": "Use a scale bar to measure distance",
-      "ar": "يستخدم مقياس الرسم لقياس المسافة"
-     },
-     "standard": "",
-     "minutes": 40,
-     "date": "@today",
-     "resources": {
-      "en": "Atlases",
-      "ar": "أطالس"
-     },
-     "homework": "",
-     "taught": false,
-     "notes": ""
+      "id": "missed",
+      "titleEn": "Sessions missed",
+      "titleAr": "جلسات فائتة",
+      "bodyEn": "Weeks times sessions per week, to see how much a student has missed.",
+      "bodyAr": "الأسابيع مضروبة في الجلسات الأسبوعية لمعرفة ما فاته الطالب.",
+      "inputs": [
+        {
+          "id": "weeks",
+          "labelEn": "Weeks",
+          "labelAr": "الأسابيع",
+          "type": "number"
+        },
+        {
+          "id": "perweek",
+          "labelEn": "Sessions a week",
+          "labelAr": "جلسات أسبوعياً",
+          "type": "number"
+        }
+      ],
+      "formula": "multiply",
+      "resultLabelEn": "Sessions",
+      "resultLabelAr": "جلسات",
+      "unit": "number",
+      "noteEn": "A missed session is not a missed lesson; a double period is two.",
+      "noteAr": "الجلسة ليست الحصة؛ الحصة المزدوجة جلستان."
     },
     {
-     "id": "5",
-     "topic": {
-      "en": "Rivers and erosion",
-      "ar": "الأنهار والتعرية"
-     },
-     "klass": {
-      "en": "Grade 6A",
-      "ar": "الصف 6أ"
-     },
-     "subject": {
-      "en": "Geography",
-      "ar": "جغرافيا"
-     },
-     "unit": {
-      "en": "Unit 2: Maps",
-      "ar": "الوحدة 2: الخرائط"
-     },
-     "objective": {
-      "en": "Explain how a river shapes its valley",
-      "ar": "يشرح كيف يشكّل النهر واديه"
-     },
-     "standard": "",
-     "minutes": 40,
-     "date": "@today+1",
-     "resources": {
-      "en": "Atlases, river photos",
-      "ar": "أطالس وصور أنهار"
-     },
-     "homework": {
-      "en": "Label the river features",
-      "ar": "سمِّ ظواهر النهر"
-     },
-     "taught": false,
-     "notes": ""
+      "id": "weeks",
+      "titleEn": "Weeks to cover a unit",
+      "titleAr": "أسابيع لتغطية وحدة",
+      "bodyEn": "Lessons in the unit divided by lessons a week.",
+      "bodyAr": "دروس الوحدة مقسومة على الدروس الأسبوعية.",
+      "inputs": [
+        {
+          "id": "lessons",
+          "labelEn": "Lessons in unit",
+          "labelAr": "دروس الوحدة",
+          "type": "number"
+        },
+        {
+          "id": "perweek",
+          "labelEn": "Lessons a week",
+          "labelAr": "دروس أسبوعياً",
+          "type": "number"
+        }
+      ],
+      "formula": "divide",
+      "resultLabelEn": "Weeks",
+      "resultLabelAr": "أسابيع",
+      "unit": "number",
+      "noteEn": "Round up: a half week is a week in the calendar.",
+      "noteAr": "قرّب للأعلى: نصف أسبوع أسبوع في التقويم."
     },
     {
-     "id": "6",
-     "topic": {
-      "en": "Rounding and estimation",
-      "ar": "التقريب والتقدير"
-     },
-     "klass": {
-      "en": "Grade 5A",
-      "ar": "الصف 5أ"
-     },
-     "subject": {
-      "en": "Maths",
-      "ar": "رياضيات"
-     },
-     "unit": {
-      "en": "Unit 3: Fractions",
-      "ar": "الوحدة 3: الكسور"
-     },
-     "objective": {
-      "en": "Round to the nearest ten and hundred and check an estimate",
-      "ar": "يقرّب إلى أقرب عشرة ومئة ويتحقق من التقدير"
-     },
-     "standard": "5.NBT.A.4",
-     "minutes": 45,
-     "date": "@monday-4",
-     "resources": {
-      "en": "Number lines, whiteboards",
-      "ar": "خطوط أعداد وسبورات بيضاء"
-     },
-     "homework": "",
-     "taught": true,
-     "notes": {
-      "en": "Ran long: cut the second example next time",
-      "ar": "استغرقت وقتاً أطول: احذف المثال الثاني في المرة القادمة"
-     }
+      "id": "periods",
+      "titleEn": "Periods needed",
+      "titleAr": "الحصص المطلوبة",
+      "bodyEn": "Total minutes divided by the length of one period.",
+      "bodyAr": "مجموع الدقائق مقسوماً على طول الحصة.",
+      "inputs": [
+        {
+          "id": "minutes",
+          "labelEn": "Total minutes",
+          "labelAr": "مجموع الدقائق",
+          "type": "number"
+        },
+        {
+          "id": "period",
+          "labelEn": "Period minutes",
+          "labelAr": "دقائق الحصة",
+          "type": "number"
+        }
+      ],
+      "formula": "divide",
+      "resultLabelEn": "Periods",
+      "resultLabelAr": "حصص",
+      "unit": "number",
+      "noteEn": "Include the assessment lesson; it is a lesson.",
+      "noteAr": "احسب حصة التقييم؛ فهي حصة."
+    },
+    {
+      "id": "weekly",
+      "titleEn": "Teaching minutes a week",
+      "titleAr": "دقائق التدريس أسبوعياً",
+      "bodyEn": "Periods a week times the minutes in each.",
+      "bodyAr": "الحصص الأسبوعية مضروبة في دقائق كل حصة.",
+      "inputs": [
+        {
+          "id": "periods",
+          "labelEn": "Periods a week",
+          "labelAr": "حصص أسبوعياً",
+          "type": "number"
+        },
+        {
+          "id": "minutes",
+          "labelEn": "Minutes per period",
+          "labelAr": "دقائق الحصة",
+          "type": "number"
+        }
+      ],
+      "formula": "multiply",
+      "resultLabelEn": "Minutes",
+      "resultLabelAr": "دقائق",
+      "unit": "number",
+      "noteEn": "Contact minutes, not the hours you spend marking.",
+      "noteAr": "دقائق التدريس، لا ساعات التصحيح."
+    },
+    {
+      "id": "pertopic",
+      "titleEn": "Minutes per topic",
+      "titleAr": "دقائق لكل موضوع",
+      "bodyEn": "Available minutes divided by the topics you must cover.",
+      "bodyAr": "الدقائق المتاحة مقسومة على المواضيع المطلوبة.",
+      "inputs": [
+        {
+          "id": "minutes",
+          "labelEn": "Minutes available",
+          "labelAr": "الدقائق المتاحة",
+          "type": "number"
+        },
+        {
+          "id": "topics",
+          "labelEn": "Topics",
+          "labelAr": "المواضيع",
+          "type": "number"
+        }
+      ],
+      "formula": "divide",
+      "resultLabelEn": "Minutes each",
+      "resultLabelAr": "دقائق لكل موضوع",
+      "unit": "number",
+      "noteEn": "Under ten minutes a topic, cut a topic rather than rush them all.",
+      "noteAr": "أقل من عشر دقائق للموضوع: احذف موضوعاً بدل أن تستعجلها كلها."
     }
-   ]
-  }
- ]
+  ],
+  "content": {
+    "chapters": [
+      {
+        "id": "unit",
+        "titleEn": "Plan the unit before the lesson",
+        "titleAr": "خطط الوحدة قبل الدرس",
+        "subtitleEn": "A unit is a promise about what students can do",
+        "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
+        "items": [
+          {
+            "id": "backwards",
+            "titleEn": "Start from the assessment",
+            "titleAr": "ابدأ من التقييم",
+            "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
+            "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the end-of-unit question",
+                "ar": "اكتب سؤال نهاية الوحدة"
+              },
+              {
+                "id": "t2",
+                "en": "Give every lesson a job toward it",
+                "ar": "اجعل لكل درس وظيفة نحوه"
+              }
+            ]
+          },
+          {
+            "id": "objective",
+            "titleEn": "An objective is observable",
+            "titleAr": "الهدف قابل للملاحظة",
+            "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
+            "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Rewrite one objective as an observable",
+                "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
+              }
+            ]
+          },
+          {
+            "id": "buffer",
+            "titleEn": "Leave a buffer lesson",
+            "titleAr": "اترك درساً احتياطياً",
+            "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
+            "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Add one buffer lesson per unit",
+                "ar": "أضف درساً احتياطياً لكل وحدة"
+              }
+            ]
+          },
+          {
+            "id": "sequence",
+            "titleEn": "Sequence the unit before the first lesson",
+            "titleAr": "رتّب الوحدة قبل الدرس الأول",
+            "bodyEn": "Write the unit's five or six lessons in order, each with the one thing students should be able to do at its end. If two lessons have the same objective, one of them is practice, and naming it practice stops you planning the same lesson twice.",
+            "bodyAr": "اكتب دروس الوحدة الخمسة أو الستة بالترتيب، ولكل درس الشيء الواحد الذي ينبغي أن يستطيعه الطالب في نهايته. وإن تشابه هدفا درسين فأحدهما تدريب، وتسميته تدريباً تمنعك من تخطيط الدرس نفسه مرتين.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the unit's lessons in order with one outcome each",
+                "ar": "اكتب دروس الوحدة بالترتيب بهدف واحد لكل درس"
+              }
+            ]
+          },
+          {
+            "id": "assess",
+            "titleEn": "Plan the assessment second",
+            "titleAr": "خطّط التقييم ثانياً",
+            "bodyEn": "Write the assessment before the lessons that lead to it. A unit planned forwards usually ends with a test that asks for something no lesson taught; planned backwards, every lesson has a reason to exist.",
+            "bodyAr": "اكتب التقييم قبل الدروس التي تفضي إليه. الوحدة المخططة إلى الأمام تنتهي عادة باختبار يسأل عما لم يدرّسه درس، والمخططة إلى الخلف يكون لكل درس فيها سبب.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the assessment before the lessons",
+                "ar": "اكتب التقييم قبل الدروس"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "titleEn": "The shape of one lesson",
+        "titleAr": "شكل الدرس الواحد",
+        "subtitleEn": "Five parts that fit any subject",
+        "subtitleAr": "خمسة أجزاء تناسب أي مادة",
+        "items": [
+          {
+            "id": "opening",
+            "titleEn": "Retrieve, do not review",
+            "titleAr": "استرجع لا راجع",
+            "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
+            "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write three retrieval questions",
+                "ar": "اكتب ثلاثة أسئلة استرجاع"
+              }
+            ]
+          },
+          {
+            "id": "model",
+            "titleEn": "Model before practice",
+            "titleAr": "اعرض المثال قبل التدريب",
+            "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
+            "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Plan the worked example",
+                "ar": "خطط للمثال المحلول"
+              }
+            ]
+          },
+          {
+            "id": "exit",
+            "titleEn": "The exit ticket decides tomorrow",
+            "titleAr": "تذكرة الخروج تحدد الغد",
+            "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
+            "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the exit question before the lesson",
+                "ar": "اكتب سؤال الخروج قبل الدرس"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "records",
+        "titleEn": "Records and privacy",
+        "titleAr": "السجلات والخصوصية",
+        "subtitleEn": "A plan is a document other people read",
+        "subtitleAr": "الخطة وثيقة يقرأها آخرون",
+        "items": [
+          {
+            "id": "local",
+            "titleEn": "On this device, exported weekly",
+            "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
+            "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
+            "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Export the week every Friday",
+                "ar": "صدّر الأسبوع كل جمعة"
+              }
+            ]
+          },
+          {
+            "id": "pupils",
+            "titleEn": "No pupil data in the plan",
+            "titleAr": "لا بيانات طلاب في الخطة",
+            "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
+            "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Keep pupil names out of lesson notes",
+                "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "week",
+        "titleEn": "The week you actually teach",
+        "titleAr": "الأسبوع الذي تدرّسه فعلاً",
+        "subtitleEn": "Five lessons and the things that interrupt them",
+        "subtitleAr": "خمس حصص وما يعترضها",
+        "items": [
+          {
+            "id": "slack",
+            "titleEn": "Leave one lesson of slack",
+            "titleAr": "اترك حصة احتياطية",
+            "bodyEn": "A week planned to the minute breaks on the first fire drill. Plan four lessons and keep the fifth for the thing that ran long, and the unit finishes on time instead of finishing short.",
+            "bodyAr": "الأسبوع المخطط بالدقيقة ينكسر عند أول تجربة إخلاء. خطّط أربع حصص واحفظ الخامسة لما طال، فتنتهي الوحدة في وقتها بدل أن تنتهي ناقصة.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Leave one lesson unplanned as slack",
+                "ar": "اترك حصة واحدة غير مخططة كاحتياط"
+              }
+            ]
+          },
+          {
+            "id": "repeat",
+            "titleEn": "Copy last week, then change two things",
+            "titleAr": "انسخ الأسبوع الماضي ثم غيّر أمرين",
+            "bodyEn": "Most weeks repeat their shape: same classes, same rhythm. Copying last week's plan and changing the topic and the activity takes ten minutes; writing the week from an empty page takes forty and produces the same week.",
+            "bodyAr": "معظم الأسابيع تكرر شكلها: الصفوف نفسها والإيقاع نفسه. نسخ خطة الأسبوع الماضي وتغيير الموضوع والنشاط يستغرق عشر دقائق، وكتابة الأسبوع من صفحة فارغة تستغرق أربعين وتنتج الأسبوع نفسه.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Copy last week before you write anything new",
+                "ar": "انسخ الأسبوع الماضي قبل كتابة أي جديد"
+              }
+            ]
+          },
+          {
+            "id": "buffer",
+            "titleEn": "The lesson after a break",
+            "titleAr": "الدرس بعد العطلة",
+            "bodyEn": "The first lesson back is not a teaching lesson, whatever the plan says. Put retrieval of the last unit there rather than new content, and the new content lands in a class that remembers what it needs.",
+            "bodyAr": "الدرس الأول بعد العطلة ليس درس تعليم مهما قال المخطط. ضع فيه استرجاع الوحدة السابقة لا محتوى جديداً، فيصل المحتوى الجديد إلى صف يتذكر ما يحتاجه.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Put retrieval, not new content, in the first lesson back",
+                "ar": "ضع الاسترجاع لا المحتوى الجديد في أول درس بعد العطلة"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "titleEn": "Plans that survive the year",
+        "titleAr": "خطط تصمد السنة",
+        "subtitleEn": "Write once, reuse next term",
+        "subtitleAr": "اكتبها مرة وأعد استخدامها الفصل القادم",
+        "items": [
+          {
+            "id": "resources",
+            "titleEn": "Name the resource, not the topic",
+            "titleAr": "سمِّ المورد لا الموضوع",
+            "bodyEn": "\"Worksheet 3.4, questions 1 to 6\" can be found next year; \"the fractions sheet\" cannot. A plan that names the file, the page and the link is a plan you can hand to a colleague or to yourself in twelve months.",
+            "bodyAr": "«ورقة العمل ٣٫٤، الأسئلة ١ إلى ٦» يمكن إيجادها العام القادم، و«ورقة الكسور» لا يمكن. الخطة التي تسمي الملف والصفحة والرابط خطة تسلمها لزميل أو لنفسك بعد عام.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Name the file and page for every resource",
+                "ar": "سمِّ الملف والصفحة لكل مورد"
+              }
+            ]
+          },
+          {
+            "id": "reflect",
+            "titleEn": "One line after the lesson",
+            "titleAr": "سطر بعد الدرس",
+            "bodyEn": "Thirty seconds after the lesson, write what you would change. The note is worth more than the plan, because next year the plan tells you what you intended and the note tells you what happened.",
+            "bodyAr": "ثلاثون ثانية بعد الدرس اكتب ما كنت ستغيّره. الملاحظة أنفع من الخطة، لأن الخطة تخبرك العام القادم بما نويت والملاحظة بما حدث.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write one line after teaching it",
+                "ar": "اكتب سطراً بعد تدريس الدرس"
+              }
+            ]
+          },
+          {
+            "id": "standards",
+            "titleEn": "Tag the standard once",
+            "titleAr": "علّم المعيار مرة",
+            "bodyEn": "Attach the standard code to the lesson, not to the unit, and the coverage question answers itself at the end of term: which codes were taught, which were assessed, which never appeared.",
+            "bodyAr": "أرفق رمز المعيار بالدرس لا بالوحدة، فيجيب سؤال التغطية نفسه في نهاية الفصل: أي الرموز دُرست، وأيها قُيّم، وأيها لم يظهر.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Tag each lesson with its standard code",
+                "ar": "علّم كل درس برمز معياره"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "handover",
+        "titleEn": "A plan someone else can teach",
+        "titleAr": "خطة يستطيع غيرك تدريسها",
+        "subtitleEn": "Cover, sickness, and the file you leave behind",
+        "subtitleAr": "التغطية والمرض والملف الذي تتركه",
+        "items": [
+          {
+            "id": "cover",
+            "titleEn": "One page a cover teacher can run",
+            "titleAr": "صفحة يديرها البديل",
+            "bodyEn": "The cover page is not the unit plan: it is today's lesson, the resources, the two students who need a nudge and what to do if the class finishes early. A cover teacher with the unit plan will teach the wrong lesson confidently.",
+            "bodyAr": "صفحة التغطية ليست خطة الوحدة: هي درس اليوم والموارد والطالبان اللذان يحتاجان دفعة وما يُفعل إن انتهى الصف مبكراً. والبديل الذي بيده خطة الوحدة سيدرّس الدرس الخطأ بثقة.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the cover page from today's lesson",
+                "ar": "اكتب صفحة التغطية من درس اليوم"
+              }
+            ]
+          },
+          {
+            "id": "files",
+            "titleEn": "Where the files live",
+            "titleAr": "أين تعيش الملفات",
+            "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
+            "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Name the folder the way you name the unit",
+                "ar": "سمِّ المجلد كما تسمي الوحدة"
+              }
+            ]
+          },
+          {
+            "id": "archive",
+            "titleEn": "Archive the year, do not delete it",
+            "titleAr": "أرشِف السنة ولا تحذفها",
+            "bodyEn": "The plan you taught this year is next year's first draft. Keep it by year and unit, and the second time through a course takes a third of the time the first one did.",
+            "bodyAr": "خطة هذه السنة هي مسودة العام القادم الأولى. احفظها بالسنة والوحدة، فتأخذ المرة الثانية في المقرر ثلث وقت الأولى.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Archive this year's plans by unit",
+                "ar": "أرشِف خطط هذه السنة بالوحدة"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "titleEn": "The daily register",
+        "titleAr": "السجل اليومي",
+        "subtitleEn": "Five minutes that decides a term",
+        "subtitleAr": "خمس دقائق تحدد فصلاً",
+        "items": [
+          {
+            "id": "take",
+            "titleEn": "Take it at the start, not the end",
+            "titleAr": "خذه في البداية لا في النهاية",
+            "bodyEn": "Attendance taken at the end of a lesson records who stayed, not who came. Take it in the first five minutes and mark late arrivals as late, so the two facts stay separate.",
+            "bodyAr": "الحضور في نهاية الحصة يسجل من بقي لا من حضر. خذه في الدقائق الخمس الأولى، وسجّل المتأخر متأخراً ليبقى الأمران منفصلين.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Take the register in the first five minutes",
+                "ar": "خذ السجل في الدقائق الخمس الأولى"
+              }
+            ]
+          },
+          {
+            "id": "pattern",
+            "titleEn": "Look for the pattern, not the day",
+            "titleAr": "ابحث عن النمط لا عن اليوم",
+            "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
+            "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Read one student's absences by weekday",
+                "ar": "اقرأ غياب طالب حسب أيام الأسبوع"
+              }
+            ]
+          },
+          {
+            "id": "speed",
+            "titleEn": "Mark the whole class present, then the exceptions",
+            "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
+            "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
+            "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Start from all present every morning",
+                "ar": "ابدأ من «الكل حاضر» كل صباح"
+              }
+            ]
+          },
+          {
+            "id": "late",
+            "titleEn": "Late is not absent",
+            "titleAr": "المتأخر ليس غائباً",
+            "bodyEn": "A student who arrives at nine has attended, and recording them absent turns a punctuality problem into an attendance problem. Record late, note the minutes, and let the attendance rate stay true while the lateness pattern stays visible.",
+            "bodyAr": "الطالب الذي يصل التاسعة قد حضر، وتسجيله غائباً يحوّل مشكلة انضباط إلى مشكلة حضور. سجّله متأخراً واذكر الدقائق، ليبقى معدل الحضور صحيحاً ويبقى نمط التأخر ظاهراً.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Record late with the minutes, never absent",
+                "ar": "سجّل المتأخر بدقائقه ولا تسجله غائباً"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "titleEn": "Policy and fairness",
+        "titleAr": "السياسة والعدالة",
+        "subtitleEn": "What the school requires, and what you record",
+        "subtitleAr": "ما تشترطه المدرسة وما تسجله أنت",
+        "items": [
+          {
+            "id": "threshold",
+            "titleEn": "Know the threshold",
+            "titleAr": "اعرف الحد",
+            "bodyEn": "Most schools set a minimum attendance rate, and some tie it to exam entry. Know your school's number and the date it is checked, and warn a student before the date, not after.",
+            "bodyAr": "تضع معظم المدارس نسبة حضور دنيا، وبعضها يربطها بدخول الامتحان. اعرف رقم مدرستك وتاريخ التحقق، ونبّه الطالب قبل التاريخ لا بعده.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write down the school's threshold",
+                "ar": "اكتب نسبة مدرستك"
+              }
+            ]
+          },
+          {
+            "id": "excused",
+            "titleEn": "Excused is not absent",
+            "titleAr": "بعذر ليس غياباً",
+            "bodyEn": "An excused absence is a different fact from an unexcused one and belongs in a different column. Merging them makes a fair record unfair in both directions.",
+            "bodyAr": "الغياب بعذر حقيقة مختلفة عن الغياب بلا عذر وينتمي إلى عمود مختلف. دمجهما يجعل السجل العادل غير عادل في الاتجاهين.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Keep excused in its own status",
+                "ar": "أبقِ بعذر حالة مستقلة"
+              }
+            ]
+          },
+          {
+            "id": "excused",
+            "titleEn": "Excused needs a reason on file",
+            "titleAr": "العذر يحتاج سبباً محفوظاً",
+            "bodyEn": "Excused without a reason is a gap in the record that nobody can defend in June. One line saying what the reason was and who gave it turns an excused mark into evidence, and takes four seconds at the time.",
+            "bodyAr": "العذر بلا سبب ثغرة في السجل لا يدافع عنها أحد في يونيو. سطر يذكر السبب ومن أعطاه يحوّل علامة العذر إلى دليل، ويكلّف أربع ثوانٍ وقتها.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Write the reason and who gave it",
+                "ar": "اكتب السبب ومن أعطاه"
+              }
+            ]
+          },
+          {
+            "id": "same",
+            "titleEn": "The same rule for every student",
+            "titleAr": "القاعدة نفسها لكل طالب",
+            "bodyEn": "A register is evidence, and evidence with exceptions applied by mood is worth nothing. Whatever your policy on lateness or excused absence, write it once and apply it to the student you like and the one you do not.",
+            "bodyAr": "السجل دليل، والدليل الذي تُطبَّق عليه استثناءات بحسب المزاج لا قيمة له. أي سياسة تتخذها للتأخر أو العذر اكتبها مرة وطبّقها على الطالب الذي تحبه والذي لا تحبه.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Apply the policy to the difficult case first",
+                "ar": "طبّق السياسة على الحالة الصعبة أولاً"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terms",
+        "titleEn": "Across the term",
+        "titleAr": "عبر الفصل",
+        "subtitleEn": "What a term of marks is for",
+        "subtitleAr": "لماذا تُجمع سجلات فصل كامل",
+        "items": [
+          {
+            "id": "threshold",
+            "titleEn": "A threshold you set, not one you discover",
+            "titleAr": "حد تحدده لا تكتشفه",
+            "bodyEn": "Decide in week one what counts as a concern, say 90 percent, and apply it to everyone from the first month. A threshold invented in the last week catches the students you already noticed and misses the quiet ones.",
+            "bodyAr": "حدد في الأسبوع الأول ما يعد مبعث قلق، مثل ٩٠٪، وطبّقه على الجميع من الشهر الأول. والحد المستحدث في الأسبوع الأخير يلتقط من لاحظته أصلاً ويفوّت الهادئين.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Set the concern threshold before term starts",
+                "ar": "حدد حد القلق قبل بدء الفصل"
+              }
+            ]
+          },
+          {
+            "id": "summary",
+            "titleEn": "The one-page term summary",
+            "titleAr": "ملخص الفصل في صفحة",
+            "bodyEn": "At the end of a term, one page per class answers the questions a head of year asks: the rate, the students under the threshold, the days that cluster, and what changed after the first calls.",
+            "bodyAr": "في نهاية الفصل تجيب صفحة واحدة لكل صف عن أسئلة رئاسة السنة: المعدل، والطلاب تحت الحد، والأيام المتجمعة، وما تغيّر بعد الاتصالات الأولى.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Print the term summary for each class",
+                "ar": "اطبع ملخص الفصل لكل صف"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "letters",
+        "titleEn": "When the register becomes a letter",
+        "titleAr": "حين يصبح السجل خطاباً",
+        "subtitleEn": "What a school can stand behind",
+        "subtitleAr": "ما تستطيع المدرسة الدفاع عنه",
+        "items": [
+          {
+            "id": "dates",
+            "titleEn": "Dates, not totals",
+            "titleAr": "تواريخ لا مجاميع",
+            "bodyEn": "\"Absent 14 times\" invites an argument; a list of the fourteen dates with the day of the week invites a conversation. The dates can be checked against the class register by anyone, which is exactly why they end the argument.",
+            "bodyAr": "«غاب ١٤ مرة» تفتح جدالاً، وقائمة التواريخ الأربعة عشر مع أيام الأسبوع تفتح حديثاً. والتواريخ يمكن لأي أحد مطابقتها مع سجل الصف، وهذا بالضبط ما ينهي الجدال.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "List the dates, not the count",
+                "ar": "اسرد التواريخ لا العدد"
+              }
+            ]
+          },
+          {
+            "id": "balance",
+            "titleEn": "Say what was done before the letter",
+            "titleAr": "اذكر ما فُعل قبل الخطاب",
+            "bodyEn": "A letter that opens with a warning reads as a first contact even when it is the fifth. Put the calls and the dates in the first paragraph, so the letter is the record of a process rather than the start of one.",
+            "bodyAr": "الخطاب الذي يبدأ بتحذير يُقرأ كأول تواصل ولو كان الخامس. ضع الاتصالات وتواريخها في الفقرة الأولى، ليكون الخطاب سجل عملية لا بدايتها.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Put the earlier contacts in the first paragraph",
+                "ar": "ضع التواصل السابق في الفقرة الأولى"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "titleEn": "End with what happens next",
+            "titleAr": "اختم بما سيحدث بعد",
+            "bodyEn": "Every letter should say what the school will do next and what the family is asked to do, with a date. A letter that only reports the past leaves the reader with nothing to act on and the problem where it was.",
+            "bodyAr": "كل خطاب ينبغي أن يقول ما ستفعله المدرسة بعد ذلك وما يُطلب من الأسرة، مع تاريخ. والخطاب الذي يكتفي بالإخبار عن الماضي يترك القارئ بلا فعل والمشكلة مكانها.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Name the next step and the date",
+                "ar": "سمِّ الخطوة التالية والتاريخ"
+              }
+            ]
+          },
+          {
+            "id": "copy",
+            "titleEn": "Keep a copy of what you sent",
+            "titleAr": "احفظ نسخة مما أرسلت",
+            "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
+            "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "File the sent copy with the register",
+                "ar": "أرشِف النسخة المرسلة مع السجل"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "share",
+        "titleEn": "Sharing attendance safely",
+        "titleAr": "مشاركة الحضور بأمان",
+        "subtitleEn": "One student's record, not the class sheet",
+        "subtitleAr": "سجل طالب واحد لا ورقة الصف",
+        "items": [
+          {
+            "id": "one",
+            "titleEn": "Export one student, not the class",
+            "titleAr": "صدّر طالباً لا الصف",
+            "bodyEn": "When a parent asks about their child, the export is that child's dates. A whole-class export sent to one family is thirty students' attendance in the wrong hands, and it happens most often because it is the easier file to make.",
+            "bodyAr": "حين يسأل ولي أمر عن ابنه فالملف المصدر هو تواريخ ابنه. وتصدير الصف كله إلى أسرة واحدة يعني حضور ثلاثين طالباً في يد غير أهله، ويحدث غالباً لأنه الملف الأسهل إعداده.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Export the one student before you reply",
+                "ar": "صدّر الطالب الواحد قبل أن ترد"
+              }
+            ]
+          },
+          {
+            "id": "device",
+            "titleEn": "The register on one phone",
+            "titleAr": "السجل على هاتف واحد",
+            "bodyEn": "A register that lives on one device is a register that ends when the device does. Export on a schedule, keep the file somewhere else, and check once that it opens: the term summary is only as good as the copy you still have.",
+            "bodyAr": "السجل على جهاز واحد ينتهي بانتهائه. صدّر بجدول منتظم واحفظ الملف في مكان آخر وتحقق مرة أنه يُفتح: ملخص الفصل بقيمة النسخة التي ما زالت لديك.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Export the register and open the export once",
+                "ar": "صدّر السجل وافتح النسخة مرة"
+              }
+            ]
+          },
+          {
+            "id": "handover",
+            "titleEn": "What a cover teacher gets",
+            "titleAr": "ما يحصل عليه البديل",
+            "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
+            "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
+            "tasks": [
+              {
+                "id": "t1",
+                "en": "Leave today's roster for a cover teacher",
+                "ar": "اترك قائمة اليوم للمدرّس البديل"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "signature": "registergrid",
+  "tabs": [
+    {
+      "id": "home",
+      "labelEn": "Register",
+      "labelAr": "السجل",
+      "icon": "checklist"
+    },
+    {
+      "id": "plan",
+      "labelEn": "Plan",
+      "labelAr": "الخطة",
+      "icon": "calendar"
+    },
+    {
+      "id": "seating",
+      "labelEn": "Seats",
+      "labelAr": "المقاعد",
+      "icon": "grid"
+    },
+    {
+      "id": "rubric",
+      "labelEn": "Mark",
+      "labelAr": "التقييم",
+      "icon": "rubric"
+    },
+    {
+      "id": "settings",
+      "labelEn": "Settings",
+      "labelAr": "الإعدادات",
+      "icon": "settings"
+    }
+  ],
+  "strings": {
+    "homeUpcoming": {
+      "en": "Today's register",
+      "ar": "سجل اليوم"
+    },
+    "en": {
+      "exportTitle": "Export the register",
+      "exportBody": "One file with every student, date and status. CSV opens in a spreadsheet; PDF is the one you print."
+    },
+    "ar": {
+      "exportTitle": "تصدير السجل",
+      "exportBody": "ملف واحد فيه كل طالب والتاريخ والحالة. CSV يفتح في جدول، وPDF هو ما تطبعه."
+    }
+  },
+  "examples": [
+    {
+      "id": "1",
+      "student": "Ali Hassan",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "present",
+      "minutesLate": 0,
+      "notified": false
+    },
+    {
+      "id": "2",
+      "student": "Mariam Yusuf",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "late",
+      "minutesLate": 7,
+      "notified": true
+    },
+    {
+      "id": "3",
+      "student": "Omar Khalid",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "absent",
+      "minutesLate": 0,
+      "notified": true
+    },
+    {
+      "id": "4",
+      "student": "Layla Nasser",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "present",
+      "minutesLate": 0,
+      "notified": false
+    },
+    {
+      "id": "5",
+      "student": "Yousef Amin",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "excused",
+      "minutesLate": 0,
+      "notified": false
+    },
+    {
+      "id": "6",
+      "student": "Sara Idris",
+      "class": "Grade 8B",
+      "date": "@today",
+      "status": "present",
+      "minutesLate": 0,
+      "notified": false
+    }
+  ],
+  "shortNameAr": "حقيبة المعلم",
+  "extraStores": [
+    {
+      "id": "students",
+      "record": {
+        "oneEn": "Student",
+        "oneAr": "طالب",
+        "manyEn": "Students",
+        "manyAr": "طلاب",
+        "titleField": "student",
+        "amountField": "",
+        "dateField": "added",
+        "groupField": "pair",
+        "doneField": ""
+      },
+      "fields": [
+        {
+          "id": "student",
+          "type": "text",
+          "labelEn": "Student",
+          "labelAr": "الطالب",
+          "required": true,
+          "hintEn": "Name or initials",
+          "hintAr": "الاسم أو الأحرف"
+        },
+        {
+          "id": "row",
+          "type": "number",
+          "labelEn": "Row",
+          "labelAr": "الصف",
+          "hintEn": "1 is the front",
+          "hintAr": "١ هو المقدمة"
+        },
+        {
+          "id": "seat",
+          "type": "number",
+          "labelEn": "Seat",
+          "labelAr": "المقعد",
+          "hintEn": "Left to right",
+          "hintAr": "من اليسار لليمين"
+        },
+        {
+          "id": "pair",
+          "type": "text",
+          "labelEn": "Keep apart from",
+          "labelAr": "يُفرَّق عن",
+          "hintEn": "Same word for a pair that must not sit together",
+          "hintAr": "الكلمة نفسها للطالبين اللذين يجب تفريقهما"
+        },
+        {
+          "id": "front",
+          "type": "bool",
+          "labelEn": "Needs the front",
+          "labelAr": "يحتاج المقدمة"
+        },
+        {
+          "id": "added",
+          "type": "date",
+          "labelEn": "Date added",
+          "labelAr": "تاريخ الإضافة"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "labelEn": "Note",
+          "labelAr": "ملاحظة",
+          "hintEn": "What the plan must respect",
+          "hintAr": "ما يجب أن تحترمه الخطة"
+        }
+      ],
+      "examples": [
+        {
+          "id": "e1",
+          "student": {
+            "en": "Ali Hassan",
+            "ar": "علي حسن"
+          },
+          "row": 1,
+          "seat": 2,
+          "pair": "",
+          "front": true,
+          "added": "@today-4",
+          "notes": {
+            "en": "Needs the front row",
+            "ar": "يحتاج الصف الأول"
+          }
+        },
+        {
+          "id": "e2",
+          "student": {
+            "en": "Mariam Yusuf",
+            "ar": "مريم يوسف"
+          },
+          "row": 1,
+          "seat": 1,
+          "pair": "",
+          "front": true,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e3",
+          "student": {
+            "en": "Omar Khalid",
+            "ar": "عمر خالد"
+          },
+          "row": 2,
+          "seat": 1,
+          "pair": {
+            "en": "quiet",
+            "ar": "هادئ"
+          },
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e4",
+          "student": {
+            "en": "Layla Nasser",
+            "ar": "ليلى ناصر"
+          },
+          "row": 2,
+          "seat": 2,
+          "pair": {
+            "en": "quiet",
+            "ar": "هادئ"
+          },
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e5",
+          "student": {
+            "en": "Yousef Amin",
+            "ar": "يوسف أمين"
+          },
+          "row": 3,
+          "seat": 1,
+          "pair": "",
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e6",
+          "student": {
+            "en": "Sara Idris",
+            "ar": "سارة إدريس"
+          },
+          "row": 3,
+          "seat": 2,
+          "pair": "",
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e7",
+          "student": {
+            "en": "Hana Saleh",
+            "ar": "هناء صالح"
+          },
+          "row": 2,
+          "seat": 3,
+          "pair": "",
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        },
+        {
+          "id": "e8",
+          "student": {
+            "en": "Karim Adel",
+            "ar": "كريم عادل"
+          },
+          "row": 3,
+          "seat": 3,
+          "pair": "",
+          "front": false,
+          "added": "@today-4",
+          "notes": ""
+        }
+      ],
+      "screen": "grid",
+      "roster": true,
+      "nameField": "student"
+    },
+    {
+      "id": "criteria",
+      "record": {
+        "oneEn": "Criterion",
+        "oneAr": "معيار",
+        "manyEn": "Criteria",
+        "manyAr": "معايير",
+        "titleField": "criterion",
+        "amountField": "weight",
+        "dateField": "date",
+        "groupField": "task",
+        "doneField": "published"
+      },
+      "fields": [
+        {
+          "id": "criterion",
+          "type": "text",
+          "labelEn": "Criterion",
+          "labelAr": "المعيار",
+          "required": true,
+          "hintEn": "Argument and evidence",
+          "hintAr": "الحجة والدليل"
+        },
+        {
+          "id": "task",
+          "type": "text",
+          "labelEn": "Assignment",
+          "labelAr": "التكليف",
+          "required": true,
+          "hintEn": "Essay 2, lab report",
+          "hintAr": "المقال ٢، تقرير المختبر"
+        },
+        {
+          "id": "weight",
+          "type": "number",
+          "labelEn": "Weight %",
+          "labelAr": "الوزن %",
+          "hintEn": "Share of the total",
+          "hintAr": "حصة من المجموع"
+        },
+        {
+          "id": "level",
+          "type": "number",
+          "labelEn": "Level (1-4)",
+          "labelAr": "المستوى (١-٤)",
+          "hintEn": "Band the work reached",
+          "hintAr": "المستوى الذي بلغه العمل"
+        },
+        {
+          "id": "band1",
+          "type": "text",
+          "labelEn": "Band 1 means",
+          "labelAr": "المستوى ١ يعني",
+          "hintEn": "What is missing",
+          "hintAr": "ما هو ناقص"
+        },
+        {
+          "id": "band4",
+          "type": "text",
+          "labelEn": "Band 4 means",
+          "labelAr": "المستوى ٤ يعني",
+          "hintEn": "What excellent looks like",
+          "hintAr": "كيف يبدو الممتاز"
+        },
+        {
+          "id": "date",
+          "type": "date",
+          "labelEn": "Date",
+          "labelAr": "التاريخ"
+        },
+        {
+          "id": "published",
+          "type": "bool",
+          "labelEn": "Shared with students",
+          "labelAr": "شورك مع الطلاب"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "labelEn": "Feedback",
+          "labelAr": "ملاحظة",
+          "hintEn": "One sentence the student can act on",
+          "hintAr": "جملة يمكن للطالب العمل بها"
+        }
+      ],
+      "examples": [
+        {
+          "id": "1",
+          "criterion": {
+            "en": "Thesis and argument",
+            "ar": "الأطروحة والحجة"
+          },
+          "task": {
+            "en": "Persuasive essay",
+            "ar": "مقال إقناعي"
+          },
+          "weight": 30,
+          "level": 4,
+          "band1": {
+            "en": "No clear position stated",
+            "ar": "لا موقف واضح"
+          },
+          "band4": {
+            "en": "Position stated and sustained with evidence",
+            "ar": "موقف واضح مدعوم بالأدلة"
+          },
+          "date": "@today",
+          "published": true,
+          "notes": ""
+        },
+        {
+          "id": "2",
+          "criterion": {
+            "en": "Use of evidence",
+            "ar": "استخدام الأدلة"
+          },
+          "task": {
+            "en": "Persuasive essay",
+            "ar": "مقال إقناعي"
+          },
+          "weight": 30,
+          "level": 3,
+          "band1": {
+            "en": "No sources used",
+            "ar": "لا مصادر"
+          },
+          "band4": {
+            "en": "Sources chosen and quoted accurately",
+            "ar": "مصادر مختارة ومنقولة بدقة"
+          },
+          "date": "@today",
+          "published": true,
+          "notes": ""
+        },
+        {
+          "id": "3",
+          "criterion": {
+            "en": "Organization",
+            "ar": "التنظيم"
+          },
+          "task": {
+            "en": "Persuasive essay",
+            "ar": "مقال إقناعي"
+          },
+          "weight": 20,
+          "level": 3,
+          "band1": {
+            "en": "No paragraphing",
+            "ar": "لا تقسيم إلى فقرات"
+          },
+          "band4": {
+            "en": "Paragraphs build the argument step by step",
+            "ar": "فقرات تبني الحجة خطوة بخطوة"
+          },
+          "date": "@today",
+          "published": false,
+          "notes": ""
+        },
+        {
+          "id": "4",
+          "criterion": {
+            "en": "Language and grammar",
+            "ar": "اللغة والقواعد"
+          },
+          "task": {
+            "en": "Persuasive essay",
+            "ar": "مقال إقناعي"
+          },
+          "weight": 20,
+          "level": 4,
+          "band1": {
+            "en": "Frequent errors block meaning",
+            "ar": "أخطاء متكررة تحجب المعنى"
+          },
+          "band4": {
+            "en": "Accurate, varied sentences",
+            "ar": "جمل دقيقة ومتنوعة"
+          },
+          "date": "@today",
+          "published": false,
+          "notes": ""
+        }
+      ],
+      "screen": "rubric"
+    },
+    {
+      "id": "lessons",
+      "screen": "plan",
+      "record": {
+        "oneEn": "Lesson",
+        "oneAr": "درس",
+        "manyEn": "Lessons",
+        "manyAr": "دروس",
+        "titleField": "topic",
+        "amountField": "minutes",
+        "dateField": "date",
+        "groupField": "klass",
+        "doneField": "taught"
+      },
+      "fields": [
+        {
+          "id": "topic",
+          "type": "text",
+          "labelEn": "Lesson topic",
+          "labelAr": "موضوع الدرس",
+          "required": true,
+          "hintEn": "Photosynthesis, part 2",
+          "hintAr": "البناء الضوئي، الجزء ٢"
+        },
+        {
+          "id": "klass",
+          "type": "text",
+          "labelEn": "Class",
+          "labelAr": "الصف",
+          "required": true,
+          "hintEn": "Grade 8B",
+          "hintAr": "الصف الثامن ب"
+        },
+        {
+          "id": "subject",
+          "type": "text",
+          "labelEn": "Subject",
+          "labelAr": "المادة",
+          "hintEn": "Biology",
+          "hintAr": "الأحياء"
+        },
+        {
+          "id": "unit",
+          "type": "text",
+          "labelEn": "Unit",
+          "labelAr": "الوحدة",
+          "hintEn": "Unit 3: cells",
+          "hintAr": "الوحدة ٣: الخلايا"
+        },
+        {
+          "id": "objective",
+          "type": "text",
+          "labelEn": "Objective",
+          "labelAr": "الهدف",
+          "hintEn": "By the end, students can...",
+          "hintAr": "في النهاية يستطيع الطلاب..."
+        },
+        {
+          "id": "standard",
+          "type": "text",
+          "labelEn": "Standard",
+          "labelAr": "المعيار",
+          "hintEn": "Code from your curriculum",
+          "hintAr": "رمز من منهجك"
+        },
+        {
+          "id": "minutes",
+          "type": "number",
+          "labelEn": "Minutes",
+          "labelAr": "الدقائق",
+          "hintEn": "Lesson length",
+          "hintAr": "مدة الدرس"
+        },
+        {
+          "id": "date",
+          "type": "date",
+          "labelEn": "Date",
+          "labelAr": "التاريخ"
+        },
+        {
+          "id": "resources",
+          "type": "text",
+          "labelEn": "Resources",
+          "labelAr": "المواد",
+          "hintEn": "Slides, worksheet, lab kit",
+          "hintAr": "شرائح، ورقة عمل، أدوات مختبر"
+        },
+        {
+          "id": "homework",
+          "type": "text",
+          "labelEn": "Homework",
+          "labelAr": "الواجب"
+        },
+        {
+          "id": "taught",
+          "type": "bool",
+          "labelEn": "Taught",
+          "labelAr": "تم تدريسه"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "labelEn": "Reflection",
+          "labelAr": "تأمل",
+          "hintEn": "What to change next time",
+          "hintAr": "ما تغيّره في المرة القادمة"
+        }
+      ],
+      "examples": [
+        {
+          "id": "1",
+          "topic": {
+            "en": "Fractions on a number line",
+            "ar": "الكسور على خط الأعداد"
+          },
+          "klass": {
+            "en": "Grade 5A",
+            "ar": "الصف 5أ"
+          },
+          "subject": {
+            "en": "Maths",
+            "ar": "رياضيات"
+          },
+          "unit": {
+            "en": "Unit 3: Fractions",
+            "ar": "الوحدة 3: الكسور"
+          },
+          "objective": {
+            "en": "Place fractions on a number line and compare them",
+            "ar": "يضع الكسور على خط الأعداد ويقارن بينها"
+          },
+          "standard": "5.NF.A.2",
+          "minutes": 45,
+          "date": "@monday",
+          "resources": {
+            "en": "Fraction strips, whiteboards",
+            "ar": "شرائح الكسور وسبورات بيضاء"
+          },
+          "homework": {
+            "en": "Worksheet 3.4, questions 1 to 6",
+            "ar": "ورقة عمل 3.4، الأسئلة 1 إلى 6"
+          },
+          "taught": true,
+          "notes": {
+            "en": "Needs a slower start",
+            "ar": "يحتاج بداية أبطأ"
+          }
+        },
+        {
+          "id": "2",
+          "topic": {
+            "en": "Photosynthesis",
+            "ar": "التركيب الضوئي"
+          },
+          "klass": {
+            "en": "Grade 8B",
+            "ar": "الصف 8ب"
+          },
+          "subject": {
+            "en": "Biology",
+            "ar": "أحياء"
+          },
+          "unit": {
+            "en": "Unit 5: Plants",
+            "ar": "الوحدة 5: النباتات"
+          },
+          "objective": {
+            "en": "Explain the inputs and outputs of photosynthesis",
+            "ar": "يشرح مدخلات التركيب الضوئي ومخرجاته"
+          },
+          "standard": "MS-LS1-6",
+          "minutes": 50,
+          "date": "@monday+1",
+          "resources": {
+            "en": "Leaf samples, lamp",
+            "ar": "عينات أوراق ومصباح"
+          },
+          "homework": {
+            "en": "Read pages 88 to 92",
+            "ar": "اقرأ الصفحات 88 إلى 92"
+          },
+          "taught": true,
+          "notes": ""
+        },
+        {
+          "id": "3",
+          "topic": {
+            "en": "Persuasive writing openings",
+            "ar": "افتتاحيات الكتابة الإقناعية"
+          },
+          "klass": {
+            "en": "Grade 7C",
+            "ar": "الصف 7ج"
+          },
+          "subject": {
+            "en": "English",
+            "ar": "إنجليزي"
+          },
+          "unit": {
+            "en": "Unit 4: Persuasion",
+            "ar": "الوحدة 4: الإقناع"
+          },
+          "objective": {
+            "en": "Write three kinds of opening paragraph",
+            "ar": "يكتب ثلاثة أنواع من فقرات الافتتاح"
+          },
+          "standard": "W.7.1",
+          "minutes": 45,
+          "date": "@monday+2",
+          "resources": {
+            "en": "Model paragraphs",
+            "ar": "فقرات نموذجية"
+          },
+          "homework": {
+            "en": "Draft one opening",
+            "ar": "اكتب افتتاحية واحدة"
+          },
+          "taught": true,
+          "notes": ""
+        },
+        {
+          "id": "4",
+          "topic": {
+            "en": "Map skills: scale",
+            "ar": "مهارات الخريطة: مقياس الرسم"
+          },
+          "klass": {
+            "en": "Grade 6A",
+            "ar": "الصف 6أ"
+          },
+          "subject": {
+            "en": "Geography",
+            "ar": "جغرافيا"
+          },
+          "unit": {
+            "en": "Unit 2: Maps",
+            "ar": "الوحدة 2: الخرائط"
+          },
+          "objective": {
+            "en": "Use a scale bar to measure distance",
+            "ar": "يستخدم مقياس الرسم لقياس المسافة"
+          },
+          "standard": "",
+          "minutes": 40,
+          "date": "@today",
+          "resources": {
+            "en": "Atlases",
+            "ar": "أطالس"
+          },
+          "homework": "",
+          "taught": false,
+          "notes": ""
+        },
+        {
+          "id": "5",
+          "topic": {
+            "en": "Rivers and erosion",
+            "ar": "الأنهار والتعرية"
+          },
+          "klass": {
+            "en": "Grade 6A",
+            "ar": "الصف 6أ"
+          },
+          "subject": {
+            "en": "Geography",
+            "ar": "جغرافيا"
+          },
+          "unit": {
+            "en": "Unit 2: Maps",
+            "ar": "الوحدة 2: الخرائط"
+          },
+          "objective": {
+            "en": "Explain how a river shapes its valley",
+            "ar": "يشرح كيف يشكّل النهر واديه"
+          },
+          "standard": "",
+          "minutes": 40,
+          "date": "@today+1",
+          "resources": {
+            "en": "Atlases, river photos",
+            "ar": "أطالس وصور أنهار"
+          },
+          "homework": {
+            "en": "Label the river features",
+            "ar": "سمِّ ظواهر النهر"
+          },
+          "taught": false,
+          "notes": ""
+        },
+        {
+          "id": "6",
+          "topic": {
+            "en": "Rounding and estimation",
+            "ar": "التقريب والتقدير"
+          },
+          "klass": {
+            "en": "Grade 5A",
+            "ar": "الصف 5أ"
+          },
+          "subject": {
+            "en": "Maths",
+            "ar": "رياضيات"
+          },
+          "unit": {
+            "en": "Unit 3: Fractions",
+            "ar": "الوحدة 3: الكسور"
+          },
+          "objective": {
+            "en": "Round to the nearest ten and hundred and check an estimate",
+            "ar": "يقرّب إلى أقرب عشرة ومئة ويتحقق من التقدير"
+          },
+          "standard": "5.NBT.A.4",
+          "minutes": 45,
+          "date": "@monday-4",
+          "resources": {
+            "en": "Number lines, whiteboards",
+            "ar": "خطوط أعداد وسبورات بيضاء"
+          },
+          "homework": "",
+          "taught": true,
+          "notes": {
+            "en": "Ran long: cut the second example next time",
+            "ar": "استغرقت وقتاً أطول: احذف المثال الثاني في المرة القادمة"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "screen": "list",
+      "record": {
+        "oneEn": "Mark",
+        "oneAr": "درجة",
+        "manyEn": "Marks",
+        "manyAr": "الدرجات",
+        "titleField": "student",
+        "amountField": "score",
+        "dateField": "date",
+        "groupField": "outOf",
+        "doneField": ""
+      },
+      "fields": [
+        {
+          "id": "student",
+          "type": "text",
+          "labelEn": "Student",
+          "labelAr": "الطالب",
+          "required": true,
+          "hintEn": "Picked from the class list",
+          "hintAr": "يُختار من قائمة الصف"
+        },
+        {
+          "id": "score",
+          "type": "number",
+          "labelEn": "Score",
+          "labelAr": "الدرجة"
+        },
+        {
+          "id": "outOf",
+          "type": "number",
+          "labelEn": "Out of",
+          "labelAr": "من"
+        },
+        {
+          "id": "levels",
+          "type": "text",
+          "labelEn": "Levels",
+          "labelAr": "المستويات",
+          "hintEn": "One level per criterion, in order",
+          "hintAr": "مستوى لكل معيار بالترتيب"
+        },
+        {
+          "id": "date",
+          "type": "date",
+          "labelEn": "Marked",
+          "labelAr": "تاريخ التصحيح"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "labelEn": "Note",
+          "labelAr": "ملاحظة"
+        }
+      ],
+      "examples": []
+    }
+  ]
 }

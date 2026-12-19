@@ -236,6 +236,7 @@ class AppController extends ChangeNotifier {
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
+    await controller._migrateTaskKeys(prefs);
     final seeded = prefs.getBool('examples_seeded') ?? false;
     if (!seeded && controller.spec.examples.isNotEmpty) {
       controller.records = controller.spec.examples
@@ -607,6 +608,41 @@ class AppController extends ChangeNotifier {
 
   // Checklist progress -----------------------------------------------------
 
+  /// Checklist keys used to be the raw task id, which every entry in the
+  /// library reuses ("t1"), so one tick meant the first step of every entry and
+  /// the counter could never pass two. The key now carries its chapter and
+  /// entry. A saved map from before that carries the old keys: each one is
+  /// expanded to every step that shares its local id, which is exactly what the
+  /// user saw ticked, and then the old key is dropped. The flag makes it once.
+  Future<void> _migrateTaskKeys(SharedPreferences prefs) async {
+    if (prefs.getBool('tasks_v2') == true) return;
+    // Every key without a slash is an old one, ticked or not; the ticked ones
+    // are the ones that have to be carried forward.
+    final legacy = <String>{
+      for (final key in taskState.keys)
+        if (!key.contains('/')) key,
+    };
+    final ticked = <String>{
+      for (final entry in taskState.entries)
+        if (entry.value && !entry.key.contains('/')) entry.key,
+    };
+    if (legacy.isNotEmpty) {
+      for (final chapter in content.chapters) {
+        for (final item in chapter.items) {
+          for (final task in item.tasks) {
+            final local = task.id.split('/').last;
+            if (ticked.contains(local)) taskState[task.id] = true;
+          }
+        }
+      }
+      for (final key in legacy) {
+        taskState.remove(key);
+      }
+      await _prefs.setString('tasks', jsonEncode(taskState));
+    }
+    await prefs.setBool('tasks_v2', true);
+  }
+
   bool taskDone(String id) => taskState[id] == true;
 
   Future<void> toggleTask(String id) async {
@@ -621,7 +657,21 @@ class AppController extends ChangeNotifier {
             sum + item.tasks.where((t) => taskDone(t.id)).length,
       );
 
-  int get totalDone => taskState.values.where((v) => v).length;
+  /// Steps done, counted over the library rather than over the stored map. The
+  /// map can hold keys for steps that no longer exist (a chapter rewritten, or
+  /// the old per-entry keys before the checklist carried its chapter), and a
+  /// counter that adds those up can print more done than there are steps.
+  int get totalDone {
+    var done = 0;
+    for (final chapter in content.chapters) {
+      for (final item in chapter.items) {
+        for (final task in item.tasks) {
+          if (taskState[task.id] == true) done++;
+        }
+      }
+    }
+    return done;
+  }
 
   Future<void> markChapter(ChapterSpec chapter, bool done) async {
     for (final item in chapter.items) {

@@ -328,14 +328,25 @@ class ItemSpec {
   String title(bool arabic) => arabic ? titleAr : titleEn;
   String body(bool arabic) => arabic ? bodyAr : bodyEn;
 
-  factory ItemSpec.fromJson(Map<String, dynamic> m) => ItemSpec(
-        id: _s(m, 'id'),
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        bodyEn: _s(m, 'bodyEn'),
-        bodyAr: _s(m, 'bodyAr'),
-        tasks: _list(m, 'tasks').map(TaskSpec.fromJson).toList(),
-      );
+  /// [prefix] is the chapter this entry belongs to. A task id is only unique
+  /// inside its own entry - every entry in the library starts at "t1" - so the
+  /// checklist key has to carry the entry's place in the library. Without it,
+  /// ticking the first box in one chapter ticks the first box in all of them and
+  /// the counter reads "2 of 46" after two ticks.
+  factory ItemSpec.fromJson(Map<String, dynamic> m, {String prefix = ''}) {
+    final id = _s(m, 'id');
+    return ItemSpec(
+      id: id,
+      titleEn: _s(m, 'titleEn'),
+      titleAr: _s(m, 'titleAr'),
+      bodyEn: _s(m, 'bodyEn'),
+      bodyAr: _s(m, 'bodyAr'),
+      tasks: [
+        for (final t in _list(m, 'tasks'))
+          TaskSpec('$prefix$id/${_s(t, 'id')}', _s(t, 'en'), _s(t, 'ar')),
+      ],
+    );
+  }
 }
 
 class ChapterSpec {
@@ -365,7 +376,10 @@ class ChapterSpec {
         titleAr: _s(m, 'titleAr'),
         subtitleEn: _s(m, 'subtitleEn'),
         subtitleAr: _s(m, 'subtitleAr'),
-        items: _list(m, 'items').map(ItemSpec.fromJson).toList(),
+        items: [
+          for (final item in _list(m, 'items'))
+            ItemSpec.fromJson(item, prefix: '${_s(m, 'id')}/'),
+        ],
       );
 }
 

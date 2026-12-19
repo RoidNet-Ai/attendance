@@ -16,6 +16,7 @@ class Palette {
     required this.primarySoft,
     required this.accent,
     required this.accentSoft,
+    required this.warning,
     required this.line,
   });
 
@@ -28,6 +29,13 @@ class Palette {
   final Color primarySoft;
   final Color accent;
   final Color accentSoft;
+
+  /// The one colour a warning may use. It is deliberately not taken from the
+  /// app's palette: in this app the accent is a calm teal, and a keep-apart pair
+  /// flagged in a calm colour reads as fine while the line under it says the
+  /// opposite. A warning is amber on light and a lighter amber on dark, and it
+  /// is used for nothing decorative - not a chart, not a heading, not a card.
+  final Color warning;
   final Color line;
 
   static Color _hex(String value, Color fallback) {
@@ -45,6 +53,8 @@ class Palette {
     final inkBase = _hex(spec.paletteInk, const Color(0xFF1A1712));
     final primary = _hex(spec.palettePrimary, const Color(0xFF12564A));
     final accent = _hex(spec.paletteAccent, const Color(0xFFC0872B));
+    final warning =
+        dark ? const Color(0xFFE7A33C) : const Color(0xFF9A5B00);
 
     if (!dark) {
       return Palette(
@@ -57,6 +67,7 @@ class Palette {
         primarySoft: _mix(primary, base, 0.84),
         accent: accent,
         accentSoft: _mix(accent, base, 0.82),
+        warning: warning,
         line: _mix(inkBase, base, 0.86),
       );
     }
@@ -71,6 +82,7 @@ class Palette {
       primarySoft: _mix(primary, darkPaper, 0.72),
       accent: _mix(accent, Colors.white, 0.35),
       accentSoft: _mix(accent, darkPaper, 0.72),
+      warning: warning,
       line: _mix(Colors.white, darkPaper, 0.82),
     );
   }
