@@ -100,6 +100,10 @@ void _size(WidgetTester tester) {
 
 Future<void> _shell(WidgetTester tester, AppController controller) async {
   await tester.pumpWidget(RoidApp(controller: controller));
+  // Two pumps: the first frame starts any animated appearance (an error line,
+  // a fade) and the second lands it. A single pump captures the frame where the
+  // new thing is present in the tree but still transparent, which is how a
+  // reserved-but-blank error line was mistaken for a defect.
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
 }
