@@ -7,6 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import '../data/spec.dart';
 import '../data/store.dart';
 
 /// A report is a plain file on the phone: nothing is uploaded, nothing needs an
@@ -135,6 +136,180 @@ Future<File?> buildPdfReport(
   }
 }
 
+
+/// The rows of the class record, as text: one row per student with the seat,
+/// the register counted by outcome, the number of marks and the average. Split
+/// out from the PDF so the numbers can be tested without a document, because a
+/// figure on a report a teacher hands over is the one thing that must not be
+/// wrong.
+List<Map<String, String>> classRecordRows(AppController c) {
+  final roster = c.rosterStore;
+  if (roster == null) return const [];
+  final students = c
+      .extraRecordsOf(roster.id)
+      .where((r) => '${r[roster.personField] ?? ''}'.trim().isNotEmpty)
+      .toList();
+  ExtraStoreSpec? marks;
+  for (final s in c.spec.extraStores) {
+    if (s.id == 'marks') marks = s;
+  }
+  final markRows =
+      marks == null ? <Map<String, dynamic>>[] : c.extraRecordsOf(marks.id);
+
+  // The register counted per name and outcome.
+  final counts = <String, Map<String, int>>{};
+  for (final r in c.records) {
+    final name = '${r[c.spec.record.titleField] ?? ''}'.trim();
+    if (name.isEmpty) continue;
+    final status = '${r['status'] ?? ''}'.trim();
+    if (status.isEmpty) continue;
+    final row = counts.putIfAbsent(name, () => <String, int>{});
+    row[status] = (row[status] ?? 0) + 1;
+  }
+
+  List<Map<String, dynamic>> marksFor(String id, String name) => [
+        for (final m in markRows)
+          if ('${m['studentId'] ?? ''}'.trim().isNotEmpty
+              ? '${m['studentId']}'.trim() == id
+              : '${m['student'] ?? ''}'.trim() == name)
+            m,
+      ];
+
+  students.sort((a, b) {
+    final ar = int.tryParse('${a['row'] ?? ''}') ?? 99;
+    final br = int.tryParse('${b['row'] ?? ''}') ?? 99;
+    if (ar != br) return ar.compareTo(br);
+    final as = int.tryParse('${a['seat'] ?? ''}') ?? 99;
+    final bs = int.tryParse('${b['seat'] ?? ''}') ?? 99;
+    if (as != bs) return as.compareTo(bs);
+    return '${a[roster.personField]}'.compareTo('${b[roster.personField]}');
+  });
+
+  return [
+    for (final student in students)
+      () {
+        final id = '${student['id']}';
+        final name = '${student[roster.personField]}'.trim();
+        final row = counts[name] ?? const <String, int>{};
+        final mine = marksFor(id, name);
+        var score = 0.0;
+        var outOf = 0.0;
+        for (final m in mine) {
+          final v = m['score'];
+          final o = m['outOf'];
+          score += v is num ? v.toDouble() : 0;
+          outOf += o is num ? o.toDouble() : 0;
+        }
+        return <String, String>{
+          'name': name,
+          'row': '${student['row'] ?? ''}',
+          'seat': '${student['seat'] ?? ''}',
+          'present': '${row['present'] ?? 0}',
+          'late': '${row['late'] ?? 0}',
+          'absent': '${row['absent'] ?? 0}',
+          'marks': '${mine.length}',
+          'average':
+              outOf <= 0 ? '' : '${(score / outOf * 100).toStringAsFixed(0)}%',
+        };
+      }(),
+  ];
+}
+
+/// The class record: one sheet a teacher can hand to a head of department, a
+/// cover teacher or a parent evening. One row per student, drawn from the three
+/// tools the app keeps - the seat, the register, the marks - in a file that
+/// leaves the phone.
+Future<File?> buildClassRecord(AppController c, {Directory? into}) async {
+  try {
+    final arabic = c.arabic;
+    final rows = classRecordRows(c);
+    if (rows.isEmpty) return null;
+
+    final baseData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Regular.ttf'
+        : 'assets/fonts/noto/NotoSans-Regular.ttf');
+    final boldData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Bold.ttf'
+        : 'assets/fonts/noto/NotoSans-Bold.ttf');
+    final base = pw.Font.ttf(baseData);
+    final bold = pw.Font.ttf(boldData);
+    final doc = pw.Document(theme: pw.ThemeData.withFont(base: base, bold: bold));
+
+    String label(String en, String ar) => arabic ? ar : en;
+
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        textDirection: arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
+        build: (context) => [
+          pw.Header(
+            level: 0,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text(c.spec.name(arabic),
+                    style: pw.TextStyle(font: bold, fontSize: 20)),
+                pw.SizedBox(height: 4),
+                pw.Text(
+                  // A localised date, not an ISO string: inside a right-to-left
+                  // paragraph an ISO date prints its parts in reverse order.
+                  '${label('Class record', 'سجل الصف')} · '
+                  '${formatDate(DateTime.now(), arabic)}',
+                  style:
+                      const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                ),
+              ],
+            ),
+          ),
+          pw.SizedBox(height: 8),
+          pw.TableHelper.fromTextArray(
+            headers: [
+              label('Student', 'الطالب'),
+              label('Row', 'الصف'),
+              label('Seat', 'المقعد'),
+              label('Present', 'حاضر'),
+              label('Late', 'متأخر'),
+              label('Absent', 'غائب'),
+              label('Marks', 'الدرجات'),
+              label('Average', 'المعدل'),
+            ],
+            data: [
+              for (final row in rows)
+                [
+                  row['name']!,
+                  row['row']!,
+                  row['seat']!,
+                  row['present']!,
+                  row['late']!,
+                  row['absent']!,
+                  row['marks']!,
+                  row['average']!,
+                ],
+            ],
+            headerStyle: pw.TextStyle(font: bold, fontSize: 10),
+            cellStyle: const pw.TextStyle(fontSize: 9),
+            headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
+          ),
+          pw.SizedBox(height: 10),
+          pw.Text(
+            label(
+              'One row per student: the seat they sit in, their register counted by outcome, and their marks with the average of what has been marked.',
+              'سطر لكل طالب: مقعده، وسجله محسوباً بالنتيجة، ودرجاته مع معدل ما صُحّح.',
+            ),
+            style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600),
+          ),
+        ],
+      ),
+    );
+
+    final dir = into ?? await getTemporaryDirectory();
+    final file = File(p.join(dir.path, '${c.spec.id}-class-record.pdf'));
+    await file.writeAsBytes(await doc.save());
+    return file;
+  } catch (_) {
+    return null;
+  }
+}
 
 /// Seat cards: one card per student, four to a row, for printing and cutting.
 /// A seating screen that cannot leave the phone is not a seating plan a teacher

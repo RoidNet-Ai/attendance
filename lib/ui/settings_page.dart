@@ -107,6 +107,19 @@ class SettingsPage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
+              // The one sheet a teacher hands over: the seat, the register and
+              // the marks for every student, in a file that leaves the phone.
+              if (c.rosterStore != null)
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final file = await buildClassRecord(c);
+                    if (file == null) return;
+                    await shareFile(file, subject: c.spec.name(arabic));
+                  },
+                  icon: const Icon(Icons.badge_outlined, size: 20),
+                  label: Text(s.t('classRecord')),
+                ),
+              if (c.rosterStore != null) const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: () async {
                   final file = await buildBackupFile(c);
