@@ -480,37 +480,6 @@ class _WeekGrid extends StatefulWidget {
 }
 
 class _WeekGridState extends State<_WeekGrid> {
-  static const double _columnWidth = 118;
-  static const double _gap = 8;
-  late final ScrollController _scroll;
-
-  @override
-  void initState() {
-    super.initState();
-    final todayIndex = weekDayIndex(DateTime.now());
-    // One column of context before today, so today is not jammed against the
-    // left edge, and the days after it stay reachable by scrolling.
-    final offset = (todayIndex - 1) * (_columnWidth + _gap);
-    _scroll = ScrollController(initialScrollOffset: offset < 0 ? 0 : offset);
-    // In a right-to-left layout the strip starts at its right edge, so the same
-    // offset lands at the wrong end of the week: the Arabic frame opened on
-    // Saturday with the earlier days clipped. Position it from the other edge
-    // once the strip has a width.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scroll.hasClients) return;
-      if (Directionality.of(context) != TextDirection.rtl) return;
-      final max = _scroll.position.maxScrollExtent;
-      final target = (max - offset).clamp(0.0, max);
-      if ((_scroll.offset - target).abs() > 0.5) _scroll.jumpTo(target);
-    });
-  }
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = widget.c;
@@ -626,132 +595,34 @@ class _WeekGridState extends State<_WeekGrid> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ShaderMask(
-            // Fades the last sliver of the strip so a partial column reads as
-            // "the week continues" rather than as a cut-off card.
-            shaderCallback: (rect) => const LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: [Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
-              stops: [0.0, 0.90, 1.0],
-            ).createShader(rect),
-            blendMode: BlendMode.dstIn,
-            child: SingleChildScrollView(
-              controller: _scroll,
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < 7; i++)
-                    Container(
-                      width: _columnWidth,
-                      margin: const EdgeInsetsDirectional.only(end: _gap),
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: p.ink.withValues(
-                          alpha: i == weekDayIndex(now) ? 0.08 : 0.04,
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        border: i == weekDayIndex(now)
-                            ? Border.all(color: p.primary, width: 1.5)
-                            : null,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                arabic ? namesAr[i] : namesEn[i],
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              if (i == weekDayIndex(now)) ...[
-                                const SizedBox(width: 4),
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: BoxDecoration(
-                                    color: p.primary,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                          if (dayMinutes[i] > 0)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 2),
-                              child: Text(
-                                arabic
-                                    ? '${dayMinutes[i]} دقيقة'
-                                    : '${dayMinutes[i]} min',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color: p.ink.withValues(alpha: 0.55),
-                                ),
-                              ),
-                            ),
-                          const SizedBox(height: 6),
-                          for (final r in records.where((r) {
-                            final d = _date(r, record.dateField);
-                            return d != null &&
-                                d.year == days[i].year &&
-                                d.month == days[i].month &&
-                                d.day == days[i].day;
-                          }))
-                            Container(
-                              margin: const EdgeInsets.only(bottom: 6),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: p.primary.withValues(
-                                  alpha: (record.doneField.isNotEmpty &&
-                                          r[record.doneField] == true)
-                                      ? 0.2
-                                      : 0.1,
-                                ),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                '${_text(r, record.groupField)} · ${_text(r, record.titleField)}',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  height: 1.3,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          WeekFigure(
-            counts: [
+          // All seven days fit the width. The strip used to be a horizontal
+          // scroller opened on today, which on a Saturday opened on the tail of
+          // the week: two blank slabs and a second row of day initials under
+          // them repeating the same seven names. A teacher reads the week at a
+          // glance instead, and the day that has lessons is the day that is
+          // tall.
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
               for (var i = 0; i < 7; i++)
-                records.where((r) {
-                  final d = _date(r, record.dateField);
-                  return d != null &&
-                      d.year == days[i].year &&
-                      d.month == days[i].month &&
-                      d.day == days[i].day;
-                }).length,
+                Expanded(
+                  child: _DayColumn(
+                    label: arabic ? namesAr[i] : namesEn[i],
+                    count: records.where((r) {
+                      final d = _date(r, record.dateField);
+                      return d != null &&
+                          d.year == days[i].year &&
+                          d.month == days[i].month &&
+                          d.day == days[i].day;
+                    }).length,
+                    minutes: dayMinutes[i],
+                    today: i == weekDayIndex(now),
+                    palette: p,
+                  ),
+                ),
             ],
-            todayIndex: weekDayIndex(now),
-            colour: p.primary,
-            track: p.ink.withValues(alpha: 0.06),
-            names: arabic
-                ? const ['أح', 'اث', 'ثل', 'أر', 'خم', 'جم', 'سب']
-                : const ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
           ),
+          const SizedBox(height: 4),
           if (lastWeek.isNotEmpty)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -765,6 +636,81 @@ class _WeekGridState extends State<_WeekGrid> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// One day of the week: its name, how many lessons it holds, and how many
+/// minutes they run. The height of the bar is the count, so a heavy day looks
+/// heavy without a legend.
+class _DayColumn extends StatelessWidget {
+  const _DayColumn({
+    required this.label,
+    required this.count,
+    required this.minutes,
+    required this.today,
+    required this.palette,
+  });
+
+  final String label;
+  final int count;
+  final num minutes;
+  final bool today;
+  final Palette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette;
+    final height = 18.0 + count * 14.0;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.clip,
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: today ? FontWeight.w900 : FontWeight.w600,
+            color: today ? p.primary : p.ink.withValues(alpha: 0.6),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          height: height,
+          width: double.infinity,
+          margin: const EdgeInsetsDirectional.only(end: 4),
+          alignment: Alignment.bottomCenter,
+          decoration: BoxDecoration(
+            color: count == 0
+                ? p.ink.withValues(alpha: 0.04)
+                : p.primary.withValues(alpha: today ? 0.85 : 0.35),
+            borderRadius: BorderRadius.circular(6),
+            border: today ? Border.all(color: p.primary, width: 1.5) : null,
+          ),
+          child: count == 0
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: today ? Colors.white : p.primary,
+                    ),
+                  ),
+                ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          minutes > 0 ? '$minutes' : '',
+          style: TextStyle(
+            fontSize: 9,
+            color: p.ink.withValues(alpha: 0.55),
+          ),
+        ),
+      ],
     );
   }
 }

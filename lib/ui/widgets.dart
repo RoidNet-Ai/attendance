@@ -424,9 +424,17 @@ class TodayLine extends StatelessWidget {
     final p = Palette.of(c.spec, Theme.of(context).brightness);
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final dateField = c.spec.record.dateField;
-    final amountField = c.spec.record.amountField;
-    final todays = c.records.where((r) {
+    // Today's lessons come from the plan store, not from the register. The
+    // register's number is minutes late, so reading it here counted seven
+    // attendance lines and seven minutes of lateness and printed them as
+    // "7 lessons - 7 minutes", which is a wrong number on the first line of the
+    // first screen. The line answers "what is on today and how long does it
+    // run", so it reads the store that holds lessons and their minutes.
+    final plan = _planStore(c);
+    final dateField = plan?.record.dateField ?? c.spec.record.dateField;
+    final amountField = plan?.record.amountField ?? c.spec.record.amountField;
+    final source = plan == null ? c.records : c.extraRecordsOf(plan.id);
+    final todays = source.where((r) {
       final d = parseDate(r[dateField]);
       return d != null && DateTime(d.year, d.month, d.day) == today;
     }).toList();
@@ -476,4 +484,14 @@ class TodayLine extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// The store a teacher's lessons live in, when the app keeps them as a second
+/// collection. Null in an app whose records are the thing being counted.
+ExtraStoreSpec? _planStore(AppController c) {
+  for (final store in c.spec.extraStores) {
+    if (store.screen == 'plan') return store;
+  }
+  return null;
 }

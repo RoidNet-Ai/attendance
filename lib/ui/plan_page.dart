@@ -58,7 +58,10 @@ class PlanPage extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 6),
                           child: Text(
-                            '${r[record.dateField] ?? ''} · '
+                            // A teacher reads "14 Dec", not 2026-12-14: the
+                            // stored date is ISO because it sorts, and every
+                            // other screen prints it the readable way.
+                            '${formatDate(parseDate(r[record.dateField]) ?? DateTime.now(), c.arabic)} · '
                             '${r[record.groupField] ?? ''} · '
                             '${r[record.titleField] ?? ''}',
                             style: const TextStyle(fontSize: 13, height: 1.35),
