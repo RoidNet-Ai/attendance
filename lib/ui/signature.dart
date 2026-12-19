@@ -492,6 +492,17 @@ class _WeekGridState extends State<_WeekGrid> {
     // left edge, and the days after it stay reachable by scrolling.
     final offset = (todayIndex - 1) * (_columnWidth + _gap);
     _scroll = ScrollController(initialScrollOffset: offset < 0 ? 0 : offset);
+    // In a right-to-left layout the strip starts at its right edge, so the same
+    // offset lands at the wrong end of the week: the Arabic frame opened on
+    // Saturday with the earlier days clipped. Position it from the other edge
+    // once the strip has a width.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      if (Directionality.of(context) != TextDirection.rtl) return;
+      final max = _scroll.position.maxScrollExtent;
+      final target = (max - offset).clamp(0.0, max);
+      if ((_scroll.offset - target).abs() > 0.5) _scroll.jumpTo(target);
+    });
   }
 
   @override
