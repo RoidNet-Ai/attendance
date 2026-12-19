@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import 'figures.dart';
@@ -733,25 +734,11 @@ class WeekPlanCard extends StatelessWidget {
 
 /// Study planner: today's plan as a timeline, with the countdown beside it.
 /// Days as a person writes them: one day, two days, and the Arabic four forms.
-String _enDays(int n) => n == 1 ? '1 day' : '$n days';
-String _arTopics(int n) {
-  if (n == 1) return 'موضوع واحد متبقٍ';
-  if (n == 2) return 'موضوعان متبقيان';
-  if (n <= 10) return '$n مواضيع متبقية';
-  return '$n موضوعاً متبقياً';
-}
-String _arDays(int n) {
-  if (n == 1) return 'يوم واحد';
-  if (n == 2) return 'يومين';
-  if (n <= 10) return '$n أيام';
-  return '$n يوماً';
-}
+String _enDays(int n) => countedNoun(false, 'daysLeft', n);
+String _arTopics(int n) => countedNoun(true, 'topicsLeft', n);
+String _arDays(int n) => countedNoun(true, 'daysLeft', n);
 
-String _arEveryDays(int n) {
-  if (n == 2) return 'جلسة كل يومين';
-  if (n <= 10) return 'جلسة كل $n أيام';
-  return 'جلسة كل $n يوماً';
-}
+String _arEveryDays(int n) => 'جلسة ${countedNoun(true, 'everyDays', n)}';
 
 class _PlanTimeline extends StatelessWidget {
   const _PlanTimeline({required this.c, required this.arabic});
@@ -826,7 +813,7 @@ class _PlanTimeline extends StatelessWidget {
           Text(
             arabic
                 ? '${_arTopics(records.length)} · ${_arDays(daysLeft)} حتى أقرب جلسة'
-                : '${records.length} topics left · ${_enDays(daysLeft)} to the nearest session',
+                : '${countedNoun(false, 'topicsLeft', records.length)} · ${_enDays(daysLeft)} to the nearest session',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -1068,9 +1055,7 @@ class _ReferencePreviewState extends State<_ReferencePreview> {
               ),
               const SizedBox(width: 10),
               Text(
-                arabic
-                    ? '${records.length} مصدر'
-                    : '${records.length} ${records.length == 1 ? 'source' : 'sources'}',
+                countedNoun(arabic, 'sourcesCount', records.length),
                 style: TextStyle(
                   color: p.ink.withValues(alpha: 0.6),
                   fontSize: 12,
@@ -1101,9 +1086,7 @@ class _Shelf extends StatelessWidget {
     return _SignatureCard(
       title: arabic ? 'رفّي' : 'My shelf',
       trailing: Text(
-        arabic
-            ? '${records.length} كتاب'
-            : '${records.length} ${records.length == 1 ? 'book' : 'books'}',
+        countedNoun(arabic, 'booksCount', records.length),
         style: TextStyle(fontWeight: FontWeight.w800, color: p.primary),
       ),
       child: ShaderMask(
@@ -1562,9 +1545,7 @@ class _CardStack extends StatelessWidget {
     return _SignatureCard(
       title: arabic ? 'المجموعة' : 'The stack',
       trailing: Text(
-        arabic
-            ? '${cards.length} بطاقة'
-            : '${cards.length} ${cards.length == 1 ? 'card' : 'cards'}',
+        countedNoun(arabic, 'cardsCount', cards.length),
         style: TextStyle(fontWeight: FontWeight.w800, color: p.primary),
       ),
       child: SizedBox(

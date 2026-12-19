@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -168,8 +169,8 @@ class _RubricPageState extends State<RubricPage> {
                 const SizedBox(height: 2),
                 Text(
                   arabic
-                      ? '${rows.length} معايير · مجموع الأوزان ${_trim(weightSum)}٪'
-                      : '${rows.length} ${rows.length == 1 ? 'criterion' : 'criteria'} · weights add to ${_trim(weightSum)}%',
+                      ? '${countedNoun(true, 'criteriaCount', rows.length)} · مجموع الأوزان ${_trim(weightSum)}٪'
+                      : '${countedNoun(false, 'criteriaCount', rows.length)} · weights add to ${_trim(weightSum)}%',
                   style: TextStyle(
                     fontSize: 11,
                     color: p.ink.withValues(alpha: 0.6),
@@ -386,8 +387,8 @@ String _marksSummary(List<Map<String, dynamic>> marks, bool arabic) {
   final totalOut = sorted.fold<double>(0, (a, m) => a + _num(m['outOf']));
   final avg = totalOut <= 0 ? 0.0 : totalScore / totalOut * 100;
   return arabic
-      ? '${sorted.length} درجات · معدل ${avg.toStringAsFixed(0)}٪'
-      : '${sorted.length} marks · avg ${avg.toStringAsFixed(0)}%';
+      ? '${countedNoun(true, 'marksCount', sorted.length)} · معدل ${avg.toStringAsFixed(0)}٪'
+      : '${countedNoun(false, 'marksCount', sorted.length)} · avg ${avg.toStringAsFixed(0)}%';
 }
 
 /// The student this mark belongs to, and how much of the class is marked.

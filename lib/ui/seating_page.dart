@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../report/export.dart';
@@ -35,10 +36,19 @@ class SeatingPage extends StatelessWidget {
         .extraRecordsOf(store.id)
         .where((r) => '${r['student'] ?? ''}'.trim().isNotEmpty)
         .toList();
+    // The roster and the room are two different lists, and the screen used to
+    // print the roster's size beside a room built from the seats it could see:
+    // fourteen students on the list, nine desks in the room, and eight rows
+    // counted below. The tile, the room line and the row lines all count the
+    // seats now, and the names without a seat are stated rather than folded in.
+    final placed = students
+        .where((r) => _int(r['row']) > 0 && _int(r['seat']) > 0)
+        .toList();
+    final unplaced = students.length - placed.length;
 
     var rows = 0;
     var cols = 0;
-    for (final r in students) {
+    for (final r in placed) {
       final row = _int(r['row']);
       final seat = _int(r['seat']);
       if (row > rows) rows = row;
@@ -71,7 +81,10 @@ class SeatingPage extends StatelessWidget {
       return false;
     }
 
-    final frontCount = students.where(needsFront).length;
+    // A rule about where a student sits is a statement about a student who is
+    // sitting somewhere: a name with no seat cannot be in the wrong row and
+    // cannot be past row 4, so it is not in these denominators.
+    final frontCount = placed.where(needsFront).length;
     final pairTags = <String>{};
     for (final r in students) {
       if (keepApartViolation(r)) pairTags.add('${r['pair']}'.trim());
@@ -146,7 +159,7 @@ class SeatingPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
         children: [
           _Figures(
-            seated: students.length,
+            seated: placed.length,
             warnings: warnings,
             beyondFour: beyondFour,
             arabic: arabic,
@@ -216,8 +229,12 @@ class SeatingPage extends StatelessWidget {
             title: arabic ? 'الغرفة' : 'The room',
             lines: [
               arabic
-                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقاعد، منها ${students.length} مشغولة'
-                  : '$rows rows × $cols seats = ${rows * cols} desks, ${students.length} of them taken',
+                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقعداً، منها ${placed.length} مشغولة'
+                  : '$rows rows × $cols seats = ${rows * cols} desks, ${placed.length} of them taken',
+              if (unplaced > 0)
+                arabic
+                    ? '$unplaced على القائمة بلا مقعد بعد'
+                    : '$unplaced on the list with no seat yet',
               arabic
                   ? 'السبورة في الأعلى، والصف الأول أقربها'
                   : 'The board is at the top; row 1 is nearest to it',
@@ -230,7 +247,7 @@ class SeatingPage extends StatelessWidget {
               for (var row = 1; row <= rows; row++)
                 arabic
                     ? 'الصف $row: ${_arSeated(students.where((r) => _int(r['row']) == row).length)}'
-                    : 'Row $row: ${students.where((r) => _int(r['row']) == row).length} seated',
+                    : 'Row $row: ${countedNoun(false, 'seatedCount', students.where((r) => _int(r['row']) == row).length)}',
             ],
           ),
           const SizedBox(height: 10),
@@ -238,17 +255,17 @@ class SeatingPage extends StatelessWidget {
             title: arabic ? 'القواعد التي يفحصها التطبيق' : 'The rules this checks',
             lines: [
               arabic
-                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${pairTags.length} ثنائي مسجّل، $pairCount مخالفة'}'
-                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${pairTags.length} pair${pairTags.length == 1 ? '' : 's'} recorded, $pairCount violation${pairCount == 1 ? '' : 's'}'}',
+                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${countedNoun(true, 'pairsCount', pairTags.length)}، ${countedNoun(true, 'violationsCount', pairCount)}'}'
+                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${countedNoun(false, 'pairsCount', pairTags.length)} recorded, ${countedNoun(false, 'violationsCount', pairCount)}' }',
 
               arabic
                   ? (frontCount == 0
-                      ? 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، ولا أحد منهم في غير موضعه'
-                      : 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، و$frontCount منهم في غير موضعه')
-                  : 'Front row: ${students.where((r) => r['front'] == true).length} of ${students.length} need it, $frontCount in the wrong row',
+                      ? 'المقدمة: ${placed.where((r) => r['front'] == true).length} من ${placed.length} يحتاجونها، ولا أحد منهم في غير موضعه'
+                      : 'المقدمة: ${placed.where((r) => r['front'] == true).length} من ${placed.length} يحتاجونها، و$frontCount منهم في غير موضعه')
+                  : 'Front row: ${placed.where((r) => r['front'] == true).length} of ${placed.length} need it, $frontCount in the wrong row',
               arabic
-                  ? 'البعد عن السبورة: $beyondFour من ${students.length} بعد الصف الرابع'
-                  : 'Distance from the board: $beyondFour of ${students.length} sit beyond row 4',
+                  ? 'البعد عن السبورة: $beyondFour من ${placed.length} بعد الصف الرابع'
+                  : 'Distance from the board: $beyondFour of ${placed.length} sit beyond row 4',
             ],
           ),
           const SizedBox(height: 12),
@@ -319,8 +336,13 @@ class _Figures extends StatelessWidget {
         figure('$seated', arabic ? 'في مقاعدهم' : 'seated'),
         figure(
           '$warnings',
+          // The figure above the label is the number, so the label is the
+          // noun alone: "1 تحذير", not "1 تحذير واحد", which counted the same
+          // thing twice.
           arabic
-              ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
+              ? (warnings == 1
+                  ? 'تحذير'
+                  : (warnings <= 10 ? 'تحذيرات' : 'تحذيراً'))
               : (warnings == 1 ? 'warning' : 'warnings'),
           colour: warnings == 0 ? p.primary : p.warning,
         ),
@@ -489,13 +511,8 @@ class _Section extends StatelessWidget {
 
 /// Seated counts in the Arabic a register uses: two take the dual, three to ten
 /// the plural, and above that the counted singular.
-String _arSeated(int n) {
-  if (n == 0) return 'لا أحد';
-  if (n == 1) return 'طالب واحد';
-  if (n == 2) return 'طالبان';
-  if (n <= 10) return '$n طلاب';
-  return '$n طالباً';
-}
+String _arSeated(int n) =>
+    n == 0 ? 'لا أحد' : countedNoun(true, 'seatedCount', n);
 
 /// One child, one name: the roster is the only list of children the app has,
 /// and this is where a teacher adds to it. The register and the marking grid

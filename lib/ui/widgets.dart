@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -330,7 +331,7 @@ class ToolStrip extends StatelessWidget {
         // The figure and its unit are one phrase, so it reads "8 seated ·
         // 1 warning" rather than a number with a stray word after it.
         label = '';
-        final seatedText = arabic ? '${seated.length} في مقاعدهم' : '${seated.length} seated';
+        final seatedText = countedNoun(arabic, 'seatedCount', seated.length);
         final warnText = arabic
             ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
             : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}';
@@ -450,12 +451,10 @@ class TodayLine extends StatelessWidget {
         }
       }
     }
-    final lessons = arabic
-        ? '${todays.length} ${todays.length == 1 ? 'درس' : 'دروس'}'
-        : '${todays.length} ${todays.length == 1 ? 'lesson' : 'lessons'}';
+    final lessons = countedNoun(arabic, 'lessonsCount', todays.length);
     final span = minutes == 0
         ? ''
-        : (arabic ? ' · $minutes دقيقة' : ' · $minutes minutes');
+        : ' · ${countedNoun(arabic, 'minutesCount', minutes.round())}';
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
