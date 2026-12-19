@@ -76,7 +76,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), '٧ ب');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/editor_ar.png'));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/add_line_ar.png'));
     debugDisableShadows = true;
   });
 }

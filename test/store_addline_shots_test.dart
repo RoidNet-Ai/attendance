@@ -76,7 +76,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), 'Grade 7B');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/editor.png'));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/add_line.png'));
     debugDisableShadows = true;
   });
 }
