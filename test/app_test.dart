@@ -24,7 +24,21 @@ void main() {
 
   test('strings interpolate arguments', () {
     final l = L('en', baseStrings['en']!);
-    expect(l.t('recordsCount', {'n': '7'}), contains('7'));
+    expect(l.tn('recordsCount', 7), contains('7'));
+  });
+
+  test('a counted noun takes the form its count asks for', () {
+    final en = L('en', baseStrings['en']!);
+    final ar = L('ar', baseStrings['ar']!);
+    expect(en.tn('recordsCount', 1), '1 record');
+    expect(en.tn('recordsCount', 7), '7 records');
+    expect(ar.tn('recordsCount', 1), 'سجل واحد');
+    expect(ar.tn('recordsCount', 2), 'سجلان');
+    expect(ar.tn('recordsCount', 7), '7 سجلات');
+    expect(ar.tn('recordsCount', 15), '15 سجلاً');
+    expect(ar.tn('dueIn', 3), 'بعد 3 أيام');
+    expect(ar.tn('dueIn', 12), 'بعد 12 يوماً');
+    expect(ar.tn('itemsCount', 2), 'عنصران');
   });
 
   testWidgets('the app opens with its own spec and content', (tester) async {

@@ -577,6 +577,14 @@
   "homeUpcoming": {
    "en": "Today's register",
    "ar": "سجل اليوم"
+  },
+  "en": {
+   "exportTitle": "Export the register",
+   "exportBody": "One file with every student, date and status. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "تصدير السجل",
+   "exportBody": "ملف واحد فيه كل طالب والتاريخ والحالة. CSV يفتح في جدول، وPDF هو ما تطبعه."
   }
  },
  "examples": [
