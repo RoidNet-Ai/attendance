@@ -33,7 +33,11 @@ class PlanPage extends StatelessWidget {
     final all = c.extraRecordsOf(plan.id);
     final start = weekStart(DateTime.now());
     final end = start.add(const Duration(days: 7));
-    final rows = all;
+    final rows = [
+      for (final r in all)
+        if (_inWeek(r[plan.record.dateField], start, end)) r,
+    ]..sort((a, b) => '${a[plan.record.dateField]}'
+        .compareTo('${b[plan.record.dateField]}'));
     final record = plan.record;
     return Scaffold(
       body: ListView(

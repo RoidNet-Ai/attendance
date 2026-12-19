@@ -7,8 +7,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:lessonplanner/data/store.dart';
-import 'package:lessonplanner/report/export.dart';
+import 'package:attendance/data/store.dart';
+import 'package:attendance/report/export.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

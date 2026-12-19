@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:lessonplanner/app.dart';
-import 'package:lessonplanner/core/theme.dart';
-import 'package:lessonplanner/data/store.dart';
-import 'package:lessonplanner/ui/seating_page.dart';
+import 'package:attendance/app.dart';
+import 'package:attendance/core/theme.dart';
+import 'package:attendance/data/store.dart';
+import 'package:attendance/ui/seating_page.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
