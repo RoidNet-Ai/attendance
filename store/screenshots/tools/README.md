@@ -79,3 +79,29 @@ When a capture changes, re-run the build; when a screen is added, add a line to
 `set_config.py` and a matching capture test in `test/`. The generator has no
 copy of the app's data and cannot invent a screen, which is what keeps the set
 honest.
+
+## Which renderer built the set on disk
+
+The accepted set - frames 01-09 in both languages, plus search and feature - was
+built from captures at **c1debb2**. Frame 09 was re-shot on **2026-12-20** (the
+class-record PDF row landed on Settings) with the renderer at that day's commit.
+
+This matters because the renderer has moved since: re-running today's `render.py`
+over frames 01-04 and 09 produces different pixels even though their captures are
+byte-identical to the committed goldens. That difference is the renderer, not the
+app. So re-shoot one frame at a time and commit only that frame; never run the
+whole build over an accepted set, or the set gets restyled a frame at a time and
+nobody notices until two stores are compared side by side.
+
+`search.png` and `feature.png` are written to `app-store/<lang>/`, beside the
+frames they ship with. They used to be written to `graphics/<lang>/`, which put a
+second copy of the same asset in the repo.
+
+## Goldens are not the shipped art
+
+`test/goldens/*.png` are the capture tests' regression baselines, rendered on a
+Linux runner. `render.py` reads the same PNGs as its input, but a golden refresh
+(`flutter test --update-goldens`) is not a re-shoot: it moves the baseline, and
+the frames still have to be re-rendered and looked at by eye afterwards. Linux
+goldens also do not match a macOS runner, so never treat a golden comparison as
+proof that the shipped art is current.
