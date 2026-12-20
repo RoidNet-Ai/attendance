@@ -5,7 +5,6 @@ import '../app.dart';
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
-import '../core/l10n.dart';
 import '../data/store.dart';
 import 'figures.dart';
 import 'seat_class.dart';
