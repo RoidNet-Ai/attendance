@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
+import '../core/l10n.dart';
 import '../data/store.dart';
 
 /// Seats a whole class from a pasted list. The competitor's whole convenience is
@@ -167,8 +168,12 @@ List<Map<String, dynamic>> _seat(
   final unmatched = [...source];
   final entries = <_SeatEntry>[];
   for (final name in names) {
-    final index =
-        unmatched.indexWhere((r) => '${r['student'] ?? ''}'.trim() == name);
+    // The same child written with different spacing, capitals or Arabic marks
+    // is the same child, so the row they already have keeps their flags.
+    final key = rosterKey(name);
+    final index = unmatched.indexWhere(
+      (r) => rosterKey('${r['student'] ?? ''}') == key,
+    );
     entries.add(
       _SeatEntry(name, index < 0 ? null : unmatched.removeAt(index)),
     );
@@ -274,6 +279,17 @@ List<Map<String, dynamic>> _seat(
       'notes': previous?['notes'] ?? '',
     });
   }
+  // A paste is a list of the children being seated now, not the whole class:
+  // anyone the teacher left out keeps the row and the seat they already had.
+  // Replacing the store with the pasted names deleted every child who was not
+  // pasted, which is a class list losing children to a copy-and-paste.
+  final seatedIds = {
+    for (final row in out) '${row['id']}',
+  };
+  for (final row in source) {
+    if (seatedIds.contains('${row['id']}')) continue;
+    out.add(row);
+  }
   return out;
 }
 
@@ -283,4 +299,143 @@ class _SeatEntry {
   _SeatEntry(this.name, this.row);
   final String name;
   final Map<String, dynamic>? row;
+}
+
+/// Reads a pasted class list into names.
+///
+/// A list out of a document carries a number, a bullet or a stray tab in front
+/// of every name, and Arabic-Indic digits number the lines in an Arabic
+/// document. The markers go, the name stays, and a name pasted twice is one
+/// name: the same child written twice is not two children.
+List<String> parseNames(String text) {
+  final out = <String>[];
+  final seen = <String>{};
+  for (final raw in text.split(RegExp(r'[\n,;\u060C\u061B]+'))) {
+    // Arabic-Indic digits first: an Arabic document numbers its lines ٢٩ not 29,
+    // and a marker is only a marker once the digits are the same digits.
+    var name = latinDigits(raw);
+    name = name.replaceAll(RegExp(r'^[\s\-\u2022\*\u00B7]+'), '').trim();
+    name = name.replaceFirst(RegExp(r'^\d+[\.\)]\s*'), '');
+    name = name.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (name.isEmpty) continue;
+    if (!seen.add(rosterKey(name))) continue;
+    out.add(name);
+  }
+  return out;
+}
+
+/// Adds names to the class list without seating anyone.
+///
+/// The seat-the-class sheet places a class in a room, which asks the teacher for
+/// a layout before she has one. This is the first thing she actually does: put
+/// the list in. Names already on the list are counted and skipped, so a paste
+/// that overlaps last week's list adds the new children and nothing else.
+Future<void> showAddNamesSheet(
+  BuildContext context, {
+  required String storeId,
+}) async {
+  final c = AppScope.of(context);
+  final arabic = c.arabic;
+  final p = Palette.of(c.spec, Theme.of(context).brightness);
+  final names = TextEditingController();
+
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (sheetContext) => StatefulBuilder(
+      builder: (sheetContext, setSheet) {
+        final parsed = parseNames(names.text);
+        final fresh = [
+          for (final name in parsed)
+            if (!c.rosterKeys.contains(rosterKey(name))) name,
+        ];
+        final known = parsed.length - fresh.length;
+        return Padding(
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 20,
+            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 20,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                arabic ? 'أضف أسماء' : 'Add names',
+                style: Theme.of(sheetContext).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                arabic
+                    ? 'الصق قائمة الصف، اسماً في كل سطر. من هو على القائمة يُعدّ ولا يُضاف مرتين.'
+                    : 'Paste your class list, one name per line. Anyone already on the list is counted, not added twice.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: p.ink.withValues(alpha: 0.6),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: names,
+                maxLines: 6,
+                minLines: 3,
+                onChanged: (_) => setSheet(() {}),
+                decoration: InputDecoration(
+                  hintText: 'Ali Hassan\nMariam Yusuf\nOmar Khalid',
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                parsed.isEmpty
+                    ? (arabic ? 'لا أسماء بعد' : 'No names yet')
+                    : arabic
+                    ? '${countedNoun(true, 'namesToAdd', fresh.length)} · $known على القائمة'
+                    : '${countedNoun(false, 'namesToAdd', fresh.length)} · $known already on the list',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: fresh.isEmpty
+                      ? p.ink.withValues(alpha: 0.5)
+                      : p.primary,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: fresh.isEmpty
+                          ? null
+                          : () async {
+                              // The same append the roster's own add path uses,
+                              // so a name lands in the field this app reads and
+                              // never twice.
+                              for (final name in fresh) {
+                                await c.ensureOnRoster(name);
+                              }
+                              if (sheetContext.mounted) {
+                                Navigator.of(sheetContext).pop();
+                              }
+                            },
+                      child: Text(
+                        arabic ? 'أضف ${fresh.length}' : 'Add ${fresh.length}',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  TextButton(
+                    onPressed: () => Navigator.of(sheetContext).pop(),
+                    child: Text(arabic ? 'إلغاء' : 'Cancel'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 }

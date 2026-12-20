@@ -23,6 +23,27 @@ void main() {
         'notes': '',
       };
 
+  // The same child, named in the two languages the app can be read in. The
+  // register's examples are English names and the roster shows Arabic in an
+  // Arabic app, so a raw string comparison added all six again and the class
+  // read fourteen where it held eight.
+  testWidgets('a child named in either language is one child', (tester) async {
+    SharedPreferences.setMockInitialValues({'language': 'ar'});
+    final c = await AppController.load();
+
+    expect(c.rosterNames.length, 8,
+        reason: 'the roster is the seeded class, not the seeded class twice');
+    final keys = c.rosterNames.map(rosterKey).toList();
+    expect(keys.toSet().length, keys.length, reason: 'no name appears twice');
+  });
+
+  test('a name is compared without its spacing, case or marks', () {
+    expect(rosterKey('  Ali   Hassan '), rosterKey('ali hassan'));
+    expect(rosterKey('علي حسن'), rosterKey('عَلِي حَسَن'));
+    expect(rosterKey('محمــد'), rosterKey('محمد'));
+    expect(rosterKey('Ali'), isNot(rosterKey('علي')));
+  });
+
   testWidgets('an old register arrives as a roster, once', (tester) async {
     SharedPreferences.setMockInitialValues({
       'examples_seeded': true,

@@ -137,6 +137,13 @@ class SeatingPage extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           FloatingActionButton.small(
+            heroTag: 'add-names',
+            tooltip: arabic ? 'أضف أسماء' : 'Add names',
+            onPressed: () => showAddNamesSheet(context, storeId: store!.id),
+            child: const Icon(Icons.group_add_outlined),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton.small(
             heroTag: 'seat-cards',
             tooltip: arabic ? 'بطاقات المقاعد' : 'Print seat cards',
             onPressed: () async {
@@ -246,7 +253,7 @@ class SeatingPage extends StatelessWidget {
             lines: [
               for (var row = 1; row <= rows; row++)
                 arabic
-                    ? 'الصف $row: ${_arSeated(students.where((r) => _int(r['row']) == row).length)}'
+                    ? 'الصف ${_arRow(row)}: ${_arSeated(students.where((r) => _int(r['row']) == row).length)}'
                     : 'Row $row: ${countedNoun(false, 'seatedCount', students.where((r) => _int(r['row']) == row).length)}',
             ],
           ),
@@ -271,14 +278,36 @@ class SeatingPage extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             arabic
-                ? 'التحذير واحد لكل ما يلزم إصلاحه: طالب في الصف الخطأ، أو ثنائي مطلوب تفريقه متجاوراً. العدّ يقيس المقاعد المعروضة.'
-                : 'A warning is one thing to fix: a student in the wrong row, or a keep-apart pair sitting together. The counts measure the seats shown.',
+                ? 'التحذير واحد لكل ما يلزم إصلاحه: طالب في الصف الخطأ، أو ثنائي مطلوب تفريقه متجاوراً. العدّ يقيس المقاعد المشغولة.'
+                : 'A warning is one thing to fix: a student in the wrong row, or a keep-apart pair sitting together. The counts measure the seats taken.',
             style: TextStyle(fontSize: 11, height: 1.4, color: p.ink.withValues(alpha: 0.5)),
           ),
         ],
       ),
     );
   }
+}
+
+/// A row said in words, so the row number and the count beside it never run
+/// together. "الصف 2: 3 في مقاعدهم" reads as the score 2:3; "الصف الثاني: 3 في
+/// مقاعدهم" cannot.
+String _arRow(int n) {
+  const words = [
+    'الأول',
+    'الثاني',
+    'الثالث',
+    'الرابع',
+    'الخامس',
+    'السادس',
+    'السابع',
+    'الثامن',
+    'التاسع',
+    'العاشر',
+    'الحادي عشر',
+    'الثاني عشر',
+  ];
+  if (n >= 1 && n <= words.length) return words[n - 1];
+  return 'رقم $n';
 }
 
 int _int(Object? v) {

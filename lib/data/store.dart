@@ -187,6 +187,20 @@ Map<String, dynamic> localizeExample(Map<String, dynamic> e, bool arabic) {
     return out;
   }
 
+/// A name as the roster compares it: trimmed, single-spaced, case-folded, and
+/// with the Arabic marks a keyboard adds for free taken out.
+///
+/// The rule a teacher can read: a child is the same child if the name matches,
+/// whichever language the roster and the register happen to be in. Strings
+/// compared raw do not do that, and the cost is a roster that counts the same
+/// child twice.
+String rosterKey(String name) {
+  var s = name.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
+  // Harakat and the tatweel are decoration on the same letters.
+  s = s.replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '');
+  return s;
+}
+
 class AppController extends ChangeNotifier {
   AppController._(this.spec, this.content, this._prefs) {
     _stringsEn = L('en', {...baseStrings['en']!, ...?spec.strings['en']});
@@ -512,13 +526,44 @@ class AppController extends ChangeNotifier {
     ];
   }
 
+  /// The names already on the roster, as keys, in both languages.
+  ///
+  /// A seeded row carries one language of the name, but the register's rows
+  /// carry the other: the examples' English names sit on the attendance rows
+  /// while the roster shows Arabic in an Arabic app, and the two never matched.
+  /// Both forms of every example count as known, so a name written in either
+  /// language is recognised.
+  Set<String> get rosterKeys {
+    final store = rosterStore;
+    if (store == null) return const {};
+    final keys = <String>{
+      for (final name in rosterNames) rosterKey(name),
+    };
+    // Only a child already on the roster gets their other-language form: an
+    // empty roster must still accept a name that happens to be in the examples,
+    // or a teacher could never add the child the app already knows about.
+    for (final other in spec.extraStores) {
+      for (final example in other.examples) {
+        final value = example[other.personField];
+        final forms = value is Map
+            ? value.values.map((v) => '$v').toList()
+            : (value == null ? const <String>[] : ['$value']);
+        if (!forms.any((form) => keys.contains(rosterKey(form)))) continue;
+        for (final form in forms) {
+          keys.add(rosterKey(form));
+        }
+      }
+    }
+    return keys;
+  }
+
   /// Add a name to the roster if it is not there yet. Returns true when a row
   /// was written, so a caller can tell "already known" from "added".
   Future<bool> ensureOnRoster(String name) async {
     final store = rosterStore;
     final trimmed = name.trim();
     if (store == null || trimmed.isEmpty) return false;
-    if (rosterNames.contains(trimmed)) return false;
+    if (rosterKeys.contains(rosterKey(trimmed))) return false;
     final rows = [...extraRecordsOf(store.id)];
     final now = DateTime.now();
     rows.add({
@@ -539,14 +584,15 @@ class AppController extends ChangeNotifier {
     if (store == null) return;
     if (prefs.getBool('roster_migrated') == true) return;
     final field = spec.record.titleField;
-    final known = rosterNames.toSet();
+    final known = rosterKeys;
     final rows = [...extraRecordsOf(store.id)];
     final now = DateTime.now();
     var added = 0;
     for (final r in records) {
       final name = '${r[field] ?? ''}'.trim();
-      if (name.isEmpty || known.contains(name)) continue;
-      known.add(name);
+      final key = rosterKey(name);
+      if (name.isEmpty || known.contains(key)) continue;
+      known.add(key);
       rows.add({
         'id': '${now.microsecondsSinceEpoch + added}',
         'createdAt': now.toIso8601String(),
