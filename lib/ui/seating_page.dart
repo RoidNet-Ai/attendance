@@ -191,6 +191,10 @@ class SeatingPage extends StatelessWidget {
             arabic: arabic,
           ),
           const SizedBox(height: 16),
+          if (c.rosterNote != null) ...[
+            _RosterNote(note: c.rosterNote!, arabic: arabic),
+            const SizedBox(height: 12),
+          ],
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -652,9 +656,100 @@ class _Duplicates extends StatelessWidget {
   }
 }
 
+/// What the roster migration recognised, in one line, on the screen that shows
+/// the class.
+///
+/// The migration now compares names across the two languages, so it can see a
+/// register row as a child already on the list and leave the list alone. That is
+/// the right answer and an invisible one: a teacher whose class read fourteen
+/// yesterday and eight today deserves the sentence that says why. The pairs the
+/// migration found are stated too, because it kept both rows rather than merging
+/// them; the sheet below is where she answers.
+class _RosterNote extends StatelessWidget {
+  const _RosterNote({required this.note, required this.arabic});
+
+  final Map<String, dynamic> note;
+  final bool arabic;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final p = Palette.of(c.spec, Theme.of(context).brightness);
+    final bridged = _int(note['bridged']);
+    final pairs = _int(note['pairs']);
+    final size = _int(note['classSize']);
+    final lines = <String>[
+      if (bridged > 0)
+        arabic
+            ? _arBridged(bridged, size)
+            : '$bridged of your register\'s names are children already on the list, written in the other language. Nobody was added twice, and the class is $size.',
+      if (pairs > 0)
+        arabic
+            ? _arPairs(pairs)
+            : '$pairs ${pairs == 1 ? 'pair of names' : 'pairs of names'} on the list may be one child. All of them are kept, and the question about them is below.',
+    ];
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 6, 4),
+      decoration: BoxDecoration(
+        color: p.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                line,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  fontWeight: FontWeight.w700,
+                  color: p.primary,
+                ),
+              ),
+            ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              onPressed: () => c.dismissRosterNote(),
+              child: Text(arabic ? 'فهمت' : 'Got it'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The names the migration recognised, in the Arabic the count asks for: one
+/// name, two names, three names, each with its own verb and pronoun.
+String _arBridged(int n, int size) {
+  if (n == 1) {
+    return 'اسم واحد في سجلك هو طالب في القائمة، مكتوب باللغة الأخرى. لم يُضف أحد مرتين، والصف $size.';
+  }
+  if (n == 2) {
+    return 'اسمان في سجلك هما طالبان في القائمة، مكتوبان باللغة الأخرى. لم يُضف أحد مرتين، والصف $size.';
+  }
+  if (n <= 10) {
+    return '$n أسماء في سجلك هي طلاب في القائمة، مكتوبة باللغة الأخرى. لم يُضف أحد مرتين، والصف $size.';
+  }
+  return '$n اسماً في سجلك هي طلاب في القائمة، مكتوبة باللغة الأخرى. لم يُضف أحد مرتين، والصف $size.';
+}
+
+String _arPairs(int n) {
+  if (n == 1) {
+    return 'زوج من الأسماء على القائمة يبدو لطفل واحد. الاثنان محفوظان، والسؤال عنه في الأسفل.';
+  }
+  if (n == 2) {
+    return 'زوجان من الأسماء على القائمة يبدوان لطفل واحد. الاثنان محفوظان، والسؤال عنهما في الأسفل.';
+  }
+  return '$n أزواج من الأسماء على القائمة تبدو لطفل واحد. الجميع محفوظ، والسؤال عنها في الأسفل.';
+}
+
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.lines});
-
   final String title;
   final List<String> lines;
 

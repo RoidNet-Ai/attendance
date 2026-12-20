@@ -159,14 +159,16 @@ List<Map<String, String>> classRecordRows(AppController c) {
   final markRows =
       marks == null ? <Map<String, dynamic>>[] : c.extraRecordsOf(marks.id);
 
-  // The register counted per name and outcome.
+  // The register counted per child, not per spelling: a register line written in
+  // the other language, or with the marks a keyboard adds for free, belongs to
+  // the same child as the roster row it names.
   final counts = <String, Map<String, int>>{};
   for (final r in c.records) {
     final name = '${r[c.spec.record.titleField] ?? ''}'.trim();
     if (name.isEmpty) continue;
     final status = '${r['status'] ?? ''}'.trim();
     if (status.isEmpty) continue;
-    final row = counts.putIfAbsent(name, () => <String, int>{});
+    final row = counts.putIfAbsent(c.nameKey(name), () => <String, int>{});
     row[status] = (row[status] ?? 0) + 1;
   }
 
@@ -174,7 +176,7 @@ List<Map<String, String>> classRecordRows(AppController c) {
         for (final m in markRows)
           if ('${m['studentId'] ?? ''}'.trim().isNotEmpty
               ? '${m['studentId']}'.trim() == id
-              : '${m['student'] ?? ''}'.trim() == name)
+              : c.nameKey('${m['student'] ?? ''}') == c.nameKey(name))
             m,
       ];
 
@@ -193,7 +195,7 @@ List<Map<String, String>> classRecordRows(AppController c) {
       () {
         final id = '${student['id']}';
         final name = '${student[roster.personField]}'.trim();
-        final row = counts[name] ?? const <String, int>{};
+        final row = counts[c.nameKey(name)] ?? const <String, int>{};
         final mine = marksFor(id, name);
         var score = 0.0;
         var outOf = 0.0;

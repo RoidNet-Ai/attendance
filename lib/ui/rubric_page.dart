@@ -84,7 +84,7 @@ class _RubricPageState extends State<RubricPage> {
         marks == null ? <Map<String, dynamic>>[] : c.extraRecordsOf(marks.id);
     List<Map<String, dynamic>> marksFor(Map<String, String> student) => [
           for (final m in allMarks)
-            if (_markBelongsTo(m, student)) m,
+            if (_markBelongsTo(m, student, key: c.nameKey)) m,
         ];
     final chosenId = _studentId ?? (students.isEmpty ? null : students.first['id']);
     final chosen = students.isEmpty
@@ -293,7 +293,7 @@ class _RubricPageState extends State<RubricPage> {
     );
     final mine = [
       for (final m in allMarks)
-        if (_markBelongsTo(m, student)) m,
+        if (_markBelongsTo(m, student, key: c.nameKey)) m,
     ]..sort((a, b) => '${a['date']}'.compareTo('${b['date']}'));
     if (mine.isEmpty) return;
     final parts = '${mine.last['levels'] ?? ''}'
@@ -360,11 +360,18 @@ class _RubricPageState extends State<RubricPage> {
 /// Whether a saved mark is this student's. A mark written before the roster had
 /// ids carries only the name, so the name is the fallback - but a mark that has
 /// an id is matched by the id alone, which is what keeps two children with the
-/// same name apart.
-bool _markBelongsTo(Map<String, dynamic> mark, Map<String, String> student) {
+/// same name apart. The fallback compares the app's name key, not the string:
+/// the roster row and the mark may name the same child in the two languages, or
+/// with the marks a keyboard adds for free, and a raw comparison loses the mark.
+bool _markBelongsTo(
+  Map<String, dynamic> mark,
+  Map<String, String> student, {
+  String Function(String)? key,
+}) {
   final id = '${mark['studentId'] ?? ''}'.trim();
   if (id.isNotEmpty) return id == student['id'];
-  return '${mark['student'] ?? ''}'.trim() == student['name'];
+  final k = key ?? foldName;
+  return k('${mark['student'] ?? ''}') == k(student['name'] ?? '');
 }
 
 bool _markedToday(List<Map<String, dynamic>> marks) {

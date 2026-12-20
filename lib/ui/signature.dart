@@ -145,6 +145,11 @@ class _RegisterGridState extends State<_RegisterGrid> {
     // The class list is the roster on the newest register; starting today's
     // register is one tap that marks everyone present, and the teacher then taps
     // only the exceptions. That is the whole speed advantage a register app has.
+    //
+    // Names are compared by the app's key, not by the string: the last day's
+    // rows may name a child in the other language, or with the marks a keyboard
+    // adds, and a raw comparison reads them as a child who is not on today's
+    // sheet yet and writes them a second line.
     final now = DateTime.now();
     final roster = <String, String>{};
     for (final r in today) {
@@ -159,13 +164,15 @@ class _RegisterGridState extends State<_RegisterGrid> {
               d.month == now.month &&
               d.day == now.day;
         })
-        .map((r) => _text(r, 'student'))
+        .map((r) => c.nameKey(_text(r, 'student')))
         .toSet();
     // A child who has left is not on the next sheet: the register keeps the
     // days they were in the room, and this list is the day in front of her.
-    final gone = c.leftNames.toSet();
+    final gone = {for (final n in c.leftNames) c.nameKey(n)};
     final missing = roster.keys
-        .where((n) => !alreadyToday.contains(n) && !gone.contains(n))
+        .where((n) =>
+            !alreadyToday.contains(c.nameKey(n)) &&
+            !gone.contains(c.nameKey(n)))
         .toList();
 
     Future<void> startToday() async {
@@ -324,7 +331,11 @@ class _ReportCard extends StatelessWidget {
         .toList();
     if (records.isEmpty) return const SizedBox.shrink();
     final student = _text(records.first, 'student');
-    final mine = records.where((r) => _text(r, 'student') == student).toList();
+    // One child, one card: the register may name them in the other language, or
+    // with the marks a keyboard adds, on some of their lines.
+    final mine = records
+        .where((r) => c.nameKey(_text(r, 'student')) == c.nameKey(student))
+        .toList();
 
     String categoryLabel(String id) {
       final f = c.spec.fields.where((x) => x.id == 'category').toList();

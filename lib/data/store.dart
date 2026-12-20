@@ -225,6 +225,98 @@ String foldName(String name) {
   return s;
 }
 
+/// The names this app itself knows in two languages.
+///
+/// The seed names are the only pairs the app can honestly call one child: the
+/// spec writes "Ali Hassan" and "علي حسن" as the two sides of one row, so a
+/// roster holding one form and a register holding the other hold one child.
+/// Nothing here translates a name the app was never given in both languages:
+/// two spellings of a teacher's own name that the spec does not pair stay two
+/// children, and the merge sheet is where she says they are one. Guessing would
+/// be the app deciding that two children are one person, which is the failure
+/// this key exists to prevent.
+class NameBook {
+  NameBook._(this._root);
+
+  /// Folded spelling -> the folded spelling every form of that name shares.
+  final Map<String, String> _root;
+
+  /// Built from every name the spec writes in both languages, across the
+  /// register's examples and each store's: a roster seeded in one language and
+  /// a register seeded in the other are the same class, and the app is the one
+  /// that wrote both.
+  factory NameBook.fromSpec(AppSpec spec) {
+    final root = <String, String>{};
+
+    String find(String x) {
+      var r = x;
+      while (root[r] != null && root[r] != r) {
+        r = root[r]!;
+      }
+      // Path compression, so a long chain costs once.
+      var walk = x;
+      while (walk != r) {
+        final next = root[walk]!;
+        root[walk] = r;
+        walk = next;
+      }
+      return r;
+    }
+
+    void union(String a, String b) {
+      final ra = find(a);
+      final rb = find(b);
+      if (ra == rb) return;
+      // The smaller spelling wins, so the key does not depend on the order the
+      // spec happens to list the forms in.
+      if (ra.compareTo(rb) <= 0) {
+        root[rb] = ra;
+      } else {
+        root[ra] = rb;
+      }
+    }
+
+    void take(Object? value) {
+      if (value is! Map) return;
+      final forms = [
+        for (final v in value.values)
+          if (v is String && v.trim().isNotEmpty) foldName(v),
+      ];
+      if (forms.length < 2) return;
+      for (final form in forms) {
+        root.putIfAbsent(form, () => form);
+      }
+      for (final form in forms.skip(1)) {
+        union(forms.first, form);
+      }
+    }
+
+    for (final e in spec.examples) {
+      take(e[spec.record.titleField]);
+    }
+    for (final store in spec.extraStores) {
+      for (final e in store.examples) {
+        take(e[store.personField]);
+      }
+    }
+    return NameBook._(root);
+  }
+
+  /// The key two spellings of one name share: the normalised name, resolved
+  /// through the spec's bilingual pairs when the app knows the name in both.
+  String key(String name) {
+    final folded = foldName(name);
+    var r = folded;
+    while (_root[r] != null && _root[r] != r) {
+      r = _root[r]!;
+    }
+    return r;
+  }
+
+  /// Whether two spellings name the same child, as far as the app can know.
+  bool same(String a, String b) => key(a) == key(b);
+}
+
 int _asInt(Object? v) {
   if (v is int) return v;
   if (v is num) return v.toInt();
@@ -265,6 +357,14 @@ class AppController extends ChangeNotifier {
 
   late final L _stringsEn;
   late final L _stringsAr;
+
+  /// One child, one name. Every comparison in the app asks this book rather
+  /// than the raw string, so the migration, the paste, the merge sheet and the
+  /// counts cannot disagree about who is who.
+  late final NameBook names = NameBook.fromSpec(spec);
+
+  /// The key two spellings of one name share (see [NameBook]).
+  String nameKey(String name) => names.key(name);
 
   String language = 'system';
   String currency = 'USD';
@@ -583,31 +683,11 @@ class AppController extends ChangeNotifier {
   /// A seeded row carries one language of the name, but the register's rows
   /// carry the other: the examples' English names sit on the attendance rows
   /// while the roster shows Arabic in an Arabic app, and the two never matched.
-  /// Both forms of every example count as known, so a name written in either
-  /// language is recognised.
-  Set<String> get rosterKeys {
-    final store = rosterStore;
-    if (store == null) return const {};
-    final keys = <String>{
-      for (final name in rosterNames) rosterKey(name),
-    };
-    // Only a child already on the roster gets their other-language form: an
-    // empty roster must still accept a name that happens to be in the examples,
-    // or a teacher could never add the child the app already knows about.
-    for (final other in spec.extraStores) {
-      for (final example in other.examples) {
-        final value = example[other.personField];
-        final forms = value is Map
-            ? value.values.map((v) => '$v').toList()
-            : (value == null ? const <String>[] : ['$value']);
-        if (!forms.any((form) => keys.contains(rosterKey(form)))) continue;
-        for (final form in forms) {
-          keys.add(rosterKey(form));
-        }
-      }
-    }
-    return keys;
-  }
+  /// The key resolves both forms of a name the app knows through the spec's own
+  /// pairs, so a name written in either language is recognised.
+  Set<String> get rosterKeys => {
+        for (final name in rosterNames) nameKey(name),
+      };
 
   /// Add a name to the roster if it is not there yet. Returns true when a row
   /// was written, so a caller can tell "already known" from "added".
@@ -615,7 +695,7 @@ class AppController extends ChangeNotifier {
     final store = rosterStore;
     final trimmed = name.trim();
     if (store == null || trimmed.isEmpty) return false;
-    if (rosterKeys.contains(rosterKey(trimmed))) return false;
+    if (rosterKeys.contains(nameKey(trimmed))) return false;
     final rows = [...extraRecordsOf(store.id)];
     final now = DateTime.now();
     rows.add({
@@ -647,9 +727,9 @@ class AppController extends ChangeNotifier {
       }
     }
     if (row == null) {
-      final folded = foldName(exact);
+      final key = nameKey(exact);
       for (final r in extraRecordsOf(store.id)) {
-        if (foldName('${r[store.personField] ?? ''}') == folded) {
+        if (nameKey('${r[store.personField] ?? ''}') == key) {
           row = r;
           break;
         }
@@ -699,20 +779,20 @@ class AppController extends ChangeNotifier {
 
   /// How many register lines name this child, in any spelling of the name.
   int registerLinesFor(String name) {
-    final key = foldName(name);
+    final key = nameKey(name);
     final field = spec.record.titleField;
-    return records.where((r) => foldName('${r[field] ?? ''}') == key).length;
+    return records.where((r) => nameKey('${r[field] ?? ''}') == key).length;
   }
 
   /// Takes a child off the list without touching what they did.
   Future<void> removeFromRoster(String name) async {
     final store = rosterStore;
     if (store == null) return;
-    final key = foldName(name);
+    final key = nameKey(name);
     final rows = [...extraRecordsOf(store.id)];
     var changed = false;
     for (var i = 0; i < rows.length; i++) {
-      if (foldName('${rows[i][store.personField] ?? ''}') != key) continue;
+      if (nameKey('${rows[i][store.personField] ?? ''}') != key) continue;
       if (!isOnRoster(rows[i])) continue;
       rows[i] = {...rows[i], 'leftOn': DateTime.now().toIso8601String()};
       changed = true;
@@ -726,11 +806,11 @@ class AppController extends ChangeNotifier {
   Future<void> restoreToRoster(String name) async {
     final store = rosterStore;
     if (store == null) return;
-    final key = foldName(name);
+    final key = nameKey(name);
     final rows = [...extraRecordsOf(store.id)];
     var changed = false;
     for (var i = 0; i < rows.length; i++) {
-      if (foldName('${rows[i][store.personField] ?? ''}') != key) continue;
+      if (nameKey('${rows[i][store.personField] ?? ''}') != key) continue;
       if (isOnRoster(rows[i])) continue;
       final row = {...rows[i]}..remove('leftOn');
       rows[i] = row;
@@ -764,9 +844,13 @@ class AppController extends ChangeNotifier {
       for (var j = i + 1; j < names.length; j++) {
         final a = names[i];
         final b = names[j];
+        // The fold is what a prefix is read against: it keeps the name in its
+        // own letters, which the key does not (a known name's key is the
+        // spelling the spec lists first, and the two halves of a seeded name
+        // are not in the same script).
         final fa = foldName(a);
         final fb = foldName(b);
-        final sure = fa == fb;
+        final sure = nameKey(a) == nameKey(b);
         final likely = !sure &&
             ((!fa.contains(' ') && fb.startsWith('$fa ')) ||
                 (!fb.contains(' ') && fa.startsWith('$fb ')));
@@ -810,18 +894,19 @@ class AppController extends ChangeNotifier {
     if (store == null || kept.isEmpty || gone.isEmpty || kept == gone) {
       return const {'lines': 0, 'days': 0};
     }
-    // Two spellings that fold to the same name (علي and على) are told apart by
-    // the exact spelling; two that do not are matched with the fold as well, so
-    // a line written احمد moves to أحمد.
-    final foldSame = foldName(kept) == foldName(gone);
+    // Two spellings that key to the same name (علي and على, or the two
+    // languages of a seeded name) are told apart by the exact spelling; two that
+    // do not are matched with the key as well, so a line written احمد moves to
+    // أحمد.
+    final keySame = nameKey(kept) == nameKey(gone);
     bool isKeep(Object? v) {
       final s = '${v ?? ''}'.trim();
-      return s == kept || (!foldSame && foldName(s) == foldName(kept));
+      return s == kept || (!keySame && nameKey(s) == nameKey(kept));
     }
 
     bool isDrop(Object? v) {
       final s = '${v ?? ''}'.trim();
-      return s == gone || (!foldSame && foldName(s) == foldName(gone));
+      return s == gone || (!keySame && nameKey(s) == nameKey(gone));
     }
 
     var lines = 0;
@@ -921,19 +1006,38 @@ class AppController extends ChangeNotifier {
   /// Every name a record already carries joins the roster, once. The flag is
   /// what makes it once: a teacher who deletes a child from the roster must not
   /// find them back the next time the app opens.
+  ///
+  /// The comparison is the app's name key, not the raw string. The register's
+  /// rows and the roster's may name the same child in the two languages, and a
+  /// string comparison added the whole class a second time: eight children read
+  /// fourteen on the Arabic screen. What the migration recognised, and the rows
+  /// that turn out to be one name, are written down in a line the teacher can
+  /// read ([rosterNote]) rather than settled in silence.
   Future<void> _migrateRegisterIntoRoster(SharedPreferences prefs) async {
     final store = rosterStore;
     if (store == null) return;
     if (prefs.getBool('roster_migrated') == true) return;
     final field = spec.record.titleField;
     final known = rosterKeys;
+    // The spellings the list already holds, as written: a name that matches one
+    // of these was on the list in its own language, which is no news. A name
+    // that only matches through the key was written in the other language, and
+    // that is the line the note reports.
+    final exact = <String>{
+      for (final name in rosterNames) foldName(name),
+    };
     final rows = [...extraRecordsOf(store.id)];
     final now = DateTime.now();
     var added = 0;
+    var bridged = 0;
     for (final r in records) {
       final name = '${r[field] ?? ''}'.trim();
-      final key = rosterKey(name);
-      if (name.isEmpty || known.contains(key)) continue;
+      if (name.isEmpty) continue;
+      final key = nameKey(name);
+      if (known.contains(key)) {
+        if (!exact.contains(foldName(name))) bridged++;
+        continue;
+      }
       known.add(key);
       rows.add({
         'id': '${now.microsecondsSinceEpoch + added}',
@@ -948,7 +1052,62 @@ class AppController extends ChangeNotifier {
       extraExamplesActive[store.id] = false;
       await prefs.setString('records_${store.id}', jsonEncode(rows));
     }
+    // Two rows on the list that turn out to be one name are both kept and said
+    // out loud: a duplicate the teacher can see is better than a merge she
+    // cannot undo. The seating screen already asks about those pairs.
+    final seen = <String, String>{};
+    var pairs = 0;
+    for (final row in rows) {
+      if (!isOnRoster(row)) continue;
+      final name = '${row[store.personField] ?? ''}'.trim();
+      if (name.isEmpty) continue;
+      final key = nameKey(name);
+      if (seen.containsKey(key)) {
+        pairs++;
+      } else {
+        seen[key] = name;
+      }
+    }
+    // Only a register the teacher kept is worth a sentence. On a fresh install
+    // the rows are the app's own examples, and in an Arabic app they are the
+    // English half of the same seed names: nothing of hers was at risk, so a
+    // line about a merge she did not experience would be noise on every first
+    // open.
+    if (!examplesActive && (bridged > 0 || pairs > 0)) {
+      await prefs.setString(
+        'roster_note',
+        jsonEncode({
+          'bridged': bridged,
+          'added': added,
+          'pairs': pairs,
+          'classSize': rosterNames.length + added,
+        }),
+      );
+    }
     await prefs.setBool('roster_migrated', true);
+  }
+
+  /// What the roster migration recognised, for the one line that says it.
+  ///
+  /// Null when there is nothing to say: a fresh install whose register and
+  /// roster name the same children in the same language did not merge anything,
+  /// and a screen that announced it would be noise. [dismissRosterNote] is the
+  /// only way it goes away, so the line is read rather than missed.
+  Map<String, dynamic>? get rosterNote {
+    final raw = _prefs.getString('roster_note');
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final data = jsonDecode(raw);
+      if (data is Map) return data.cast<String, dynamic>();
+    } catch (_) {
+      // A note that cannot be read is not a reason to fail a screen.
+    }
+    return null;
+  }
+
+  Future<void> dismissRosterNote() async {
+    await _prefs.remove('roster_note');
+    notifyListeners();
   }
 
   ExtraStoreSpec? extraStore(String storeId) {

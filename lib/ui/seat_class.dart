@@ -168,11 +168,13 @@ List<Map<String, dynamic>> _seat(
   final unmatched = [...source];
   final entries = <_SeatEntry>[];
   for (final name in names) {
-    // The same child written with different spacing, capitals or Arabic marks
-    // is the same child, so the row they already have keeps their flags.
-    final key = rosterKey(name);
+    // The same child written with different spacing, capitals or Arabic marks,
+    // or in the other language, is the same child, so the row they already have
+    // keeps their flags. The app's name key is what knows the two languages are
+    // one child; the raw string added the whole class a second time.
+    final key = c.nameKey(name);
     final index = unmatched.indexWhere(
-      (r) => rosterKey('${r['student'] ?? ''}') == key,
+      (r) => c.nameKey('${r['student'] ?? ''}') == key,
     );
     entries.add(
       _SeatEntry(name, index < 0 ? null : unmatched.removeAt(index)),
@@ -307,7 +309,7 @@ class _SeatEntry {
 /// of every name, and Arabic-Indic digits number the lines in an Arabic
 /// document. The markers go, the name stays, and a name pasted twice is one
 /// name: the same child written twice is not two children.
-List<String> parseNames(String text) {
+List<String> parseNames(String text, {NameBook? names}) {
   final out = <String>[];
   final seen = <String>{};
   for (final raw in text.split(RegExp(r'[\n,;\u060C\u061B]+'))) {
@@ -318,7 +320,7 @@ List<String> parseNames(String text) {
     name = name.replaceFirst(RegExp(r'^\d+[\.\)]\s*'), '');
     name = name.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (name.isEmpty) continue;
-    if (!seen.add(rosterKey(name))) continue;
+    if (!seen.add(names?.key(name) ?? rosterKey(name))) continue;
     out.add(name);
   }
   return out;
@@ -344,10 +346,10 @@ Future<void> showAddNamesSheet(
     isScrollControlled: true,
     builder: (sheetContext) => StatefulBuilder(
       builder: (sheetContext, setSheet) {
-        final parsed = parseNames(names.text);
+        final parsed = parseNames(names.text, names: c.names);
         final fresh = [
           for (final name in parsed)
-            if (!c.rosterKeys.contains(rosterKey(name))) name,
+            if (!c.rosterKeys.contains(c.nameKey(name))) name,
         ];
         final known = parsed.length - fresh.length;
         return Padding(
