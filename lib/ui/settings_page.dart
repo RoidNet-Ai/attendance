@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'merge_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -118,6 +119,17 @@ class SettingsPage extends StatelessWidget {
                   },
                   icon: const Icon(Icons.badge_outlined, size: 20),
                   label: Text(s.t('classRecord')),
+                ),
+              if (c.rosterStore != null) const SizedBox(height: 10),
+              // Two names the app cannot pair by itself: the same child in
+              // Arabic on the roster and in Latin letters in the register.
+              if (c.rosterStore != null)
+                OutlinedButton.icon(
+                  onPressed: () => showMergeSheet(context),
+                  icon: const Icon(Icons.merge_type, size: 20),
+                  label: Text(
+                    c.arabic ? 'دمج اسمين' : 'Merge two names',
+                  ),
                 ),
               if (c.rosterStore != null) const SizedBox(height: 10),
               OutlinedButton.icon(

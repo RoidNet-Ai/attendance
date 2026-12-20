@@ -201,6 +201,58 @@ String rosterKey(String name) {
   return s;
 }
 
+/// The letters Arabic writes two ways in a name.
+///
+/// A roster holding علي and على holds one child twice: the two differ by one
+/// letter that every reader reads the same way. The hamza forms, the two ya and
+/// the ta marbuta against ha are folded the same way, so the app can put the
+/// pair in front of the teacher instead of seating the same child twice.
+String foldName(String name) {
+  var s = rosterKey(name);
+  const folds = {
+    '\u0623': '\u0627', // أ
+    '\u0625': '\u0627', // إ
+    '\u0622': '\u0627', // آ
+    '\u0671': '\u0627', // ٱ
+    '\u0649': '\u064A', // ى
+    '\u0626': '\u064A', // ئ
+    '\u0624': '\u0648', // ؤ
+    '\u0629': '\u0647', // ة
+  };
+  for (final e in folds.entries) {
+    s = s.replaceAll(e.key, e.value);
+  }
+  return s;
+}
+
+int _asInt(Object? v) {
+  if (v is int) return v;
+  if (v is num) return v.toInt();
+  return int.tryParse('${v ?? ''}'.trim()) ?? 0;
+}
+
+/// Two roster names that may be one child.
+class DuplicatePair {
+  const DuplicatePair(this.a, this.b, {required this.sure});
+
+  final String a;
+  final String b;
+
+  /// True when the two are the same once the letters Arabic writes two ways are
+  /// folded: no judgement is needed to see it. False when one is a first name
+  /// and the other starts with it, which is offered and never assumed, because
+  /// a class can hold two Mariams.
+  final bool sure;
+
+  String get key => keyFor(a, b);
+
+  static String keyFor(String a, String b) {
+    final x = foldName(a);
+    final y = foldName(b);
+    return x.compareTo(y) <= 0 ? '$x|$y' : '$y|$x';
+  }
+}
+
 class AppController extends ChangeNotifier {
   AppController._(this.spec, this.content, this._prefs) {
     _stringsEn = L('en', {...baseStrings['en']!, ...?spec.strings['en']});
@@ -574,6 +626,220 @@ class AppController extends ChangeNotifier {
     });
     await replaceExtra(store.id, rows);
     return true;
+  }
+
+  /// Where a child sits, in words the teacher can match to the grid.
+  ///
+  /// Two names that differ by one letter look identical on a card, and the
+  /// teacher is being asked which child is which. The seat answers that: she is
+  /// looking at the chart while she decides. Exact spelling first, because a
+  /// folded pair (علي and على) folds to one key and the fold alone cannot tell
+  /// the two rows apart.
+  String seatNote(String name) {
+    final store = rosterStore;
+    if (store == null) return '';
+    final exact = name.trim();
+    Map<String, dynamic>? row;
+    for (final r in extraRecordsOf(store.id)) {
+      if ('${r[store.personField] ?? ''}'.trim() == exact) {
+        row = r;
+        break;
+      }
+    }
+    if (row == null) {
+      final folded = foldName(exact);
+      for (final r in extraRecordsOf(store.id)) {
+        if (foldName('${r[store.personField] ?? ''}') == folded) {
+          row = r;
+          break;
+        }
+      }
+    }
+    if (row == null) return '';
+    final rowNo = _asInt(row['row']);
+    final seatNo = _asInt(row['seat']);
+    if (rowNo > 0 && seatNo > 0) {
+      return arabic ? 'الصف $rowNo، المقعد $seatNo' : 'row $rowNo, seat $seatNo';
+    }
+    // No seat to point at, so the register is the next thing that tells one
+    // child from the other: the days already taken under this spelling.
+    final titleField = spec.record.titleField;
+    final lines = records
+        .where((r) => '${r[titleField] ?? ''}'.trim() == exact)
+        .length;
+    if (lines == 0) return arabic ? 'بلا مقعد بعد' : 'no seat yet';
+    if (!arabic) return lines == 1 ? '1 line in the register' : '$lines lines in the register';
+    if (lines == 1) return 'سطر واحد في السجل';
+    if (lines == 2) return 'سطران في السجل';
+    if (lines <= 10) return '$lines أسطر في السجل';
+    return '$lines سطراً في السجل';
+  }
+
+  /// Names on the roster that may be one child, worst first.
+  ///
+  /// Nothing here changes a roster: a pair is offered, and the teacher says
+  /// whether it is one child. A pair she has already answered is remembered and
+  /// not offered again.
+  List<DuplicatePair> get duplicateNames {
+    final names = rosterNames;
+    final answered = _prefs.getStringList('merge_answered') ?? const <String>[];
+    final out = <DuplicatePair>[];
+    for (var i = 0; i < names.length; i++) {
+      for (var j = i + 1; j < names.length; j++) {
+        final a = names[i];
+        final b = names[j];
+        final fa = foldName(a);
+        final fb = foldName(b);
+        final sure = fa == fb;
+        final likely = !sure &&
+            ((!fa.contains(' ') && fb.startsWith('$fa ')) ||
+                (!fb.contains(' ') && fa.startsWith('$fb ')));
+        if (!sure && !likely) continue;
+        if (answered.contains(DuplicatePair.keyFor(a, b))) continue;
+        out.add(DuplicatePair(a, b, sure: sure));
+      }
+    }
+    out.sort((x, y) => (x.sure ? 0 : 1).compareTo(y.sure ? 0 : 1));
+    return out;
+  }
+
+  /// Records that these two names are not one child, so the app stops asking.
+  Future<void> dismissDuplicate(DuplicatePair pair) async {
+    final answered = [...(_prefs.getStringList('merge_answered') ?? const <String>[])];
+    if (!answered.contains(pair.key)) answered.add(pair.key);
+    await _prefs.setStringList('merge_answered', answered);
+    notifyListeners();
+  }
+
+  /// One child, one name: everything written under [drop] moves to [keep].
+  ///
+  /// The teacher chooses which name survives. Attendance lines move. A day that
+  /// already has a line under the kept name keeps that line and the other one
+  /// goes, because two lines for one child on one day is the thing a register
+  /// cannot show; the count of those days comes back so the sheet can say it
+  /// before she agrees. The roster row that goes away hands its seat, pair,
+  /// front-row need and notes to the row that stays when that row has none of
+  /// its own, so a merge never unseats a child.
+  ///
+  /// With [dryRun] it counts and writes nothing, which is how the sheet shows
+  /// what is about to happen.
+  Future<Map<String, int>> mergeStudents({
+    required String keep,
+    required String drop,
+    bool dryRun = false,
+  }) async {
+    final store = rosterStore;
+    final kept = keep.trim();
+    final gone = drop.trim();
+    if (store == null || kept.isEmpty || gone.isEmpty || kept == gone) {
+      return const {'lines': 0, 'days': 0};
+    }
+    // Two spellings that fold to the same name (علي and على) are told apart by
+    // the exact spelling; two that do not are matched with the fold as well, so
+    // a line written احمد moves to أحمد.
+    final foldSame = foldName(kept) == foldName(gone);
+    bool isKeep(Object? v) {
+      final s = '${v ?? ''}'.trim();
+      return s == kept || (!foldSame && foldName(s) == foldName(kept));
+    }
+
+    bool isDrop(Object? v) {
+      final s = '${v ?? ''}'.trim();
+      return s == gone || (!foldSame && foldName(s) == foldName(gone));
+    }
+
+    var lines = 0;
+    var days = 0;
+
+    // The register.
+    final titleField = spec.record.titleField;
+    final dateField = spec.record.dateField;
+    final taken = <String>{
+      for (final r in records)
+        if (isKeep(r[titleField])) '${r[dateField] ?? ''}',
+    };
+    final next = <Map<String, dynamic>>[];
+    var touched = false;
+    for (final r in records) {
+      if (!isDrop(r[titleField])) {
+        next.add(r);
+        continue;
+      }
+      touched = true;
+      final date = '${r[dateField] ?? ''}';
+      if (taken.contains(date)) {
+        days++;
+        continue;
+      }
+      next.add({...r, titleField: kept});
+      taken.add(date);
+      lines++;
+    }
+    if (touched && !dryRun) {
+      records = next;
+      await _persistRecords();
+    }
+
+    // Every other list that names a child: the marks, and any list like them.
+    for (final other in spec.extraStores) {
+      if (other.id == store.id) continue;
+      if (other.record.titleField != store.personField) continue;
+      final rows = extraRecordsOf(other.id);
+      if (rows.isEmpty) continue;
+      final seen = <String>{
+        for (final r in rows)
+          if (isKeep(r[other.record.titleField])) '${r[other.record.dateField] ?? ''}',
+      };
+      final out = <Map<String, dynamic>>[];
+      var hit = false;
+      for (final r in rows) {
+        if (!isDrop(r[other.record.titleField])) {
+          out.add(r);
+          continue;
+        }
+        hit = true;
+        final date = '${r[other.record.dateField] ?? ''}';
+        if (seen.contains(date)) {
+          days++;
+          continue;
+        }
+        out.add({...r, other.record.titleField: kept});
+        seen.add(date);
+        lines++;
+      }
+      if (hit && !dryRun) await replaceExtra(other.id, out);
+    }
+
+    // The roster row itself.
+    final rows = [...extraRecordsOf(store.id)];
+    final keepIdx = rows.indexWhere((r) => isKeep(r[store.personField]));
+    final dropIdx = rows.indexWhere((r) => isDrop(r[store.personField]));
+    if (keepIdx >= 0 && dropIdx >= 0 && !dryRun) {
+      final keepRow = {...rows[keepIdx]};
+      final dropRow = rows[dropIdx];
+      for (final e in dropRow.entries) {
+        if (e.key == 'id' ||
+            e.key == 'createdAt' ||
+            e.key == 'updatedAt' ||
+            e.key == store.personField) {
+          continue;
+        }
+        final cur = keepRow[e.key];
+        // A seat is row and seat above zero, so a zero on the row that stays
+        // means the child has no seat: that is a gap to fill, not a value to
+        // keep.
+        final blank = cur == null ||
+            (cur is String && cur.trim().isEmpty) ||
+            cur == false ||
+            (cur is num && cur == 0);
+        if (blank) keepRow[e.key] = e.value;
+      }
+      rows[keepIdx] = keepRow;
+      rows.removeAt(dropIdx);
+      await replaceExtra(store.id, rows);
+    }
+    if (!dryRun) notifyListeners();
+    return {'lines': lines, 'days': days};
   }
 
   /// Every name a record already carries joins the roster, once. The flag is

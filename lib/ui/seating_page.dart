@@ -4,7 +4,9 @@ import '../app.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
+import '../data/store.dart';
 import '../report/export.dart';
+import 'merge_names.dart';
 import 'seat_class.dart';
 
 /// The seating tool: the room as a grid, the two rules the app can check, and
@@ -45,6 +47,7 @@ class SeatingPage extends StatelessWidget {
         .where((r) => _int(r['row']) > 0 && _int(r['seat']) > 0)
         .toList();
     final unplaced = students.length - placed.length;
+    final duplicates = c.duplicateNames;
 
     var rows = 0;
     var cols = 0;
@@ -85,6 +88,19 @@ class SeatingPage extends StatelessWidget {
     // sitting somewhere: a name with no seat cannot be in the wrong row and
     // cannot be past row 4, so it is not in these denominators.
     final frontCount = placed.where(needsFront).length;
+    // How many need the front, wherever they sit, against how many of those
+    // are in the wrong row: the line reports one against the other.
+    final frontNeeded = placed.where((r) => r['front'] == true).length;
+    // Two different numbers, which the line used to print as one: the pairs the
+    // teacher recorded, and the pairs of them that are actually sitting
+    // together. Counting the recorded ones by the violating ones said "no pairs
+    // recorded" to a teacher with four of them, none of which happened to be
+    // side by side today.
+    final recordedPairs = <String>{};
+    for (final r in students) {
+      final tag = '${r['pair'] ?? ''}'.trim();
+      if (tag.isNotEmpty) recordedPairs.add(tag);
+    }
     final pairTags = <String>{};
     for (final r in students) {
       if (keepApartViolation(r)) pairTags.add('${r['pair']}'.trim());
@@ -235,9 +251,14 @@ class SeatingPage extends StatelessWidget {
           _Section(
             title: arabic ? 'الغرفة' : 'The room',
             lines: [
+              // Every number in this line comes from the same rows and cols
+              // the grid above is drawn from, so the sentence and the chart
+              // cannot disagree. Written as "so many rows, so many seats in
+              // each" rather than "rows x seats", because Arabic multiplies a
+              // dual badly: "صفان × مقعدان" is not how anyone says it.
               arabic
-                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقعداً، منها ${placed.length} مشغولة'
-                  : '$rows rows × $cols seats = ${rows * cols} desks, ${placed.length} of them taken',
+                  ? '${countedNoun(true, 'rowsCount', rows)}، في كل صف ${countedNoun(true, 'seatsCount', cols)}، والمجموع ${countedNoun(true, 'seatsCount', rows * cols)}، منها ${countedNoun(true, 'seatsTaken', placed.length)}'
+                  : '${countedNoun(false, 'rowsCount', rows)}, ${countedNoun(false, 'seatsCount', cols)} in each, ${countedNoun(false, 'seatsCount', rows * cols)} in all, ${countedNoun(false, 'seatsTaken', placed.length)}',
               if (unplaced > 0)
                 arabic
                     ? '$unplaced على القائمة بلا مقعد بعد'
@@ -261,20 +282,29 @@ class SeatingPage extends StatelessWidget {
           _Section(
             title: arabic ? 'القواعد التي يفحصها التطبيق' : 'The rules this checks',
             lines: [
+              // Three counts against a population, each in the form its number
+              // asks for: "واحد من 8" rather than "1 من 8", and "لا أحد" rather
+              // than "0 من 8" - a count of nothing is said, not numbered.
               arabic
-                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${countedNoun(true, 'pairsCount', pairTags.length)}، ${countedNoun(true, 'violationsCount', pairCount)}'}'
-                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${countedNoun(false, 'pairsCount', pairTags.length)} recorded, ${countedNoun(false, 'violationsCount', pairCount)}' }',
+                  ? 'التفريق: ${recordedPairs.isEmpty ? 'لا ثنائيات مسجّلة' : '${countedNoun(true, 'pairsRecorded', recordedPairs.length)}، ${countedNoun(true, 'violationsCount', pairCount)}'}'
+                  : 'Keep-apart: ${recordedPairs.isEmpty ? 'no pairs recorded' : '${countedNoun(false, 'pairsRecorded', recordedPairs.length)}, ${countedNoun(false, 'violationsCount', pairCount)}' }',
 
               arabic
-                  ? (frontCount == 0
-                      ? 'المقدمة: ${placed.where((r) => r['front'] == true).length} من ${placed.length} يحتاجونها، ولا أحد منهم في غير موضعه'
-                      : 'المقدمة: ${placed.where((r) => r['front'] == true).length} من ${placed.length} يحتاجونها، و$frontCount منهم في غير موضعه')
-                  : 'Front row: ${placed.where((r) => r['front'] == true).length} of ${placed.length} need it, $frontCount in the wrong row',
+                  ? (frontNeeded == 0
+                      ? 'المقدمة: لا أحد بحاجة إلى الصف الأول'
+                      : 'المقدمة: ${_arOf(frontNeeded, placed.length)} بحاجة إلى الصف الأول، ${frontCount == 0 ? 'ولا أحد في غير موضعه' : 'و${_arOf(frontCount, placed.length)} في غير موضعه'}')
+                  : (frontNeeded == 0
+                      ? 'Front row: nobody needs it'
+                      : 'Front row: $frontNeeded of ${placed.length} need it, ${frontCount == 0 ? 'all in place' : '$frontCount in the wrong row'}'),
               arabic
-                  ? 'البعد عن السبورة: $beyondFour من ${placed.length} بعد الصف الرابع'
+                  ? 'البعد عن السبورة: ${beyondFour == 0 ? 'لا أحد' : _arOf(beyondFour, placed.length)} بعد الصف الرابع'
                   : 'Distance from the board: $beyondFour of ${placed.length} sit beyond row 4',
             ],
           ),
+          if (duplicates.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _Duplicates(pairs: duplicates, arabic: arabic),
+          ],
           const SizedBox(height: 12),
           Text(
             arabic
@@ -286,6 +316,14 @@ class SeatingPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A count against a population, in the form its number asks for. A zero is
+/// said rather than numbered: "0 من 8" is not how a sentence about nobody goes.
+String _arOf(int n, int total) {
+  if (n == 1) return 'واحد من $total';
+  if (n == 2) return 'اثنان من $total';
+  return '$n من $total';
 }
 
 /// A row said in words, so the row number and the count beside it never run
@@ -494,6 +532,103 @@ class _WarningList extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// The roster can hold one child twice: the same name with the letter Arabic
+/// writes two ways, or a first name beside a full one. The card offers the pair
+/// and says what happens if she agrees. Nothing moves until she says so.
+class _Duplicates extends StatelessWidget {
+  const _Duplicates({required this.pairs, required this.arabic});
+
+  final List<DuplicatePair> pairs;
+  final bool arabic;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final p = Palette.of(c.spec, Theme.of(context).brightness);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: p.primary.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: p.primary.withValues(alpha: 0.18)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            arabic ? 'اسم واحد، اسمان' : 'One child, two names',
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            arabic
+                ? 'قد يكون هذان الاسمان لطفل واحد. لا يتغيّر شيء حتى تختار.'
+                : 'These two names may be one child. Nothing changes until you choose.',
+            style: TextStyle(
+              fontSize: 11,
+              height: 1.35,
+              color: p.ink.withValues(alpha: 0.6),
+            ),
+          ),
+          for (final pair in pairs) ...[
+            const SizedBox(height: 10),
+            for (final name in [pair.a, pair.b])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // The two names can look identical; the seat is what tells
+                    // the teacher which child is which.
+                    Text(
+                      c.seatNote(name),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: p.ink.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 2),
+            Wrap(
+              spacing: 6,
+              children: [
+                TextButton(
+                  onPressed: () => showMergeSheet(
+                    context,
+                    first: pair.a,
+                    second: pair.b,
+                  ),
+                  child: Text(arabic ? 'طفل واحد' : 'Same child'),
+                ),
+                TextButton(
+                  onPressed: () => c.dismissDuplicate(pair),
+                  child: Text(
+                    arabic ? 'ليسا واحداً' : 'Not the same',
+                    style: TextStyle(color: p.ink.withValues(alpha: 0.6)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
