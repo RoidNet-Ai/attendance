@@ -77,9 +77,8 @@ class _RubricPageState extends State<RubricPage> {
     final roster = c.rosterStore;
     final students = <Map<String, String>>[
       if (roster != null)
-        for (final r in c.extraRecordsOf(roster.id))
-          if ('${r[roster.personField] ?? ''}'.trim().isNotEmpty)
-            {'id': '${r['id']}', 'name': '${r[roster.personField]}'.trim()},
+        for (final r in c.currentRosterRows())
+          {'id': '${r['id']}', 'name': '${r[roster.personField]}'.trim()},
     ];
     final allMarks =
         marks == null ? <Map<String, dynamic>>[] : c.extraRecordsOf(marks.id);

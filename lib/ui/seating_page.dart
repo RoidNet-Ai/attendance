@@ -7,6 +7,7 @@ import '../data/spec.dart';
 import '../data/store.dart';
 import '../report/export.dart';
 import 'merge_names.dart';
+import 'roster_leave.dart';
 import 'seat_class.dart';
 
 /// The seating tool: the room as a grid, the two rules the app can check, and
@@ -34,10 +35,10 @@ class SeatingPage extends StatelessWidget {
         ),
       );
     }
-    final students = c
-        .extraRecordsOf(store.id)
-        .where((r) => '${r['student'] ?? ''}'.trim().isNotEmpty)
-        .toList();
+    // A child who has left keeps their row and their register lines, but not
+    // their place on this grid: the room a teacher is looking at is the class
+    // she has now.
+    final students = c.currentRosterRows();
     // The roster and the room are two different lists, and the screen used to
     // print the roster's size beside a room built from the seats it could see:
     // fourteen students on the list, nine desks in the room, and eight rows
@@ -233,6 +234,13 @@ class SeatingPage extends StatelessWidget {
                                 warn: (s) =>
                                     needsFront(s) || keepApartViolation(s),
                                 arabic: arabic,
+                                onTap: at(row, seat) == null
+                                    ? null
+                                    : () => showStudentSheet(
+                                          context,
+                                          name:
+                                              '${at(row, seat)!['student']}',
+                                        ),
                               ),
                             ),
                           ),
@@ -427,6 +435,7 @@ class _SeatCell extends StatelessWidget {
     required this.seatLabel,
     required this.warn,
     required this.arabic,
+    this.onTap,
   });
 
   final Map<String, dynamic>? student;
@@ -434,13 +443,20 @@ class _SeatCell extends StatelessWidget {
   final bool Function(Map<String, dynamic>) warn;
   final bool arabic;
 
+  /// A seat with a child in it opens that child's card: where a teacher edits
+  /// the child rather than the room.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final p = Palette.of(c.spec, Theme.of(context).brightness);
     final s = student;
     final flagged = s != null && warn(s);
-    return Container(
+    return InkWell(
+      onTap: s == null ? null : onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
       height: 40,
       alignment: Alignment.center,
       decoration: BoxDecoration(
@@ -467,6 +483,7 @@ class _SeatCell extends StatelessWidget {
                 color: flagged ? p.warning : p.ink,
               ),
             ),
+      ),
     );
   }
 }

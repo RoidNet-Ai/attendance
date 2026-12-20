@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'roster_leave.dart';
 import 'merge_names.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -121,6 +122,21 @@ class SettingsPage extends StatelessWidget {
                   label: Text(s.t('classRecord')),
                 ),
               if (c.rosterStore != null) const SizedBox(height: 10),
+              // The way back for a child taken off the list. It only appears
+              // when there is someone to bring back, so the list of children
+              // who left is never a screen of its own.
+              if (c.rosterStore != null && c.leftNames.isNotEmpty)
+                OutlinedButton.icon(
+                  onPressed: () => showLeftStudentsSheet(context),
+                  icon: const Icon(Icons.undo, size: 20),
+                  label: Text(
+                    c.arabic
+                        ? 'من غادر الصف (${c.leftNames.length})'
+                        : 'Children who left (${c.leftNames.length})',
+                  ),
+                ),
+              if (c.rosterStore != null && c.leftNames.isNotEmpty)
+                const SizedBox(height: 10),
               // Two names the app cannot pair by itself: the same child in
               // Arabic on the roster and in Latin letters in the register.
               if (c.rosterStore != null)

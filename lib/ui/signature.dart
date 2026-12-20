@@ -161,8 +161,11 @@ class _RegisterGridState extends State<_RegisterGrid> {
         })
         .map((r) => _text(r, 'student'))
         .toSet();
+    // A child who has left is not on the next sheet: the register keeps the
+    // days they were in the room, and this list is the day in front of her.
+    final gone = c.leftNames.toSet();
     final missing = roster.keys
-        .where((n) => !alreadyToday.contains(n))
+        .where((n) => !alreadyToday.contains(n) && !gone.contains(n))
         .toList();
 
     Future<void> startToday() async {

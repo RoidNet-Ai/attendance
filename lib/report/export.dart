@@ -145,6 +145,9 @@ Future<File?> buildPdfReport(
 List<Map<String, String>> classRecordRows(AppController c) {
   final roster = c.rosterStore;
   if (roster == null) return const [];
+  // Every child the roster has ever held, because this sheet is the record of
+  // the term and a child who left was in the room for part of it. The ones who
+  // left carry a marker, so the sheet does not claim they are still in class.
   final students = c
       .extraRecordsOf(roster.id)
       .where((r) => '${r[roster.personField] ?? ''}'.trim().isNotEmpty)
@@ -200,8 +203,11 @@ List<Map<String, String>> classRecordRows(AppController c) {
           score += v is num ? v.toDouble() : 0;
           outOf += o is num ? o.toDouble() : 0;
         }
+        final left = !c.isOnRoster(student);
         return <String, String>{
-          'name': name,
+          'name': left
+              ? '$name (${c.arabic ? 'غادر' : 'left'})'
+              : name,
           'row': '${student['row'] ?? ''}',
           'seat': '${student['seat'] ?? ''}',
           'present': '${row['present'] ?? 0}',

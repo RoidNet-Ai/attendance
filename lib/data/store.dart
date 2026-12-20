@@ -573,7 +573,7 @@ class AppController extends ChangeNotifier {
     if (store == null) return const [];
     return [
       for (final r in extraRecordsOf(store.id))
-        if ('${r[store.personField] ?? ''}'.trim().isNotEmpty)
+        if (isOnRoster(r) && '${r[store.personField] ?? ''}'.trim().isNotEmpty)
           '${r[store.personField]}'.trim(),
     ];
   }
@@ -673,6 +673,82 @@ class AppController extends ChangeNotifier {
     if (lines == 2) return 'سطران في السجل';
     if (lines <= 10) return '$lines أسطر في السجل';
     return '$lines سطراً في السجل';
+  }
+
+  /// Whether a roster row is a child on the list now.
+  ///
+  /// A child who leaves is not deleted: the register for the days they were in
+  /// the room is a record of what happened, and a teacher may need it months
+  /// later. The row keeps its name, its seat and its history, and gains the day
+  /// it left; every list of children filters on this, so the next attendance
+  /// sheet no longer carries them and the past still does.
+  bool isOnRoster(Map<String, dynamic> row) =>
+      '${row['leftOn'] ?? ''}'.trim().isEmpty;
+
+  /// The children who have left, most recent first.
+  List<String> get leftNames {
+    final store = rosterStore;
+    if (store == null) return const [];
+    final rows = [
+      for (final r in extraRecordsOf(store.id))
+        if (!isOnRoster(r) && '${r[store.personField] ?? ''}'.trim().isNotEmpty)
+          r,
+    ]..sort((a, b) => '${b['leftOn']}'.compareTo('${a['leftOn']}'));
+    return [for (final r in rows) '${r[store.personField]}'.trim()];
+  }
+
+  /// How many register lines name this child, in any spelling of the name.
+  int registerLinesFor(String name) {
+    final key = foldName(name);
+    final field = spec.record.titleField;
+    return records.where((r) => foldName('${r[field] ?? ''}') == key).length;
+  }
+
+  /// Takes a child off the list without touching what they did.
+  Future<void> removeFromRoster(String name) async {
+    final store = rosterStore;
+    if (store == null) return;
+    final key = foldName(name);
+    final rows = [...extraRecordsOf(store.id)];
+    var changed = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (foldName('${rows[i][store.personField] ?? ''}') != key) continue;
+      if (!isOnRoster(rows[i])) continue;
+      rows[i] = {...rows[i], 'leftOn': DateTime.now().toIso8601String()};
+      changed = true;
+    }
+    if (!changed) return;
+    await replaceExtra(store.id, rows);
+  }
+
+  /// Puts a child back on the list. Their register lines were never touched, so
+  /// there is nothing to re-enter.
+  Future<void> restoreToRoster(String name) async {
+    final store = rosterStore;
+    if (store == null) return;
+    final key = foldName(name);
+    final rows = [...extraRecordsOf(store.id)];
+    var changed = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (foldName('${rows[i][store.personField] ?? ''}') != key) continue;
+      if (isOnRoster(rows[i])) continue;
+      final row = {...rows[i]}..remove('leftOn');
+      rows[i] = row;
+      changed = true;
+    }
+    if (!changed) return;
+    await replaceExtra(store.id, rows);
+  }
+
+  /// The roster rows of a class that are on the list now, for the screens that
+  /// show the class rather than the record.
+  List<Map<String, dynamic>> currentRosterRows() {
+    final store = rosterStore;
+    if (store == null) return const [];
+    return [
+      for (final r in extraRecordsOf(store.id))
+        if (isOnRoster(r) && '${r[store.personField] ?? ''}'.trim().isNotEmpty) r,
+    ];
   }
 
   /// Names on the roster that may be one child, worst first.

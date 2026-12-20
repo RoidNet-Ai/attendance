@@ -301,7 +301,9 @@ class ToolStrip extends StatelessWidget {
     final p = Palette.of(c.spec, Theme.of(context).brightness);
     final lines = <Widget>[];
     for (final store in c.spec.extraStores) {
-      final rows = c.extraRecordsOf(store.id);
+      final rows = c.extraRecordsOf(store.id)
+          .where((r) => store.screen != 'grid' || c.isOnRoster(r))
+          .toList();
       String value;
       String label;
       if (store.screen == 'grid') {
