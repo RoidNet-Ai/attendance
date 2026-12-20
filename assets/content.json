@@ -36,7 +36,7 @@
             {
               "id": "t1",
               "en": "Rewrite one objective as an observable",
-              "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
+              "ar": "أعد كتابة هدف واحد كسلوك قابل للملاحظة"
             }
           ]
         },
@@ -361,7 +361,7 @@
             {
               "id": "t1",
               "en": "Record the pair, then seat the class and check the flag",
-              "ar": "سجّل الثنائي ثم اجلس الصف وتحقّق من التنبيه"
+              "ar": "سجّل الثنائي ثم أجلس الصف وتحقّق من التنبيه"
             }
           ]
         },
@@ -491,7 +491,7 @@
             {
               "id": "t1",
               "en": "Take the register in the first five minutes",
-              "ar": "خذ السجل في الدقائق الخمس الأولى"
+              "ar": "سجّل الحضور في الدقائق الخمس الأولى"
             }
           ]
         },
