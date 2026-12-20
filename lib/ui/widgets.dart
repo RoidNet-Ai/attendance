@@ -305,16 +305,26 @@ class ToolStrip extends StatelessWidget {
       String value;
       String label;
       if (store.screen == 'grid') {
-        final seated = rows.where((r) => '${r['student'] ?? ''}'.trim().isNotEmpty).toList();
+        // The grid's own screen counts the children who are in a seat, so this
+        // strip has to count the same thing: a name on the roster with no seat
+        // is not seated, and the figure here said it was.
+        final placed = rows
+            .where((r) =>
+                '${r['student'] ?? ''}'.trim().isNotEmpty &&
+                _stripInt(r['row']) > 0 &&
+                _stripInt(r['seat']) > 0)
+            .toList();
         var warnings = 0;
-        for (final r in seated) {
+        for (final r in placed) {
           if (r['front'] == true && _stripInt(r['row']) > 2) warnings++;
         }
+        // One violating pair is one warning. Counted per child, a pair sitting
+        // together added two, and the strip read twice the screen below it.
         final tags = <String>{};
-        for (final r in seated) {
+        for (final r in placed) {
           final tag = '${r['pair'] ?? ''}'.trim();
           if (tag.isEmpty) continue;
-          for (final o in seated) {
+          for (final o in placed) {
             if (identical(o, r)) continue;
             if ('${o['pair'] ?? ''}'.trim() != tag) continue;
             final side = _stripInt(o['row']) == _stripInt(r['row']) &&
@@ -331,7 +341,9 @@ class ToolStrip extends StatelessWidget {
         // The figure and its unit are one phrase, so it reads "8 seated ·
         // 1 warning" rather than a number with a stray word after it.
         label = '';
-        final seatedText = countedNoun(arabic, 'seatedCount', seated.length);
+        final seatedText = placed.isEmpty && arabic
+            ? 'لا أحد'
+            : countedNoun(arabic, 'seatedCount', placed.length);
         final warnText = arabic
             ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
             : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}';
@@ -366,15 +378,23 @@ class ToolStrip extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: p.ink.withValues(alpha: 0.7)),
                 ),
               ),
-              Text(
-                value,
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.primary),
+              // The value can be a phrase - "اثنان في مقعديهما · تحذير واحد" -
+              // and an unbounded Text beside an Expanded one overflows the row
+              // on a narrow phone, which is how a count goes unread.
+              Flexible(
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.primary),
+                ),
               ),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.5)),
-              ),
+              if (label.isNotEmpty) ...[
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.5)),
+                ),
+              ],
             ],
           ),
         ),

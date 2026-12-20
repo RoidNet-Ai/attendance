@@ -107,7 +107,9 @@ class SeatingPage extends StatelessWidget {
     }
     final pairCount = pairTags.length;
     final warnings = frontCount + pairCount;
-    final beyondFour = students.where((r) => _int(r['row']) > 4).length;
+    // Counted from the seated children, the same population the line divides
+    // by: a row 5 with no seat in it is not a child sitting past row 4.
+    final beyondFour = placed.where((r) => _int(r['row']) > 4).length;
 
     // A seat tile shows the name the teacher calls the child by, not initials.
     // With a class of thirty, "MY" and "MH" beside each other are not a list
