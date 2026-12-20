@@ -5,6 +5,7 @@ import '../app.dart';
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
+import '../core/l10n.dart';
 import '../data/store.dart';
 import 'figures.dart';
 import 'seat_class.dart';
@@ -854,7 +855,7 @@ class _PlanTimeline extends StatelessWidget {
                           ? _arEveryDays(row['everyDays'] as int)
                           : '1 session every ${row['everyDays']} days')
                       : (arabic
-                          ? '${row['sessions']} جلسة/يوم'
+                          ? '${arUnit(row['sessions'] as int, one: 'جلسة', two: 'جلستان', few: 'جلسات', many: 'جلسة')}/يوم'
                           : '${row['sessions']} session${(row['sessions'] as int) == 1 ? '' : 's'}/day'),
                   style: TextStyle(
                     fontSize: 12,
