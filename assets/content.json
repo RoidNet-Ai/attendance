@@ -31,7 +31,7 @@
           "titleEn": "An objective is observable",
           "titleAr": "الهدف قابل للملاحظة",
           "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
-          "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+          "bodyAr": "«يفهم الكسور» لا يمكن ملاحظته. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
           "tasks": [
             {
               "id": "t1",
@@ -124,7 +124,7 @@
           "titleEn": "The exit ticket decides tomorrow",
           "titleAr": "تذكرة الخروج تحدد الغد",
           "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
-          "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+          "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كوم. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
           "tasks": [
             {
               "id": "t1",
@@ -300,7 +300,7 @@
           "titleEn": "Where the files live",
           "titleAr": "أين تعيش الملفات",
           "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
-          "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
+          "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيتحقق مؤشر الخطة بعد عام.",
           "tasks": [
             {
               "id": "t1",
@@ -337,7 +337,7 @@
           "titleEn": "Who sits at the front, and why",
           "titleAr": "من يجلس في المقدمة ولماذا",
           "bodyEn": "The front row is a working seat: a child who cannot see the board, one who cannot hear you from the back, and one who loses the thread within a minute all belong there, and the reason is written on the roster so nobody has to guess next term. Sitting at the front is not a punishment and must never be used as one, or the child who needs it starts the year embarrassed about the seat that helps them.",
-          "bodyAr": "الصف الأول مقعد عمل: من لا يرى السبورة، ومن لا يسمعك من المؤخرة، ومن يفقد الخيط في دقيقة، مكانهم هناك، والسبب مكتوب في القائمة حتى لا يخمّن أحد في الفصل القادم. والجلوس في المقدمة ليس عقاباً ولا يجوز استخدامه كذلك، وإلا بدأ الطالب الذي يحتاجه عامه محرجاً من المقعد الذي ينفعه.",
+          "bodyAr": "الصف الأول مقعد عمل: من لا يرى السبورة، ومن لا يسمعك من الخلف، ومن يفقد الخيط في دقيقة، مكانهم هناك، والسبب مكتوب في القائمة حتى لا يخمّن أحد في الفصل القادم. والجلوس في المقدمة ليس عقاباً ولا يجوز استخدامه كذلك، وإلا بدأ الطالب الذي يحتاجه عامه محرجاً من المقعد الذي ينفعه.",
           "tasks": [
             {
               "id": "t1",
@@ -384,7 +384,7 @@
           "titleEn": "The room decides what you can teach",
           "titleAr": "الغرفة تحدّد ما تستطيع تدريسه",
           "bodyEn": "Rows suit explanation and testing; groups suit talk and joint work; a horseshoe suits discussion. Whichever you choose, every child needs a clear line to the board and a way out that does not cross the teacher's desk. The seating screen counts the room and the seats per row so that what you print is what is there, not what you hoped was there.",
-          "bodyAr": "الصفوف تناسب الشرح والاختبار، والمجموعات تناسب الحوار والعمل المشترك، والترتيب الهلالي يناسب المناقشة. وأياً اخترت فكل طالب يحتاج خط نظر واضحاً إلى السبورة ومخرجاً لا يمر فوق مكتب المعلم. وتحصي شاشة الجلوس الغرفة والمقاعد في كل صف ليكون المطبوع ما هو موجود لا ما تتمناه.",
+          "bodyAr": "الصفوف تناسب الشرح والاختبار، والمجموعات تناسب الحوار والعمل المشترك، والترتيب الهلالي يناسب المناقشة. وأياً اخترت فكل طالب يحتاج خط نظر واضح إلى السبورة ومخرجاً لا يمر فوق مكتب المعلم. وتحصي شاشة الجلوس الغرفة والمقاعد في كل صف ليكون المطبوع ما هو موجود لا ما تتمناه.",
           "tasks": [
             {
               "id": "t1",
@@ -407,7 +407,7 @@
           "titleEn": "Weights are a claim about what matters",
           "titleAr": "الوزن تصريح بما يهم",
           "bodyEn": "A criterion weighted 70% says that most of the mark is that thing; 30% says the rest is the remainder. If the weights do not add to 100 the arithmetic still works, but the percentage on the screen stops meaning what a parent will read into it, so set the weights before the first piece of work and leave them alone for the term.",
-          "bodyAr": "معيار وزنه ٧٠٪ يقول إن معظم الدرجة من هذا الشيء، و٣٠٪ يقول إن الباقي تكميل. وإن لم تجمع الأوزان ١٠٠ فالحساب يبقى صحيحاً، لكن النسبة على الشاشة تتوقف عن معنى ما سيقرأه والد فيها، فاضبط الأوزان قبل أول عمل واتركها طوال الفصل.",
+          "bodyAr": "معيار وزنه ٧٠٪ يقول إن معظم الدرجة من هذا الشيء، و٣٠٪ يقول إن الباقي تكميل. وإن لم تجمع الأوزان ١٠٠ فالحساب يبقى صحيحاً، لكن النسبة على الشاشة تكفّ عن أن تعني ما سيفهمه والد منها، فاضبط الأوزان قبل أول عمل واتركها طوال الفصل.",
           "tasks": [
             {
               "id": "t1",
@@ -500,7 +500,7 @@
           "titleEn": "Look for the pattern, not the day",
           "titleAr": "ابحث عن النمط لا عن اليوم",
           "bodyEn": "A student absent every other Monday is not careless; it is a pattern with a cause. Read the register by weekday before you write to a guardian.",
-          "bodyAr": "طالب يغيب كل اثنين هو ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
+          "bodyAr": "طالب يغيب كل اثنين ليس مهملاً؛ إنه نمط له سبب. اقرأ السجل حسب أيام الأسبوع قبل أن تكتب لولي الأمر.",
           "tasks": [
             {
               "id": "t1",
@@ -514,7 +514,7 @@
           "titleEn": "Mark the whole class present, then the exceptions",
           "titleAr": "سجّل الصف حاضراً ثم الاستثناءات",
           "bodyEn": "Twenty-eight present and two away is two taps if you start from everyone present, and twenty-eight if you start from empty. The register exists to record the exception, so begin at present and tap only what is different.",
-          "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ حاضراً وسمِّ ما اختلف فقط.",
+          "bodyAr": "ثمانية وعشرون حاضراً واثنان غائبان هما لمستان إن بدأت من «الكل حاضر»، وثمانية وعشرون إن بدأت من الفراغ. السجل موجود لتسجيل الاستثناء، فابدأ من «الكل حاضر» واضغط فقط على المختلف.",
           "tasks": [
             {
               "id": "t1",
@@ -695,7 +695,7 @@
           "titleEn": "Keep a copy of what you sent",
           "titleAr": "احفظ نسخة مما أرسلت",
           "bodyEn": "The copy is what makes the next letter short: it can cite the last one by date instead of repeating the whole history. Keep the sent copy with the register, not in a sent-items folder you will never open.",
-          "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار التاريخ كله. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
+          "bodyAr": "النسخة هي ما يجعل الخطاب التالي قصيراً: يستشهد بالأخير بتاريخه بدل تكرار القصة كلها. احفظ النسخة المرسلة مع السجل لا في مجلد مرسلات لن تفتحه.",
           "tasks": [
             {
               "id": "t1",
@@ -746,7 +746,7 @@
           "titleEn": "What a cover teacher gets",
           "titleAr": "ما يحصل عليه البديل",
           "bodyEn": "A cover teacher needs today's roster and who is expected to be away, not the term's history. One page, today's date, and the names that matter: anything longer is a page they will not read at eight in the morning.",
-          "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول صفحة لن يقرأها في الثامنة صباحاً.",
+          "bodyAr": "يحتاج البديل قائمة اليوم ومن يُتوقع غيابه لا تاريخ الفصل. صفحة واحدة بتاريخ اليوم والأسماء التي تهم: وأي شيء أطول من ذلك صفحة لن يقرأها في الثامنة صباحاً.",
           "tasks": [
             {
               "id": "t1",
