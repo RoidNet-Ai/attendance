@@ -75,3 +75,43 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+
+  # The store set as the app runs: integration_test drives a real build on the
+  # Android emulator, the fixture is entered through the app's own editor, and
+  # each frame is taken with adb screencap so it carries the device's status bar.
+  #
+  # Linux, not macOS: Apple silicon has no nested virtualization, so Android
+  # emulators cannot run on a Mac instance at all. Codemagic's own docs say to use
+  # a Linux instance, and linux_x2 is what the Android workflow already uses.
+  device-captures:
+    name: Device captures
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 21
+    scripts:
+      - name: Resolve packages
+        script: flutter pub get
+      - name: Launch the emulator
+        script: |
+          flutter emulators --launch emulator &
+          adb wait-for-device
+          for i in $(seq 1 180); do
+            booted=$(adb shell getprop sys.boot_completed | tr -d '\r')
+            if [ "$booted" = "1" ]; then echo "booted after $((i * 5))s"; break; fi
+            sleep 5
+          done
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Drive the app and take the frames
+        script: |
+          flutter drive \
+            --driver=test_driver/shots_driver.dart \
+            --target=integration_test/shots_test.dart \
+            -d emulator-5554
+          echo "captured: $(ls store/captures_device 2>/dev/null | wc -l)"
+          ls -l store/captures_device 2>/dev/null | head -40
+    artifacts:
+      - store/captures_device/*.png
