@@ -33,7 +33,13 @@ class PageHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (kicker.isNotEmpty)
+              // The kicker names the screen, and it is not printed when it
+              // says what the title under it says: "SETTINGS" over "Settings"
+              // is the same word twice, and the eye goes to the bigger one and
+              // finds it repeated. The comparison is the one
+              // test/label_doubling_test.dart makes, so the guard and the fix
+              // cannot drift apart.
+              if (kicker.isNotEmpty && !_repeatsTitle(kicker, title))
                 Text(
                   kicker.toUpperCase(),
                   style: theme.textTheme.labelMedium?.copyWith(
@@ -41,7 +47,8 @@ class PageHeader extends StatelessWidget {
                     letterSpacing: 1.1,
                   ),
                 ),
-              if (kicker.isNotEmpty) const SizedBox(height: 6),
+              if (kicker.isNotEmpty && !_repeatsTitle(kicker, title))
+                const SizedBox(height: 6),
               Text(title, style: theme.textTheme.headlineMedium),
             ],
           ),
@@ -515,4 +522,28 @@ ExtraStoreSpec? _planStore(AppController c) {
     if (store.screen == 'plan') return store;
   }
   return null;
+}
+
+/// True when the small label says what the heading under it says. Both sides
+/// are reduced the same way the doubling test reduces them - case, punctuation
+/// and the Arabic letter variants folded - so a label that repeats its title in
+/// either language is caught here and not only in the English one.
+bool _repeatsTitle(String kicker, String title) {
+  String norm(String s) {
+    var t = s.toLowerCase();
+    t = t
+        .replaceAll('\u0623', '\u0627')
+        .replaceAll('\u0625', '\u0627')
+        .replaceAll('\u0622', '\u0627')
+        .replaceAll('\u0649', '\u064A')
+        .replaceAll('\u0629', '\u0647');
+    t = t.replaceAll(RegExp(r'[^0-9a-z\u0600-\u06FF]+'), ' ');
+    return t.trim().replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  final k = norm(kicker);
+  final t = norm(title);
+  if (k.isEmpty || t.isEmpty) return false;
+  if (k == t) return true;
+  return t.startsWith(k) && (t.length == k.length || t[k.length] == ' ');
 }
