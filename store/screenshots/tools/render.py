@@ -109,7 +109,8 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
     html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
                                phone_top=cfg.SEARCH["phone_top"],
                                headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    os.makedirs(os.path.join(os.path.dirname(out_dir), "search-ads", lang), exist_ok=True)
+shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"), (1290, 2796))
 
 
 def main():
