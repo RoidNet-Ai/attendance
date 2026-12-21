@@ -57,3 +57,23 @@ FEATURE = {
     "promise_en": "The week plan, the seating and the marking, in one place",
     "promise_ar": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
 }
+
+# Derived crop offsets, one per frame per store per language.
+#
+# The card's top and bottom edges must both land in a blank band of that
+# language's capture: an offset that ends English cleanly can end Arabic
+# inside a row, because the rows are a different height. Each value below
+# was computed from the capture's own ink profile, and a frame with no
+# blank band to land in is refused rather than nudged to the least-bad row.
+OFFSETS = {
+    ("apple", "home", "en"): 8,
+    ("apple", "rubric", "ar"): 13,
+    ("apple", "settings", "en"): 7,
+    ("apple", "tools", "ar"): 43,
+    ("play", "export_screen", "ar"): 7,
+    ("play", "export_screen", "en"): 5,
+    ("play", "rubric", "ar"): 11,
+    ("play", "seating", "ar"): 7,
+    ("play", "seating", "en"): 3,
+    ("play", "tools", "ar"): 38,
+}
