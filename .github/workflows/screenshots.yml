@@ -1,0 +1,44 @@
+name: store captures
+
+# Writes the app's own store captures with the app's own widget tests, on a
+# public repo runner, and uploads them. Nothing is committed and no store is
+# touched: the artifact is the deliverable.
+#
+# This app's captures are goldens (test/goldens), compared by the *_shots_test
+# files, so --update-goldens is what writes them. Without it the run compares
+# against the committed set and fails on exactly the drift it is here to fix.
+#
+# The captures carry no provenance of their own. Whoever renders frames from
+# this artifact must put the head it ran on into set_config.py's
+# captures_commit; render.py refuses to build otherwise.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Dependencies
+        run: flutter pub get
+      - name: Capture
+        run: flutter test --update-goldens test/
+      - name: What was captured
+        run: ls -l test/goldens | head -40 && echo "count=$(ls test/goldens | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-captures
+          path: test/goldens/
+          if-no-files-found: error
