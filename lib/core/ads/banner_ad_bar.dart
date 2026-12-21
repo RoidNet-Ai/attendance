@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../billing.dart';
 import 'ad_config.dart';
 import 'ads_init.dart';
+import '../state/capture.dart';
 
 /// The banner that sits under a page. Renders nothing at all unless consent
 /// allowed ads, the SDK initialised and the user is not on Pro: no empty
@@ -22,6 +23,8 @@ class _BannerAdBarState extends State<BannerAdBar> {
   @override
   void initState() {
     super.initState();
+    // A capture draws no ad, and asks the SDK for none.
+    if (captureMode) return;
     Billing.isPro.addListener(_onChange);
     AdsInit.adsReady.addListener(_onReady);
     _onReady();
@@ -68,6 +71,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
 
   @override
   Widget build(BuildContext context) {
+    if (captureMode) return const SizedBox.shrink();
     final ad = _ad;
     if (ad == null || !_loaded || Billing.isPro.value) {
       return const SizedBox.shrink();
