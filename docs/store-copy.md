@@ -72,6 +72,11 @@ Arabic:
     EN  planner,lessons,rubric,register,attendance,grades,marking,objectives,standards,curriculum,offline
     AR  مخطط,دروس,تصحيح,أهداف,معايير,منهج,واجب,طلاب,دون,إنترنت,عربي
 
+### Promotional text (limit 170, changeable without a new build)
+
+    EN  The week plan, the seating that flags a keep-apart pair, and the weighted rubric, printed and ready for Monday.
+    AR  خطة الأسبوع، والجلوس الذي ينبّه إلى ثنائي يجب تفريقه، وسلّم التقييم الموزون، مطبوعة وجاهزة للاثنين.
+
 ### Description
 
 The App Store description is the Google Play full description above, in the same
