@@ -35,17 +35,7 @@ Future<void> showMergeSheet(
       builder: (sheetContext, setSheet) {
         final drop = keep == a ? b : a;
         final ready = a.isNotEmpty && b.isNotEmpty && a != b;
-        // Counted before anything is written, so the sentence she reads is the
-        // change she is about to make.
-        final preview = ready && !busy
-            ? c.mergeStudents(keep: keep, drop: drop, dryRun: true)
-            : Future.value(const <String, int>{});
-        return FutureBuilder<Map<String, int>>(
-          future: preview,
-          builder: (sheetContext, snapshot) {
-            final lines = snapshot.data?['lines'] ?? 0;
-            final days = snapshot.data?['days'] ?? 0;
-            return Padding(
+        return Padding(
               padding: EdgeInsets.only(
                 left: 20,
                 right: 20,
@@ -177,16 +167,17 @@ Future<void> showMergeSheet(
                         ),
                       ),
                     const SizedBox(height: 6),
-                    Text(
-                      arabic
-                          ? '${_arMoved(lines, keep)}${days > 0 ? ' · ${_arDays(days)} فيه سطران، يبقى سطر "$keep"' : ''}'
-                          : '$lines ${lines == 1 ? 'line' : 'lines'} move to "$keep"${days > 0 ? ' · $days ${days == 1 ? 'day has' : 'days have'} a line under both names; the line under "$keep" stays' : ''}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        height: 1.4,
-                        fontWeight: FontWeight.w700,
-                        color: p.primary,
-                      ),
+                    _MergeSummary(
+                      first: a,
+                      second: b,
+                      keep: keep,
+                      busy: busy,
+                      arabic: arabic,
+                      color: p.primary,
+                      loadPreview: () => ready && !busy
+                          ? c.mergeStudents(
+                              keep: keep, drop: drop, dryRun: true)
+                          : Future.value(const <String, int>{}),
                     ),
                     const SizedBox(height: 14),
                   ],
@@ -218,12 +209,74 @@ Future<void> showMergeSheet(
                   ),
                 ],
               ),
-            );
-          },
         );
       },
     ),
   );
+}
+
+class _MergeSummary extends StatefulWidget {
+  const _MergeSummary({
+    required this.first,
+    required this.second,
+    required this.keep,
+    required this.busy,
+    required this.arabic,
+    required this.color,
+    required this.loadPreview,
+  });
+
+  final String first;
+  final String second;
+  final String keep;
+  final bool busy;
+  final bool arabic;
+  final Color color;
+  final Future<Map<String, int>> Function() loadPreview;
+
+  @override
+  State<_MergeSummary> createState() => _MergeSummaryState();
+}
+
+class _MergeSummaryState extends State<_MergeSummary> {
+  late Future<Map<String, int>> _preview;
+
+  @override
+  void initState() {
+    super.initState();
+    _preview = widget.loadPreview();
+  }
+
+  @override
+  void didUpdateWidget(covariant _MergeSummary oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.first != widget.first ||
+        oldWidget.second != widget.second ||
+        oldWidget.keep != widget.keep ||
+        oldWidget.busy != widget.busy) {
+      _preview = widget.loadPreview();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Map<String, int>>(
+        future: _preview,
+        builder: (context, snapshot) {
+          final lines = snapshot.data?['lines'] ?? 0;
+          final days = snapshot.data?['days'] ?? 0;
+          return Text(
+            widget.arabic
+                ? '${_arMoved(lines, widget.keep)}${days > 0 ? ' · ${_arDays(days)} فيه سطران، يبقى سطر "${widget.keep}"' : ''}'
+                : '$lines ${lines == 1 ? 'line' : 'lines'} move to "${widget.keep}"${days > 0 ? ' · $days ${days == 1 ? 'day has' : 'days have'} a line under both names; the line under "${widget.keep}" stays' : ''}',
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              fontWeight: FontWeight.w700,
+              color: widget.color,
+            ),
+          );
+        },
+      );
 }
 
 /// A line count and its verb, in the form the count asks for: one line moves,
