@@ -7,6 +7,18 @@ name: device captures
 #
 # Dispatch only: this boots an emulator and takes 10-15 minutes. Public repo, so
 # the minutes are free.
+#
+# FIRST RUN, 21 Dec 2026: the emulator never booted. This account's hosted Linux
+# runner has no hardware acceleration - the emulator reports "You're running a
+# Linux VM where hardware acceleration is not available" and then refuses:
+# "Software CPU emulation (-accel off) is not supported. A hardware CPU
+# accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software
+# emulation)." The job failed after 9 minutes waiting for a device that was never
+# going to appear, and uploaded nothing.
+#
+# So the route below is built but unproven until it runs somewhere with KVM:
+# either a runner with hardware acceleration, or ANDROID_I_WANT_MY_TCG=yes with a
+# boot timeout measured in tens of minutes on two cores.
 on:
   workflow_dispatch:
 
