@@ -140,11 +140,12 @@ def main():
                       profile="play")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
-            # search and feature belong beside the frames they ship with:
-            # app-store/<lang>/search.png and feature.png is where the committed
-            # set keeps them, and a second copy under graphics/ is two sources of
-            # truth for one asset.
-            graphics(lang, os.path.join(args.out, "app-store"))
+            # The feature graphic ships from graphics/<locale>/ and the search
+            # asset from search-ads/<locale>/, each in its own folder. Writing
+            # them beside the App Store frames is what put a 1024x500 graphic
+            # inside a folder that takes 1290x2796 screenshots, and a 1290x2796
+            # search image in the folder that takes one 1024x500 file.
+            graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
