@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:attendance/app.dart';
+import 'package:attendance/ui/signature.dart';
 import 'package:attendance/core/theme.dart';
 import 'package:attendance/data/store.dart';
 import 'package:attendance/ui/home_page.dart';
@@ -72,6 +73,9 @@ List<Map<String, dynamic>> _resolveDates(List<Map<String, dynamic>> rows) {
 }
 
 void main() {
+  setUp(() => appNow = () => DateTime(2026, 12, 15, 9));
+  tearDown(() => appNow = DateTime.now);
+
   setUpAll(() async {
     await _loadFonts();
   });
