@@ -93,9 +93,13 @@ app. So re-shoot one frame at a time and commit only that frame; never run the
 whole build over an accepted set, or the set gets restyled a frame at a time and
 nobody notices until two stores are compared side by side.
 
-`search.png` and `feature.png` are written to `app-store/<lang>/`, beside the
-frames they ship with. They used to be written to `graphics/<lang>/`, which put a
-second copy of the same asset in the repo.
+`feature.png` is written to `graphics/<lang>/` and `search.png` to
+`search-ads/<lang>/`. Neither is a store screenshot: `graphics/` is the folder
+whose only uploadable file is the 1024x500 feature graphic, and the search asset
+is a 1290x2796 phone frame, so it gets its own folder where no screenshot upload
+looks for it. Both used to be written into `app-store/<lang>/`, which put a
+second copy of the same asset in the repo and a phone-sized PNG in the folder
+the App Store reads screenshots from.
 
 ## Goldens are not the shipped art
 
