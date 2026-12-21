@@ -11,10 +11,12 @@ name: store captures
 # The captures carry no provenance of their own. Whoever renders frames from
 # this artifact must put the head it ran on into set_config.py's
 # captures_commit; render.py refuses to build otherwise.
+# Dispatch only. A capture run costs runner minutes, and his rules are explicit
+# about Actions spend and about runs starting without his approval. A push
+# trigger turns every ordinary commit into a capture job nobody asked for, so the
+# run happens when someone dispatches it.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
