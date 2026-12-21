@@ -84,14 +84,15 @@ two blocks. No separate text is kept, so the two stores cannot drift.
 
 ## Links both stores require on the listing
 
-The same two pages in both languages: the English listing takes the /en/ page,
-the Arabic listing the /ar/ page.
+The per-app pages, not the fleet page: a listing must point at a page that
+names the app and its package. The fleet page carries the same text and the
+list of every app, and it is what the per-app page points to at the end.
 
-    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/privacy/en/
-        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/terms/en/
+    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/attendance/privacy/en/
+        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/attendance/terms/en/
 
-    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/privacy/ar/
-        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/terms/ar/
+    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/attendance/privacy/ar/
+        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/attendance/terms/ar/
 
 ## Declarations on the store page
 
