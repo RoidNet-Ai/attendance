@@ -682,14 +682,24 @@ class _DayColumn extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.clip,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: today ? FontWeight.w900 : FontWeight.w600,
-            color: today ? p.primary : p.ink.withValues(alpha: 0.6),
+        // The day's name, shrunk to the column rather than clipped. A seventh
+        // of the strip at 320 dp is about 40 dp, and «الأربعاء» at this size
+        // needs more than that: clipped, it read "الأربعا" on every phone, in
+        // the language the app opens in. The English initials already fit, so
+        // nothing changes for them.
+        SizedBox(
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: today ? FontWeight.w900 : FontWeight.w600,
+                color: today ? p.primary : p.ink.withValues(alpha: 0.6),
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 4),

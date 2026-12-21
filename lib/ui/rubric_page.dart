@@ -600,22 +600,32 @@ class _CriterionRow extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
+          // Four chips and the score in one line do not fit a 320 dp card:
+          // the row overflowed by 25 dp in both languages. The chips wrap
+          // instead, and only when they have to - on a wider phone the four
+          // still sit on one line beside the score.
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var band = 1; band <= 4; band++)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 8),
-                  child: ChoiceChip(
-                    label: Text('$band'),
-                    selected: level == band,
-                    onSelected: (_) async {
-                      final next = Map<String, dynamic>.from(record);
-                      next['level'] = band;
-                      await c.saveExtra(store.id, next);
-                    },
-                  ),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (var band = 1; band <= 4; band++)
+                      ChoiceChip(
+                        label: Text('$band'),
+                        selected: level == band,
+                        onSelected: (_) async {
+                          final next = Map<String, dynamic>.from(record);
+                          next['level'] = band;
+                          await c.saveExtra(store.id, next);
+                        },
+                      ),
+                  ],
                 ),
-              const Spacer(),
+              ),
+              const SizedBox(width: 8),
               Text(
                 _trim(_num(record['level']).clamp(1, 4) * weight),
                 style: TextStyle(fontWeight: FontWeight.w800, color: p.primary),
