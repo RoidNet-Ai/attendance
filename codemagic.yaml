@@ -115,3 +115,43 @@ workflows:
           ls -l store/captures_device 2>/dev/null | head -40
     artifacts:
       - store/captures_device/*.png
+
+  # The store set as the app runs, on an iOS Simulator. Apple silicon cannot host
+  # an Android emulator, but a simulator needs no nested virtualization, so this
+  # is a real build of the real app on a machine that exists. Each frame is taken
+  # with `simctl io booted screenshot`, which is the device screen with its status
+  # bar - and the status bar is set to a fixed 9:41 so the frame is deterministic.
+  ios-simulator-captures:
+    name: iOS simulator captures
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Resolve packages
+        script: flutter pub get
+      - name: Boot the simulator
+        script: |
+          xcrun simctl list devices available | head -40
+          DEVICE=$(xcrun simctl list devices available | grep -Eo "iPhone (1[6-9]|2[0-9]) Pro Max \(([0-9A-F-]{36})\)" | head -1 | grep -Eo "[0-9A-F-]{36}")
+          if [ -z "$DEVICE" ]; then
+            DEVICE=$(xcrun simctl list devices available | grep -Eo "iPhone [^(]*\(([0-9A-F-]{36})\)" | head -1 | grep -Eo "[0-9A-F-]{36}")
+          fi
+          echo "simulator=$DEVICE"
+          echo "DEVICE_ID=$DEVICE" >> "$CM_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+      - name: Drive the app and take the frames
+        script: |
+          source "$CM_ENV"
+          flutter drive \
+            --driver=test_driver/shots_driver.dart \
+            --target=integration_test/shots_test.dart \
+            -d "$DEVICE_ID"
+          echo "captured: $(ls store/captures_device 2>/dev/null | wc -l)"
+          ls -l store/captures_device 2>/dev/null | head -40
+    artifacts:
+      - store/captures_device/*.png

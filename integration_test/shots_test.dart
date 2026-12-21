@@ -33,6 +33,28 @@ Future<void> _settle(WidgetTester tester, [int ms = 700]) async {
   await tester.pump();
 }
 
+
+/// Sets the record's status through the editor's own dropdown. Tries each
+/// dropdown in turn, because the editor has more than one and their order is
+/// the spec's business rather than this harness's. A miss is printed and the
+/// run carries on: a frame with the default status is worth more than no frames.
+Future<void> _setStatus(WidgetTester tester, String label) async {
+  final dropdowns = find.byType(DropdownButtonFormField<String>);
+  for (var i = 0; i < dropdowns.evaluate().length; i++) {
+    await tester.tap(dropdowns.at(i));
+    await _settle(tester, 700);
+    final option = find.text(label);
+    if (option.evaluate().isNotEmpty) {
+      await tester.tap(option.last);
+      await _settle(tester, 500);
+      return;
+    }
+    await tester.tapAt(const Offset(10, 10));
+    await _settle(tester, 400);
+  }
+  debugPrint('status "$label" not reachable: no dropdown offered it');
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
@@ -70,13 +92,21 @@ void main() {
     // The fixture: eight children, added through the app's own editor. The home
     // tab carries the add button, so this is the same path a teacher takes.
     await openTab('home');
-    for (final name in _names) {
+    for (var i = 0; i < _names.length; i++) {
+      final name = _names[i];
       await tester.tap(find.byType(FloatingActionButton).first);
       await _settle(tester, 900);
       final fields = find.byType(TextFormField);
       expect(fields, isNotEmpty, reason: 'the editor opens with a name field');
       await tester.enterText(fields.first, name);
       await _settle(tester, 300);
+      // A register of eight present is a list; two late and one absent is the
+      // app doing its job. Driven here, through the same dropdown a teacher uses.
+      if (i == 1 || i == 4) {
+        await _setStatus(tester, 'Late');
+      } else if (i == 2) {
+        await _setStatus(tester, 'Absent');
+      }
       final save = find.widgetWithText(FilledButton,
           controller.strings.t('save'));
       expect(save, findsWidgets, reason: 'the editor has a save button');
