@@ -110,7 +110,7 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
                                phone_top=cfg.SEARCH["phone_top"],
                                headline_size=cfg.SEARCH["headline_size"])
     os.makedirs(os.path.join(os.path.dirname(out_dir), "search-ads", lang), exist_ok=True)
-shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"), (1290, 2796))
+    shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"), (1290, 2796))
 
 
 def main():
