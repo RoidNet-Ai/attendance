@@ -1,0 +1,53 @@
+
+name: device captures
+
+# The store set as the app actually runs: integration_test drives a real build on
+# an Android emulator, the fixture is entered through the app's own editor, and
+# every frame is the device's screen taken with adb screencap - status bar and all.
+#
+# Dispatch only: this boots an emulator and takes 10-15 minutes. Public repo, so
+# the minutes are free.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Dependencies
+        run: flutter pub get
+      - name: Drive the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: |
+            adb devices
+            flutter drive \
+              --driver=test_driver/shots_driver.dart \
+              --target=integration_test/shots_test.dart \
+              -d emulator-5554
+            echo "captured: $(ls store/captures_device 2>/dev/null | wc -l)"
+            ls -l store/captures_device 2>/dev/null | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: device-captures
+          path: store/captures_device/
+          if-no-files-found: error
