@@ -1,0 +1,6 @@
+/* The sentence iOS shows when the camera is opened for a class photo. It
+   carries the same promise as the privacy page: the photo stays on the phone. */
+"NSCameraUsageDescription" = "التقط صورة لكل طالب في صفك. الصورة تبقى داخل هذا التطبيق على هذا الهاتف: لا تُرفع ولا تُزامَن ولا تُرسل إلى أي جهة.";
+
+/* The sentence iOS shows when the photo library is opened for a student photo. */
+"NSPhotoLibraryUsageDescription" = "اختر صورة لطالب من مكتبتك. تُنسخ إلى هذا التطبيق على هذا الهاتف، ولا تُرفع ولا تُزامَن ولا تُرسل إلى أي جهة.";

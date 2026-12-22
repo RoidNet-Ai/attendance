@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of the odometer when you start or end a trip, so the distance has a picture behind it.</string>
+	<string>Take a photo of each student in your class. The photo is kept in this app on this phone: it is not uploaded, not synced and not sent anywhere.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Attach a photo of the odometer from your library to a trip.</string>
+	<string>Choose a photo for a student from your library. It is copied into this app on this phone: it is not uploaded, not synced and not sent anywhere.</string>
 
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>

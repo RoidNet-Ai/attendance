@@ -19,7 +19,8 @@ Future<void> showStudentSheet(BuildContext context, {required String name}) asyn
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (sheetContext) => Padding(
+    builder: (sheetContext) => StatefulBuilder(
+      builder: (sheetContext, setSheet) => Padding(
       padding: EdgeInsets.only(
         left: 20,
         right: 20,
@@ -44,6 +45,24 @@ Future<void> showStudentSheet(BuildContext context, {required String name}) asyn
               ),
             ),
           ],
+          const SizedBox(height: 14),
+          // Two counters a teacher taps while the class is in front of her, and
+          // the day each last moved. They live on the roster row, not in the
+          // spec, so the record editor does not grow boxes nobody asked for.
+          for (final pair in const [
+            ('participation', 'Participation', 'المشاركة'),
+            ('behaviour', 'Behaviour', 'السلوك'),
+          ])
+            _CounterRow(
+              label: arabic ? pair.$3 : pair.$2,
+              count: c.counter(name, pair.$1),
+              at: c.counterAt(name, pair.$1),
+              arabic: arabic,
+              onPlus: () async {
+                await c.bumpCounter(name, pair.$1);
+                setSheet(() {});
+              },
+            ),
           const SizedBox(height: 14),
           OutlinedButton.icon(
             onPressed: () async {
@@ -81,8 +100,77 @@ Future<void> showStudentSheet(BuildContext context, {required String name}) asyn
           ),
         ],
       ),
+      ),
     ),
   );
+}
+
+/// One counter: its label, the count, the day it last moved, and the tap that
+/// adds to it. The date is not decoration - a count with no when is a number a
+/// teacher cannot stand behind.
+class _CounterRow extends StatelessWidget {
+  const _CounterRow({
+    required this.label,
+    required this.count,
+    required this.at,
+    required this.arabic,
+    required this.onPlus,
+  });
+
+  final String label;
+  final int count;
+  final DateTime? at;
+  final bool arabic;
+  final Future<void> Function() onPlus;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final p = Palette.of(c.spec, Theme.of(context).brightness);
+    final when = at == null
+        ? (arabic ? 'لم يُسجَّل بعد' : 'not marked yet')
+        : (arabic ? 'آخر تحديث ${_day(at!)}' : 'last ${_day(at!)}');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '$label · $count',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: p.ink,
+                  ),
+                ),
+                Text(
+                  when,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: p.ink.withValues(alpha: 0.55),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          OutlinedButton(
+            onPressed: () => onPlus(),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(56, 34),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: Text(arabic ? '+١' : '+1'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _day(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}';
 }
 
 /// The question that makes taking a child off the list a decision.

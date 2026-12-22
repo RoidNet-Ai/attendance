@@ -756,6 +756,55 @@ class AppController extends ChangeNotifier {
     return '$lines سطراً في السجل';
   }
 
+  /// The row of the child with this name: exact spelling first, then the
+  /// folded key, the same order the seat note uses.
+  Map<String, dynamic>? _rosterRow(String name) {
+    final store = rosterStore;
+    if (store == null) return null;
+    final exact = name.trim();
+    for (final r in extraRecordsOf(store.id)) {
+      if ('${r[store.personField] ?? ''}'.trim() == exact) return r;
+    }
+    final key = nameKey(exact);
+    for (final r in extraRecordsOf(store.id)) {
+      if (nameKey('${r[store.personField] ?? ''}') == key) return r;
+    }
+    return null;
+  }
+
+  /// The participation and behaviour counters, and when each last moved.
+  ///
+  /// They are keys on the roster row rather than fields in the spec, so the
+  /// record editor - which draws the spec's fields - does not grow two boxes
+  /// nobody asked for. Each carries its own date, which is the difference
+  /// between a number a teacher can trust and one she has to guess at: a count
+  /// with no when is a count from nowhere.
+  int counter(String name, String key) => _asInt(_rosterRow(name)?[key]);
+
+  DateTime? counterAt(String name, String key) {
+    final raw = '${_rosterRow(name)?['${key}At'] ?? ''}';
+    if (raw.isEmpty) return null;
+    return DateTime.tryParse(raw);
+  }
+
+  Future<void> bumpCounter(String name, String key) async {
+    final store = rosterStore;
+    if (store == null) return;
+    final rows = extraRecordsOf(store.id);
+    final exact = name.trim();
+    var at = rows.indexWhere((r) => '${r[store.personField] ?? ''}'.trim() == exact);
+    if (at < 0) {
+      final k = nameKey(exact);
+      at = rows.indexWhere((r) => nameKey('${r[store.personField] ?? ''}') == k);
+    }
+    if (at < 0) return;
+    final row = Map<String, dynamic>.from(rows[at]);
+    row[key] = _asInt(row[key]) + 1;
+    row['${key}At'] = clock.now().toIso8601String();
+    final next = List<Map<String, dynamic>>.from(rows)..[at] = row;
+    await replaceExtra(store.id, next);
+  }
+
   /// Whether a roster row is a child on the list now.
   ///
   /// A child who leaves is not deleted: the register for the days they were in

@@ -300,7 +300,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'aboutTitle': 'About',
     'privacyTitle': 'Privacy',
     'privacyBody':
-        'Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. Ads are served by Google and are off if you unlock Pro.',
+        'Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. A photo you take of your class is shrunk and kept inside this app on this device: it is not uploaded, not synced and not sent anywhere, and the app has no path that could send it. Ads are served by Google and are off if you unlock Pro. Deleting a photo deletes it from the phone, and so does deleting the app.',
     'version': 'Version',
     'packageLabel': 'Package',
     'restorePurchases': 'Restore purchases',
@@ -549,7 +549,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'aboutTitle': 'عن التطبيق',
     'privacyTitle': 'الخصوصية',
     'privacyBody':
-        'كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة.',
+        'كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. والصورة التي تلتقطها لصفك تُصغَّر وتُحفظ داخل هذا التطبيق على هذا الجهاز، ولا تُرفع ولا تُزامَن ولا تُرسل إلى أي جهة، وليس في التطبيق طريق تخرج منه. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة. وحذف الصورة يحذفها من الهاتف، وكذلك حذف التطبيق.',
     'version': 'الإصدار',
     'packageLabel': 'الحزمة',
     'restorePurchases': 'استعادة المشتريات',
