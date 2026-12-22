@@ -16,7 +16,7 @@ APP = {
     "palette": dict(primary="#8A3B2E", paper="#FAF6EF", accent="#2F6B63", ink="#20201C"),
     "motif": "notebook",
     # The commit whose test/goldens the current set was drawn from.
-    "captures_commit": "81ac4ec9e8cea0b1f381ff5851a99b8d16adc7bf",
+    "captures_commit": "b59817c629b1509a505f150ca546488a5244c742",
 }
 
 # capture, offset, caption en, caption ar
