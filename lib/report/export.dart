@@ -13,30 +13,40 @@ import '../core/clock.dart' as clock;
 
 /// A report is a plain file on the phone: nothing is uploaded, nothing needs an
 /// account, and the numbers on it are the numbers the app computed.
+/// The CSV body, as text, before it is written anywhere.
+///
+/// One column per field the spec declares, and nothing else: a key on a record
+/// that the spec does not name - a photo path, an internal id - never reaches
+/// the file. That is what keeps an export from carrying something the app is
+/// careful about, and it is asserted in the photo store's test.
+String csvText(AppController c, List<Map<String, dynamic>> records) {
+  final fields = c.spec.fields;
+  final buffer = StringBuffer();
+  buffer.write('date,title');
+  for (final field in fields) {
+    buffer.write(',${_csv(field.id)}');
+  }
+  buffer.write('\n');
+  for (final record in records) {
+    final date = parseDate(record[c.spec.record.dateField]);
+    buffer.write(_csv(date == null ? '' : isoDate(date)));
+    buffer.write(',${_csv('${record[c.spec.record.titleField] ?? ''}')}');
+    for (final field in fields) {
+      buffer.write(',${_csv('${record[field.id] ?? ''}')}');
+    }
+    buffer.write('\n');
+  }
+  return buffer.toString();
+}
+
 Future<File?> buildCsvReport(
   AppController c,
   List<Map<String, dynamic>> records,
 ) async {
   try {
-    final fields = c.spec.fields;
-    final buffer = StringBuffer();
-    buffer.write('date,title');
-    for (final field in fields) {
-      buffer.write(',${_csv(field.id)}');
-    }
-    buffer.write('\n');
-    for (final record in records) {
-      final date = parseDate(record[c.spec.record.dateField]);
-      buffer.write(_csv(date == null ? '' : isoDate(date)));
-      buffer.write(',${_csv('${record[c.spec.record.titleField] ?? ''}')}');
-      for (final field in fields) {
-        buffer.write(',${_csv('${record[field.id] ?? ''}')}');
-      }
-      buffer.write('\n');
-    }
     final dir = await getTemporaryDirectory();
     final file = File(p.join(dir.path, '${c.spec.id}-records.csv'));
-    await file.writeAsString(buffer.toString());
+    await file.writeAsString(csvText(c, records));
     return file;
   } catch (_) {
     return null;
