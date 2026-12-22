@@ -450,11 +450,18 @@ class _StudentBar extends StatelessWidget {
               },
             ),
           ),
-          Text(
-            arabic
-                ? '${countedNoun(true, 'markedCount', marked)} من ${countedNoun(true, 'studentsCount', students.length)}'
-                : '${countedNoun(false, 'markedCount', marked)} of ${countedNoun(false, 'studentsCount', students.length)}',
-            style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
+          // The counted line grows with the language: "3 مصحّحين من 5 طلاب" is
+          // longer than "3 من 5 مصحّحاً" was, and the English grew too. Flexible
+          // lets it wrap inside the bar instead of pushing the row past its
+          // width, which the marking tests caught as a render overflow.
+          Flexible(
+            child: Text(
+              arabic
+                  ? '${countedNoun(true, 'markedCount', marked)} من ${countedNoun(true, 'studentsCount', students.length)}'
+                  : '${countedNoun(false, 'markedCount', marked)} of ${countedNoun(false, 'studentsCount', students.length)}',
+              textAlign: TextAlign.end,
+              style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
+            ),
           ),
         ],
       ),
