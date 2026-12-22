@@ -78,6 +78,12 @@ class PhotoStore {
   /// The caller has already resized the image; this only stores it. Replacing a
   /// photo keeps the old file until the new one is written, so a failed import
   /// leaves the previous face in place rather than none.
+  ///
+  /// The write is synchronous on purpose. The file is a 512 px face, and an
+  /// awaited dart:io write never completes inside a widget test, whose clock is
+  /// fake: the capture screen's own test tapped "Take photo", the write was
+  /// scheduled, and the store was still empty when the frame settled - the flow
+  /// looked broken when the test harness was what could not finish it.
   Future<File> import(String name, List<int> bytes, {String extension = 'jpg'}) async {
     final key = rosterKey(name);
     final previous = _index[key];
@@ -86,7 +92,7 @@ class PhotoStore {
       n++;
     }
     final file = File(p.join(root.path, 'p$n.$extension'));
-    await file.writeAsBytes(bytes, flush: true);
+    file.writeAsBytesSync(bytes, flush: true);
     _index[key] = 'p$n.$extension';
     _writeIndex();
     if (previous != null) {
