@@ -354,9 +354,7 @@ class ToolStrip extends StatelessWidget {
         final seatedText = placed.isEmpty && arabic
             ? 'لا أحد'
             : countedNoun(arabic, 'seatedCount', placed.length);
-        final warnText = arabic
-            ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
-            : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}';
+        final warnText = countedNoun(arabic, 'warningsCount', warnings);
         value = warnings == 0 ? seatedText : '$seatedText · $warnText';
       } else if (store.screen == 'rubric') {
         final criteria = rows.where((r) => '${r['criterion'] ?? ''}'.trim().isNotEmpty).toList();

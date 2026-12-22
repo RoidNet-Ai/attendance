@@ -157,19 +157,19 @@ void main() {
     await tester.pumpWidget(RoidApp(controller: c));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('3 غائب عن السجل'), findsOneWidget,
+    expect(find.textContaining('3 غائبين عن السجل'), findsOneWidget,
         reason: 'nobody is on today\'s sheet yet');
 
     await c.removeFromRoster('عمر خالد');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('2 غائب عن السجل'), findsOneWidget,
+    expect(find.textContaining('غائبان عن السجل'), findsOneWidget,
         reason: 'the sheet in front of her is her class now');
 
     await c.restoreToRoster('عمر خالد');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('3 غائب عن السجل'), findsOneWidget,
+    expect(find.textContaining('3 غائبين عن السجل'), findsOneWidget,
         reason: 'put back, and the sheet asks for him again');
   });
 

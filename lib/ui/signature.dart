@@ -306,9 +306,7 @@ class _RegisterGridState extends State<_RegisterGrid> {
                 onPressed: startToday,
                 icon: const Icon(Icons.done_all, size: 18),
                 label: Text(
-                  arabic
-                      ? 'ابدأ سجل اليوم (${missing.length} غائب عن السجل)'
-                      : "Start today's register (${missing.length} not on it)",
+                  countedNoun(arabic, 'registerStart', missing.length),
                 ),
               ),
             ),

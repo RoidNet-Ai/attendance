@@ -453,11 +453,7 @@ class _Figures extends StatelessWidget {
           // The figure above the label is the number, so the label is the
           // noun alone: "1 تحذير", not "1 تحذير واحد", which counted the same
           // thing twice.
-          arabic
-              ? (warnings == 1
-                  ? 'تحذير'
-                  : (warnings <= 10 ? 'تحذيرات' : 'تحذيراً'))
-              : (warnings == 1 ? 'warning' : 'warnings'),
+          countedNoun(arabic, 'warningsLabel', warnings),
           colour: warnings == 0 ? p.primary : p.warning,
         ),
         figure('$beyondFour', arabic ? 'بعد الصف الرابع' : 'beyond row 4'),

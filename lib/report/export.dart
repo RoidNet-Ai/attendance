@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
 import '../core/clock.dart' as clock;
+import '../core/l10n.dart';
 
 /// A report is a plain file on the phone: nothing is uploaded, nothing needs an
 /// account, and the numbers on it are the numbers the app computed.
@@ -410,7 +411,7 @@ Future<File?> buildSeatCards(AppController c, String storeId, {Directory? into})
                 pw.SizedBox(height: 2),
               ],
               pw.Text(
-                arabic ? '${rows.length} بطاقة' : '${rows.length} cards',
+                countedNoun(arabic, 'cardsCount', rows.length),
                 style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
               ),
               pw.SizedBox(height: 10),

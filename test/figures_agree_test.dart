@@ -74,7 +74,9 @@ void main() {
     final t = texts(tester);
     int valueAbove(String label) => int.parse(t[t.indexOf(label) - 1]);
     expect(valueAbove('في مقاعدهم'), 5, reason: 'six names, five seats');
-    expect(valueAbove('تحذيرات'), 2,
+    // Two warnings take the dual, not the plural: the label under the figure
+    // used to read "تحذيرات" for every count above one.
+    expect(valueAbove('تحذيران'), 2,
         reason: 'one child in the wrong row, one pair sitting together');
     expect(valueAbove('بعد الصف الرابع'), 1, reason: 'one child in row 5');
   });
@@ -116,7 +118,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('5 في مقاعدهم · 2 تحذيرات'), findsOneWidget,
+    expect(find.textContaining('5 في مقاعدهم · تحذيران'), findsOneWidget,
         reason: 'the strip and the seating screen must not disagree');
     expect(find.textContaining('6 في مقاعدهم'), findsNothing,
         reason: 'six names is not six seated children');
