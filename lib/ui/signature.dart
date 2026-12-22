@@ -177,7 +177,7 @@ class _RegisterGridState extends State<_RegisterGrid> {
         .toList();
 
     Future<void> startToday() async {
-      final stamp = clock.uniqueStamp();
+      final stamp = int.parse(clock.uniqueStamp());
       final next = [...records];
       for (var i = 0; i < missing.length; i++) {
         next.add({
@@ -560,7 +560,7 @@ class _WeekGridState extends State<_WeekGrid> {
         .toSet();
 
     Future<void> copyLastWeek() async {
-      final stamp = clock.uniqueStamp();
+      final stamp = int.parse(clock.uniqueStamp());
       final next = [...(store == null ? c.records : c.extraRecordsOf(store.id))];
       var i = 0;
       for (final r in lastWeek) {

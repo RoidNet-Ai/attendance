@@ -129,7 +129,7 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     final record = <String, dynamic>{
       ...?widget.record,
       'id': widget.record?['id'] ??
-          clock.uniqueStamp().toString(),
+          clock.uniqueStamp(),
       'createdAt': widget.record?['createdAt'] ??
           clock.now().toIso8601String(),
       'updatedAt': clock.now().toIso8601String(),
