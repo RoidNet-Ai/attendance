@@ -22,7 +22,7 @@ store/screenshots/
 
 | # | Screen captured | English caption | Arabic caption |
 |---|-----------------|-----------------|----------------|
-| 01 | register (home) | The register takes minutes, the rate is already there | السجل دقائق، والنسبة جاهزة |
+| 01 | register (home) | The register takes minutes, the attendance rate is already worked out | السجل دقائق، ونسبة الحضور محسوبة سلفاً |
 | 02 | plan, the week | The week adds up before you commit to it | الأسبوع يُجمع قبل أن تلتزم به |
 | 03 | seats, grid and warning | The pair that must not sit together is flagged first | الثنائي الممنوع يُنبَّه إليه قبل الطباعة |
 | 04 | mark, weighted total | A mark that shows the sum behind it | درجة تُظهر الحساب الذي جاءت منه |

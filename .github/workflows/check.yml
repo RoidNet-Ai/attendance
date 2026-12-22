@@ -12,6 +12,9 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "assets/**"
+      - "docs/**"
+      - "checks/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
@@ -22,6 +25,9 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "assets/**"
+      - "docs/**"
+      - "checks/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
@@ -37,3 +43,20 @@ concurrency:
 jobs:
   check:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
+
+  # The listing is data, and data does not run: the shared check above runs the
+  # suite and the compliance scan, and neither reads assets/spec.json or the copy
+  # file. This job does, and it is here because the guard that already existed
+  # was wired into no workflow at all - the Arabic full description was empty and
+  # no run ever said so. The paths filter above includes assets/, docs/ and
+  # checks/ so a change to the copy reaches this job.
+  store-copy:
+    name: Store copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The copy file is generated from the spec
+        run: python3 checks/store_copy.py --check
+      - name: The listing keeps its limits, no price, no "free"
+        run: python3 checks/store_listing.py

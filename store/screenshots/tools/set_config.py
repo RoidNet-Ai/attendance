@@ -21,8 +21,8 @@ APP = {
 
 # capture, offset, caption en, caption ar
 APPLE = [
-    ("home",          0, "The register takes minutes, the rate is already there",
-                          "السجل دقائق، والنسبة جاهزة"),
+    ("home",          0, "The register takes minutes, the attendance rate is already worked out",
+                          "السجل دقائق، ونسبة الحضور محسوبة سلفاً"),
     ("plan",          0, "The week adds up before you commit to it",
                           "الأسبوع يُجمع قبل أن تلتزم به"),
     ("seating",       0, "The pair that must not sit together is flagged first",
