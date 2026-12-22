@@ -4,6 +4,11 @@ This builds the store set from the app's own captures. No screen is ever drawn
 here: each frame is a real PNG from `test/goldens` placed inside a frame with a
 caption. If a capture is missing, the build stops and names the missing file.
 
+`captures_commit` names the head the captures were verified at - the app code head,
+not the commit that last edited these files. A commit that touches only the set
+changes `captures_commit` and nothing else, gets no Check run of its own, and is
+deliberately a different commit from the one the captures were taken at.
+
 The current set on disk was drawn from captures at commit **b59817c**
 (`captures: the rate tool with a result, the add-a-line editor, and the export
 surface, both languages`). Re-run the build after the app changes; the frame

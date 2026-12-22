@@ -1,7 +1,9 @@
 name: Check
 
 # The cheap check on every push: analyze, then the compliance test when this repo
-# has one. It calls the shared workflow so the rules live in one place.
+# has one. store/** is in the filter because a set_config that points at the wrong
+# capture has no symptom: every frame renders, every golden passes, and the store
+# gets the wrong picture. It calls the shared workflow so the rules live in one place.
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
@@ -15,6 +17,7 @@ on:
       - "assets/**"
       - "docs/**"
       - "checks/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
@@ -28,6 +31,7 @@ on:
       - "assets/**"
       - "docs/**"
       - "checks/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
