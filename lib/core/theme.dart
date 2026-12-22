@@ -291,5 +291,7 @@ IconData iconFor(String name, {bool filled = false}) => switch (name) {
       'settings' => filled ? Icons.settings : Icons.settings_outlined,
       'tools' => filled ? Icons.calculate : Icons.calculate_outlined,
       'home' => filled ? Icons.home : Icons.home_outlined,
+      'calendar' => filled ? Icons.calendar_month : Icons.calendar_month_outlined,
+      'rubric' => filled ? Icons.fact_check : Icons.fact_check_outlined,
       _ => filled ? Icons.circle : Icons.circle_outlined,
     };
