@@ -34,7 +34,7 @@ The rubric is the marking grid: criteria down the side, four bands across, a wei
 - Rubric with a weighted total and the sum that produced it
 - Arabic and English, offline, no account
 
-The app holds up to 25 lessons as it stands. The one-time Pro unlock removes the ads and lifts that limit.
+The app holds 300 register entries as it stands, which is one class of thirty marked for two weeks. The plan, the seating and the rubric are not capped. The one-time Pro unlock removes the ads and lifts the register limit.
 
 Arabic:
 
@@ -53,7 +53,7 @@ Arabic:
 - سلّم تقييم بمجموع موزون والمجموع الذي أنتجه
 - العربية والإنجليزية، دون إنترنت، وبلا حساب
 
-يحفظ التطبيق ما يصل إلى 25 درساً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
+يحفظ التطبيق 300 قيد في السجل كما هو، وهي حصة صف من ثلاثين يُعلَّم لأسبوعين. الخطة والجلوس والتقييم بلا حد. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع حد السجل.
 
 ## App Store
 
@@ -99,7 +99,7 @@ list of every app, and it is what the per-app page points to at the end.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the limit of 25 lessons.
+  the ads and lifts the register limit.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim

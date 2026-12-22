@@ -11,7 +11,7 @@
   "motif": "notebook",
   "homeVariant": "grid",
   "defaultCurrency": "USD",
-  "freeLimit": 25,
+  "freeLimit": 300,
   "private": true,
   "palette": {
     "paper": "#FAF6EF",
