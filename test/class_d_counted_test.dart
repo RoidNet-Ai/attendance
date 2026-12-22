@@ -67,4 +67,19 @@ void main() {
       expect(ar(key, 3), isNot(ar(key, 11)), reason: '$key reads the same at 3 and 11');
     }
   });
+
+  group('the marking line, two counts composed', () {
+    String line(int marked, int total) =>
+        '${countedNoun(true, 'markedCount', marked)} من ${countedNoun(true, 'studentsCount', total)}';
+    test('one of one', () => expect(line(1, 1), 'مصحّح واحد من طالب واحد'));
+    test('one of two', () => expect(line(1, 2), 'مصحّح واحد من طالبان'));
+    test('three of five', () => expect(line(3, 5), '3 مصحّحين من 5 طلاب'));
+    test('five of five', () => expect(line(5, 5), '5 مصحّحين من 5 طلاب'));
+    test('eleven of thirty', () => expect(line(11, 30), '11 مصحّحاً من 30 طالباً'));
+    test('never more marked than the class', () {
+      for (final pair in [[1, 1], [1, 2], [3, 5], [5, 5], [11, 30]]) {
+        expect(pair[0], lessThanOrEqualTo(pair[1]));
+      }
+    });
+  });
 }

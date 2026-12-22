@@ -452,8 +452,8 @@ class _StudentBar extends StatelessWidget {
           ),
           Text(
             arabic
-                ? '$marked من ${students.length} مصحّحاً'
-                : '$marked of ${students.length} marked',
+                ? '${countedNoun(true, 'markedCount', marked)} من ${countedNoun(true, 'studentsCount', students.length)}'
+                : '${countedNoun(false, 'markedCount', marked)} of ${countedNoun(false, 'studentsCount', students.length)}',
             style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
           ),
         ],
