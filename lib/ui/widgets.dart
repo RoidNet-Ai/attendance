@@ -5,6 +5,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import '../core/clock.dart' as clock;
 
 AppSpec _specOf(BuildContext context) => AppScope.of(context).spec;
 
@@ -452,7 +453,7 @@ class TodayLine extends StatelessWidget {
     final c = controller;
     final arabic = c.arabic;
     final p = Palette.of(c.spec, Theme.of(context).brightness);
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     // Today's lessons come from the plan store, not from the register. The
     // register's number is minutes late, so reading it here counted seven

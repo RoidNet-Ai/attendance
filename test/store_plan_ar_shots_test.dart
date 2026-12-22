@@ -11,6 +11,7 @@ import 'package:attendance/app.dart';
 import 'package:attendance/core/theme.dart';
 import 'package:attendance/data/store.dart';
 import 'package:attendance/ui/plan_page.dart';
+import 'package:attendance/core/clock.dart' as clock;
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -27,6 +28,11 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  // The captures carry the day they were taken, so the day is pinned here. A
+  // golden that reads the wall clock fails on the first run after midnight, and
+  // a suite that goes red every night stops meaning "look at this".
+  setUp(() => clock.debugPinNow(DateTime(2026, 12, 22)));
+  tearDown(() => clock.debugPinNow(null));
   setUpAll(() async {
     await _loadFonts();
   });

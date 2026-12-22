@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
+import '../core/clock.dart' as clock;
 
 String recordTitle(AppController c, Map<String, dynamic> record) {
   final field = c.spec.record.titleField;
@@ -41,7 +42,7 @@ String dueLabel(AppController c, Map<String, dynamic> record) {
   final date = parseDate(record[c.spec.record.dateField]);
   if (date == null) return '';
   final s = c.strings;
-  final now = DateTime.now();
+  final now = clock.now();
   final today = DateTime(now.year, now.month, now.day);
   final day = DateTime(date.year, date.month, date.day);
   final diff = day.difference(today).inDays;

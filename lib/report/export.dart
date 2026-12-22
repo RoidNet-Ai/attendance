@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../data/spec.dart';
 import '../data/store.dart';
+import '../core/clock.dart' as clock;
 
 /// A report is a plain file on the phone: nothing is uploaded, nothing needs an
 /// account, and the numbers on it are the numbers the app computed.
@@ -86,7 +87,7 @@ Future<File?> buildPdfReport(
                     style: pw.TextStyle(font: bold, fontSize: 20)),
                 pw.SizedBox(height: 4),
                 pw.Text(
-                  '${s.t('tabRecords')} · ${DateTime.now().toIso8601String().substring(0, 10)}',
+                  '${s.t('tabRecords')} · ${clock.now().toIso8601String().substring(0, 10)}',
                   style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
                 ),
               ],
@@ -262,7 +263,7 @@ Future<File?> buildClassRecord(AppController c, {Directory? into}) async {
                   // A localised date, not an ISO string: inside a right-to-left
                   // paragraph an ISO date prints its parts in reverse order.
                   '${label('Class record', 'سجل الصف')} · '
-                  '${formatDate(DateTime.now(), arabic)}',
+                  '${formatDate(clock.now(), arabic)}',
                   style:
                       const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
                 ),

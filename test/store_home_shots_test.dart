@@ -14,6 +14,7 @@ import 'package:attendance/app.dart';
 import 'package:attendance/core/theme.dart';
 import 'package:attendance/data/store.dart';
 import 'package:attendance/ui/home_page.dart';
+import 'package:attendance/core/clock.dart' as clock;
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -59,7 +60,7 @@ String _iso(DateTime d) =>
 /// literal string has no date: the today line says "Nothing on today" and the
 /// week counter says 0 over fourteen rows. They are real dates here.
 List<Map<String, dynamic>> _resolveDates(List<Map<String, dynamic>> rows) {
-  final now = DateTime.now();
+  final now = clock.now();
   final today = DateTime(now.year, now.month, now.day);
   return [
     for (final r in rows)
@@ -114,6 +115,11 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
 }
 
 void main() {
+  // The captures carry the day they were taken, so the day is pinned here. A
+  // golden that reads the wall clock fails on the first run after midnight, and
+  // a suite that goes red every night stops meaning "look at this".
+  setUp(() => clock.debugPinNow(DateTime(2026, 12, 22)));
+  tearDown(() => clock.debugPinNow(null));
   setUpAll(() async {
     await _loadFonts();
   });

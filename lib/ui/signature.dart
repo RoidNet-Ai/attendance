@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../data/store.dart';
 import 'figures.dart';
 import 'seat_class.dart';
+import '../core/clock.dart' as clock;
 
 /// The one screen an app has and no other does.
 ///
@@ -150,7 +151,7 @@ class _RegisterGridState extends State<_RegisterGrid> {
     // rows may name a child in the other language, or with the marks a keyboard
     // adds, and a raw comparison reads them as a child who is not on today's
     // sheet yet and writes them a second line.
-    final now = DateTime.now();
+    final now = clock.now();
     final roster = <String, String>{};
     for (final r in today) {
       final name = _text(r, 'student');
@@ -176,7 +177,7 @@ class _RegisterGridState extends State<_RegisterGrid> {
         .toList();
 
     Future<void> startToday() async {
-      final stamp = DateTime.now().microsecondsSinceEpoch;
+      final stamp = clock.uniqueStamp();
       final next = [...records];
       for (var i = 0; i < missing.length; i++) {
         next.add({
@@ -521,7 +522,7 @@ class _WeekGridState extends State<_WeekGrid> {
       // empty week, not a blank tab.
     }
     if (records.isEmpty) return const SizedBox.shrink();
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     // One week start for the whole app: Sunday. The strip, the day cards and
     // the counter all come from weekStart, so a lesson on a Sunday lands in the
@@ -559,7 +560,7 @@ class _WeekGridState extends State<_WeekGrid> {
         .toSet();
 
     Future<void> copyLastWeek() async {
-      final stamp = DateTime.now().microsecondsSinceEpoch;
+      final stamp = clock.uniqueStamp();
       final next = [...(store == null ? c.records : c.extraRecordsOf(store.id))];
       var i = 0;
       for (final r in lastWeek) {
@@ -782,7 +783,7 @@ class _PlanTimeline extends StatelessWidget {
     // what is left before the exam. So every figure here is about the work
     // remaining and the days remaining, and each row can be recomputed from the
     // two numbers printed beside it.
-    final today = DateTime.now();
+    final today = clock.now();
     final todayDay = DateTime(today.year, today.month, today.day);
     final bySubject = <String, List<Map<String, dynamic>>>{};
     for (final r in records) {
@@ -1216,7 +1217,7 @@ class _CountdownDial extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(c.spec, Theme.of(context).brightness);
-    final now = DateTime.now();
+    final now = clock.now();
     final exams = c.sortedRecords.where((r) {
       final d = _date(r, 'date');
       return d != null && !d.isBefore(DateTime(now.year, now.month, now.day));

@@ -6,6 +6,7 @@ import '../data/store.dart';
 
 import 'signature.dart';
 import 'widgets.dart';
+import '../core/clock.dart' as clock;
 
 /// The plan of a merged app: the week, over the store that holds the lessons.
 ///
@@ -31,7 +32,7 @@ class PlanPage extends StatelessWidget {
     // over a lesson from last week is a claim the screen does not keep. The
     // list is the same week the card above it draws.
     final all = c.extraRecordsOf(plan.id);
-    final start = weekStart(DateTime.now());
+    final start = weekStart(clock.now());
     final end = start.add(const Duration(days: 7));
     final rows = [
       for (final r in all)
@@ -61,7 +62,7 @@ class PlanPage extends StatelessWidget {
                             // A teacher reads "14 Dec", not 2026-12-14: the
                             // stored date is ISO because it sorts, and every
                             // other screen prints it the readable way.
-                            '${formatDate(parseDate(r[record.dateField]) ?? DateTime.now(), c.arabic)} · '
+                            '${formatDate(parseDate(r[record.dateField]) ?? clock.now(), c.arabic)} · '
                             '${r[record.groupField] ?? ''} · '
                             '${r[record.titleField] ?? ''}',
                             style: const TextStyle(fontSize: 13, height: 1.35),

@@ -5,6 +5,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import '../core/clock.dart' as clock;
 
 /// The marking tool: the criteria, a level for each, the weighted total with the
 /// arithmetic that produced it, and the student the mark belongs to.
@@ -322,7 +323,7 @@ class _RubricPageState extends State<RubricPage> {
     List<int> levels,
     List<Map<String, dynamic>> existing,
   ) async {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = isoDate(now);
     final sameDay = existing.where((m) => '${m['date']}' == today).toList();
     final row = <String, dynamic>{
@@ -375,7 +376,7 @@ bool _markBelongsTo(
 }
 
 bool _markedToday(List<Map<String, dynamic>> marks) {
-  final today = isoDate(DateTime.now());
+  final today = isoDate(clock.now());
   return marks.any((m) => '${m['date']}' == today);
 }
 

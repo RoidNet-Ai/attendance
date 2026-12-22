@@ -9,6 +9,7 @@ import '../data/spec.dart';
 import '../data/lookup.dart';
 import '../data/store.dart';
 import 'paywall.dart';
+import '../core/clock.dart' as clock;
 
 class RecordEditorPage extends StatefulWidget {
   const RecordEditorPage({super.key, this.record});
@@ -73,7 +74,7 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
   }
 
   Future<void> _pickDate(FieldSpec field) async {
-    final now = DateTime.now();
+    final now = clock.now();
     final initial = parseDate(_values[field.id]) ?? now;
     final picked = await showDatePicker(
       context: context,
@@ -128,10 +129,10 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     final record = <String, dynamic>{
       ...?widget.record,
       'id': widget.record?['id'] ??
-          DateTime.now().microsecondsSinceEpoch.toString(),
+          clock.uniqueStamp().toString(),
       'createdAt': widget.record?['createdAt'] ??
-          DateTime.now().toIso8601String(),
-      'updatedAt': DateTime.now().toIso8601String(),
+          clock.now().toIso8601String(),
+      'updatedAt': clock.now().toIso8601String(),
     };
     for (final field in c.spec.fields) {
       if (field.isNumber) {

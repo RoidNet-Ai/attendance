@@ -4,6 +4,7 @@ import '../app.dart';
 import '../core/theme.dart';
 import '../core/l10n.dart';
 import '../data/store.dart';
+import '../core/clock.dart' as clock;
 
 /// Seats a whole class from a pasted list. The competitor's whole convenience is
 /// that you do not place thirty names by hand, so this does the same thing and
@@ -245,7 +246,7 @@ List<Map<String, dynamic>> _seat(
 
   final placed = <int, List<int>>{};
   final used = <String>{};
-  final today = isoDate(DateTime.now());
+  final today = isoDate(clock.now());
   final out = <Map<String, dynamic>>[];
 
   for (final index in ordered) {
@@ -271,7 +272,7 @@ List<Map<String, dynamic>> _seat(
     out.add({
       ...?previous,
       'id': previous?['id'] ??
-          '${DateTime.now().microsecondsSinceEpoch}$index',
+          '${clock.uniqueStamp()}$index',
       'student': name,
       'row': chosen[0],
       'seat': chosen[1],
