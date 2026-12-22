@@ -7,7 +7,6 @@
 // would be an upload by another name the first time a teacher shared it, and the
 // export walks the spec's fields - so a field the spec does not name cannot reach
 // the file, which is what the test below holds in place.
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
