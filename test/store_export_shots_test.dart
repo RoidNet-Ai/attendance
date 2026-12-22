@@ -13,6 +13,7 @@ import 'package:attendance/app.dart';
 import 'package:attendance/core/theme.dart';
 import 'package:attendance/data/store.dart';
 import 'package:attendance/ui/settings_page.dart';
+import 'package:attendance/core/clock.dart' as clock;
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -36,7 +37,7 @@ Future<AppController> _boot({required bool arabic}) async {
     'examples_seeded': true,
   });
   final controller = await AppController.load();
-  final now = DateTime.now();
+  final now = clock.now();
   String iso(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-'
       '${d.month.toString().padLeft(2, '0')}-'
@@ -65,6 +66,12 @@ void _size(WidgetTester tester) {
 }
 
 void main() {
+  // The captures carry the day they were taken, so the day is pinned here. A
+  // golden that prints today's date is green only until midnight, and one that
+  // is green because the date happened not to move between two runs is not a
+  // golden at all.
+  setUp(() => clock.debugPinNow(DateTime(2026, 12, 22)));
+  tearDown(() => clock.debugPinNow(null));
   setUpAll(() async {
     await _loadFonts();
   });
