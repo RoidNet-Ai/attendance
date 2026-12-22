@@ -4,7 +4,7 @@ This builds the store set from the app's own captures. No screen is ever drawn
 here: each frame is a real PNG from `test/goldens` placed inside a frame with a
 caption. If a capture is missing, the build stops and names the missing file.
 
-The current set on disk was drawn from captures at commit **dde0691**
+The current set on disk was drawn from captures at commit **81ac4ec**
 (`captures: the rate tool with a result, the add-a-line editor, and the export
 surface, both languages`). Re-run the build after the app changes; the frame
 will change with the app rather than going stale.
@@ -83,7 +83,7 @@ honest.
 ## Which renderer built the set on disk
 
 The accepted set - frames 01-09 in both languages, plus search and feature - was
-built from captures at **dde0691**. Frame 09 was re-shot on **2026-12-20** (the
+built from captures at **81ac4ec**. Frame 09 was re-shot on **2026-12-20** (the
 class-record PDF row landed on Settings) with the renderer at that day's commit.
 
 This matters because the renderer has moved since: re-running today's `render.py`
