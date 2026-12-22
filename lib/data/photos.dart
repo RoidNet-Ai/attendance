@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'store.dart' show nameKey;
+import 'store.dart' show rosterKey;
 
 /// Where a student's photo lives, and the one rule about it.
 ///
@@ -65,7 +65,7 @@ class PhotoStore {
 
   /// The photo for [name], or null when there is none.
   File? fileFor(String name) {
-    final entry = _index[nameKey(name)];
+    final entry = _index[rosterKey(name)];
     if (entry == null) return null;
     final file = File(p.join(root.path, entry));
     return file.existsSync() ? file : null;
@@ -79,7 +79,7 @@ class PhotoStore {
   /// photo keeps the old file until the new one is written, so a failed import
   /// leaves the previous face in place rather than none.
   Future<File> import(String name, List<int> bytes, {String extension = 'jpg'}) async {
-    final key = nameKey(name);
+    final key = rosterKey(name);
     final previous = _index[key];
     var n = 1;
     while (File(p.join(root.path, 'p$n.$extension')).existsSync()) {
@@ -98,7 +98,7 @@ class PhotoStore {
 
   /// Removes [name]'s photo. Called when a student leaves the roster.
   Future<void> remove(String name) async {
-    final key = nameKey(name);
+    final key = rosterKey(name);
     final entry = _index.remove(key);
     if (entry == null) return;
     final file = File(p.join(root.path, entry));
@@ -110,7 +110,7 @@ class PhotoStore {
   /// many were deleted. Run on boot and after the roster changes: a photo of a
   /// child who left the class is a photo nobody needs.
   Future<int> prune(Iterable<String> rosterNames) async {
-    final keep = <String>{for (final name in rosterNames) nameKey(name)};
+    final keep = <String>{for (final name in rosterNames) rosterKey(name)};
     final gone = <String>[
       for (final key in _index.keys)
         if (!keep.contains(key)) key,
