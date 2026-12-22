@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../app.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
+import '../data/photos.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
 import '../report/export.dart';
 import 'merge_names.dart';
+import 'photo_capture_page.dart';
 import 'roster_leave.dart';
 import 'seat_class.dart';
 
@@ -171,6 +174,36 @@ class SeatingPage extends StatelessWidget {
               await shareFile(file, subject: c.spec.name(arabic));
             },
             child: const Icon(Icons.print_outlined),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton.small(
+            heroTag: 'photograph-class',
+            tooltip: arabic ? 'صوّر الصف' : 'Photograph the class',
+            // The capture flow was written and had no way in: the photos live in
+            // the app's own documents directory and nothing uploads them, but a
+            // screen nobody can open keeps no photo at all. It sits on the
+            // chart because that is where a teacher is when the class walks in.
+            onPressed: () async {
+              final dir = await getApplicationDocumentsDirectory();
+              final photos = await PhotoStore.open(dir);
+              if (!context.mounted) return;
+              final seated = placed.map((r) => '${r[store!.personField] ?? ''}'.trim())
+                  .where((n) => n.isNotEmpty)
+                  .toList();
+              await Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => PhotoCapturePage(
+                  c: c,
+                  photos: photos,
+                  names: seated.isEmpty
+                      ? students
+                          .map((r) => '${r[store!.personField] ?? ''}'.trim())
+                          .where((n) => n.isNotEmpty)
+                          .toList()
+                      : seated,
+                ),
+              ));
+            },
+            child: const Icon(Icons.photo_camera_outlined),
           ),
           const SizedBox(height: 10),
           FloatingActionButton.extended(
