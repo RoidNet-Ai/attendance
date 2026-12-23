@@ -94,7 +94,23 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     cap = H - phone_top + int(30 * W / 1290)
     # Card height: the build fills this in from a measurement pass. Left as the
     # frame-bottom cap here so the HTML renders sensibly on its own.
-    phone_h = cap if phone_h is None else min(max(int(phone_h), pr["floor"]), cap)
+    # A requested height is the height of the crop the card holds, so it is used as
+    # given; a card that does not fit is refused rather than fitted. The name of the
+    # profile is in the message because "the profile's phone_w" sends the reader
+    # tuning whichever one they have open.
+    if phone_h is None:
+        phone_h = cap
+    else:
+        phone_h = int(phone_h)
+        if phone_h > cap:
+            over = phone_h - cap
+            raise SystemExit(
+                "card height (%s): the crop needs %d px, this canvas has %d - over by "
+                "%d, with %d px of the %d px frame above the card. Narrow %s's phone_w "
+                "from %d to %d px, or shorten the caption until the card starts %d px "
+                "higher." % (profile, phone_h, cap, over, phone_top, H, profile,
+                             int(pr["phone_w"]),
+                             int(pr["phone_w"] * cap / float(phone_h)), over))
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
