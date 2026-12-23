@@ -7,6 +7,9 @@ name: Check
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
+  # So a red Check can be re-run on demand: a store-only commit touches none
+  # of the paths below, and a check you cannot re-run is a check you have to trust.
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

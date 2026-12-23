@@ -10,6 +10,8 @@ name: tests intact
 # engine/tools/test_deletion_check.py.
 
 on:
+  # Re-runnable on demand, like check.yml.
+  workflow_dispatch:
   push:
     branches: ['**']
   pull_request:
