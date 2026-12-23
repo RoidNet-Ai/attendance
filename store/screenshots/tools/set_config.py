@@ -50,6 +50,12 @@ SEARCH = {
     "claim_ar": "الخطة والمقاعد والتقييم في تطبيق واحد",
     "phone_top": 1080,
     "headline_size": 124,
+    # Apple's search-ad creative, which is its own size and not the app-store
+    # frame's: the search ad ships at 1290x2796 while the app-store set is
+    # 1320x2868. Taking the size from the apple profile made this follow the
+    # renderer instead of the store, so a re-render after the canvas moved would
+    # have quietly changed the search ad to the wrong size.
+    "size": (1290, 2796),
 }
 
 FEATURE = {
