@@ -8,7 +8,9 @@ last row is whole with the surface closing), **continuing** (both bands whole, t
 surface running past the bottom edge - a legitimate end, rule 15), **sliced** (a row,
 glyph or control with its bottom taken off - a defect), **unread**.
 
-Coverage: the two bands named in the `read` column, at 1:1, on the committed png. The
+Coverage: the two bands named in the `read` column, cut from the committed png and shown as a
+crop scaled to 860px wide (0.65x for a phone frame, 0.42x for iPad) - enough to see a glyph or a
+control with its edge taken off, not a 1:1 pixel read. The
 band between them was not read frame by frame; it is app content between the composer's
 headline and the card's last row, and the gate measures its size. A frame is clean *of
 the bands read*, which is what the column is for, so a later reader can audit the claim
