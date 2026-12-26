@@ -293,3 +293,126 @@ unit tests rather than capture harnesses, so they were never frame defects. The
 empirical answer arrives with giftplanner's next capture: if its frames come back
 byte-identical the removal was free, and if they move, the reader was wrong and
 one render said so.
+
+## 10. A frame that could not be measured is not a clean frame
+
+Three outcomes, three different outputs. A frame measured clean stays. A frame measured with a cut
+is re-cut or deleted. A frame that could not be measured keeps its pixels, is marked `UNVERIFIED`,
+and fails the run. The middle case must never be reported as the first: "14 of 15 pass" is a
+sentence that names what was measured, not what was skipped.
+
+Why it is a rule and not a preference, from 25 December:
+- the composer's ink rule is `luma < 200`, and the row icons in these apps are luma 216. A gap in
+  ink can hold five rows of the next icon, so "no ink at the edge" answered a question nobody asked.
+  The container question - does the surface under the last row close - is a pixel test on the last
+  twelve rows plus an eye on the frame.
+- three of five real cuts that day were content *continuing* past the edge, which a line test
+  passes. A check that only asks "is the last row complete" reports them clean.
+- two absence claims were nearly made on one source. An absence needs two: the git tree for a path,
+  pagination to exhaustion for a list, and the method named in the sentence.
+- the same day, an Arabic frame was reported fixed from a composite panel in which the next panel's
+  heading sat where the frame's bottom edge should have been. The rule that catches it: read the
+  committed png, find the last row inside the card that carries text, name that text, and count the
+  paper under it. A heading or a title as the last text means the frame is not fixed.
+
+Scriptable: the twelve-row pixel strip and the paper count under the last text row, per frame, in
+both languages, on the committed file rather than the render. Not scriptable: whether the last text
+is a heading, a title or a finished sentence - which is why the count and the name are reported
+together.
+
+## 11. A render is not proof until it repeats
+
+One render proves a frame was drawn once. It does not prove the frame is what the config produces,
+and it does not prove it is not damaged.
+
+Incident, 25 December, menopausetracker: a full render drew `app-store/ar/03` with a white block
+below the card - about card-width, flush to the canvas's bottom edge, on the frame's own background.
+The frame's config had not been touched in that run. The same config re-rendered byte-identical to
+the committed frame, and six narrower runs of the same five frames were identical to it too. One
+glitch in three full renders, so far.
+
+Cause: `chrome --headless=new --screenshot` with `--virtual-time-budget=1500` takes the picture when
+*virtual* time expires, which does not wait for an image decode or a compositor paint. A layer that
+has not painted is simply absent from the picture. A white block is visible and got caught. The same
+fault dropping a text layer produces a frame that is missing a line and looks like a perfectly
+legitimate crop - that is the version that ships.
+
+What to do:
+- the composer passes `--run-all-compositor-stages-before-draw`, which forces every compositor stage
+  to finish before the screenshot. Proved frame-neutral on the full set: byte-identical to the
+  committed frames with and without it.
+- a set that will ship is rendered three times, and all three must be byte-identical.
+- bytes are not the whole test: the number of text rows per frame must also be identical across the
+  three runs, because a dropped text layer changes the count without changing the rest.
+- a run that disagrees with the others is discarded, not committed, and the frame it disagreed on is
+  named in the report.
+
+## 12. An offset must land in a band that is blank in the capture
+
+A frame's offset is a row in the capture, and it is usually chosen by eye. The eye picks a row that
+looks blank in the region it is looking at, which is not the same as a row that is blank in the
+capture.
+
+Incident, 25 December, petrecords: five of twenty-four frames began on a half-glyph. `app-store/en/04`
+and `google-play/en/04` opened with "Setup" cut through; `app-store/ar/04` and `google-play/ar/04`
+with "الإعدادات" cut through; `ipad/ar/01` with "خط الصحة" cut through. The offsets for those captures
+landed inside the screen's own title. The title is the topmost ink in the capture, so the only blank
+band above it is the screen's own top margin - every other candidate is blank only because the ink
+that belongs there is above the crop.
+
+Why it survived: every check in this lane read the bottom of the card. A slice at the top of a card
+reads as a deliberate bleed - store art often bleeds the app under the headline - so the eye accepts
+it and the measurement never looked.
+
+What to do:
+- choose the offset from the capture's own ink bands, computed, not by eye.
+- read the TOP of every frame as well as the bottom: the first row inside the card that carries text,
+  and what it says. A half-glyph there is a defect, not a bleed.
+- when the offset is 0, say so and mean it: the card then starts at the screen's top edge and the
+  screen's own title is in the frame.
+
+## 13. The card is the canvas's visible line, not the composer's cap
+
+A card's height comes from the composer's cap, but the canvas can cut the card before the cap is
+reached, so the rows a frame actually shows are `min(card cap, canvas height - card top)`.
+
+Incident, 25 December, petrecords: after sizing cards to the cap, `ipad/en/02` still ended on a sliced
+"Weight check" row, because the iPad canvas cuts the card 48px before the card's own cap. Sizing to
+the cap alone leaves the clip 48px below where the frame really ends.
+
+Two more shapes of the same mistake, both measured on the same set:
+- passing the image's height as the card height without the profile's `phone_scale` made every card
+  clamp to the profile's floor: 454px of bare canvas under every frame.
+- passing it with the scale but no crop put the card's bottom 453px short of the canvas on
+  `app-store/en/03` - a slice traded for a hole, and neither is a frame.
+
+What to do:
+- read the cap back from the composer (`data-card-cap` in the HTML) rather than estimating it per
+  profile: the cap moves with the headline, because the card's top is clamped to a band.
+- compute the visible line, cut the capture to a blank row just above it, and pad the band's own
+  dominant colour up past it, so the clip lands in paper. One pixel is not the band: sampling the
+  centre pixel of a row a table crosses painted a dark olive strip under a card.
+- measure the committed png: the card must reach the canvas's last row, and the last row carrying
+  ink must have paper under it.
+
+## 14. "Dead space under the card" is not a signal until it has been read
+
+A scan that finds the card's bottom by walking the frame's centre column upward from the last
+light row reports two different things as one: bare canvas under a card that closed, and a dark
+app surface (a tab bar, a filled panel) sitting where the card continues. The second reads as
+canvas, so the number is not a defect count.
+
+Measured on 26 December, fourteen repos, 290 committed frames: the scan flagged 190 of them for
+"dead Npx under the card", from 9px to 642px. Read at 1:1, one flagged frame was real -
+kneerehab `google-play/ar/06`, where the card's rounded bottom edge is visible and about 240px of
+uniform navy canvas sits below it - and the mode is known to be false on frames whose bottom is a
+dark app surface.
+
+What to do:
+- use the paper count, not this: the number of rows between the last row carrying text and the
+  card's bottom. 0 to 8 rows is the slice signature and produced four real defects in one
+  morning; 40 or more is a clean end.
+- a dead-space number is a question to ask of that frame, never a verdict. Read the frame, then
+  say which of the two it was.
+- where the canvas is dark and the card's paper ends, the card's own rounded edge is the witness:
+  if it is visible, the card closed and what follows is canvas.
