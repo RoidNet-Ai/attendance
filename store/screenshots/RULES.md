@@ -416,3 +416,63 @@ What to do:
   say which of the two it was.
 - where the canvas is dark and the card's paper ends, the card's own rounded edge is the witness:
   if it is visible, the card closed and what follows is canvas.
+
+## 15. Two ways a frame can end, and only one of them is a defect
+
+A frame that ends on a card has two shapes, and they must not be treated alike.
+
+- **Sliced through content is a defect.** A text row, a glyph or a control with its bottom taken
+  off by the frame's edge. The reader cannot tell what the row said, and the frame looks like a
+  mistake even when the pixels above it are perfect. Fix the cut.
+- **A whole last row with the surface continuing is not a defect.** The last text row is complete
+  and the card, list or panel runs past the edge. A continuing surface is a normal scroll cue: the
+  frame is honest that there is more below. Ruled on 25 December for a list card and confirmed on
+  26 December for 34 attendance frames and both of ibsdiary's re-cut frames.
+
+So the nearest blank row is the right place to end a crop even when it sits inside a panel's
+padding, provided the content above it is whole. Do not hunt for a gap wide enough to be a
+"real" gap between elements: that chases a shape the standard does not require, and on the
+attendance set it would have re-cut 34 frames to satisfy a rule nobody had asked for.
+
+The check that separates them is the paper count, not the shape of the surface: 0 to 8 rows
+between the last inked row and the card's edge is a slice; 27 or more is a clean end.
+
+### Incident: the band has to be blank, not white
+
+Measured on attendance, 26 December. The first version of its composer port required the crop to
+end on a row whose own colour was paper. Three frames had no white row within 700 rows of their
+visible line, because the app's own screens are tinted there, so the search fell back to the last
+white row it could find and cut those frames 700 to 1200 px early. The result looked deliberate -
+a card closing well above the bottom edge, with a large empty band under it - which is exactly the
+shape that survives review.
+
+A blank band is the requirement; its colour becomes the padding. After the change every one of the
+34 frames ended within two rows of its visible line, and the padding matched the section it
+continued.
+
+## 16. A verdict is a claim about the bands that were read, and the record names them
+
+A frame is read at its two edges: the card top (200 px on a phone frame, 420 px on an iPad frame,
+where 200 px is only ~129 logical px) and the card bottom (170-200 px). The band between them is
+not read frame by frame; it is app content, and the size gate measures it.
+
+- The read record (per repo, `store/screenshots/READS.md`) carries a `read` column naming those
+  bands for every frame, so a verdict can be audited later instead of trusted.
+- The crops are cut at full resolution and displayed scaled to 860 px wide - 0.65x for a phone
+  frame, 0.42x for an iPad frame. That shows a glyph or a control with its edge taken off; it is
+  not a 1:1 pixel read and the record must not say it is.
+- **clean** means both bands are whole and the surface closes; **continuing** means both bands are
+  whole and the surface runs past the bottom edge (rule 15); **sliced** means a row, glyph or
+  control with its bottom or top taken off - a defect; **unread** means no line.
+
+Why the two edges and not the whole frame: every defect this lane has found has been at an edge -
+five sliced tops in petrecords, the cut rows in attendance and ibsdiary - and a whole-frame read at
+1:1 does not fit a 290-frame sweep. A whole-frame read is still the better read when a frame is
+being judged on layout rather than on its edges.
+
+### A test that was tried and did not become a rule
+
+Measuring each frame's first ink row and the height of its first ink block, and flagging anything
+under 30 px, was tried on 340 frames on 26 December. It flagged 253 of them, including frames that
+had just been read clean by eye (attendance google-play/ar headlines measured as 5 px blocks). Too
+noisy to stand behind, so it is not a rule and it counts as no coverage at all.
