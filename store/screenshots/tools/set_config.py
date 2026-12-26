@@ -99,3 +99,46 @@ OFFSETS = {
 # render.py applies the offset the way this says; checks/shot_units.py in
 # roidnet-workflows fails an app whose declaration and mechanism disagree.
 OFFSET_UNIT = "logical_px"
+
+
+
+# Per-frame bottom crop (row in the capture) and the row the pad reaches. The cut lands in
+# the nearest blank band at or below the frame's visible line, whatever the band's colour;
+# the pad repeats it, so the clip never lands on a glyph and a tinted section still reads
+# as a section.
+BOTTOMS = {
+    ('apple', 'home', 'en'): (2151, 2152),
+    ('apple', 'plan', 'en'): (2155, 2156),
+    ('apple', 'seating', 'en'): (2155, 2156),
+    ('apple', 'rubric', 'en'): (2155, 2156),
+    ('apple', 'calc', 'en'): (2155, 2156),
+    ('apple', 'tools', 'en'): (2155, 2156),
+    ('apple', 'add_line', 'en'): (2155, 2156),
+    ('apple', 'export_screen', 'en'): (2155, 2156),
+    ('apple', 'settings', 'en'): (2121, 2142),
+    ('apple', 'home', 'ar'): (2155, 2156),
+    ('apple', 'plan', 'ar'): (2155, 2156),
+    ('apple', 'seating', 'ar'): (2155, 2156),
+    ('apple', 'rubric', 'ar'): (2156, 2157),
+    ('apple', 'calc', 'ar'): (2155, 2156),
+    ('apple', 'tools', 'ar'): (2153, 2178),
+    ('apple', 'add_line', 'ar'): (2155, 2156),
+    ('apple', 'export_screen', 'ar'): (2155, 2156),
+    ('apple', 'settings', 'ar'): (2155, 2156),
+    ('play', 'home', 'en'): (1630, 1631),
+    ('play', 'plan', 'en'): (1630, 1631),
+    ('play', 'seating', 'en'): (1619, 1620),
+    ('play', 'rubric', 'en'): (1630, 1631),
+    ('play', 'calc', 'en'): (1630, 1631),
+    ('play', 'tools', 'en'): (1630, 1631),
+    ('play', 'add_line', 'en'): (1630, 1631),
+    ('play', 'export_screen', 'en'): (1611, 1615),
+    ('play', 'home', 'ar'): (1630, 1631),
+    ('play', 'plan', 'ar'): (1630, 1631),
+    ('play', 'seating', 'ar'): (1612, 1617),
+    ('play', 'rubric', 'ar'): (1638, 1639),
+    ('play', 'calc', 'ar'): (1630, 1631),
+    ('play', 'tools', 'ar'): (1641, 1648),
+    ('play', 'add_line', 'ar'): (1630, 1631),
+    ('play', 'export_screen', 'ar'): (1608, 1617),
+}

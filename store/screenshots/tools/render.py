@@ -10,7 +10,7 @@ Reads captures from <repo>/test/goldens and fonts from <repo>/assets/fonts,
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys
+import argparse, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -42,6 +42,7 @@ def shot(html, path, size):
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1",
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                    "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=1500", "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
     if not os.path.exists(path):
@@ -66,13 +67,46 @@ def frame(shot_cfg, lang, out, profile="apple"):
     src = os.path.join(ROOT, "test", "goldens", capture + ("_ar" if lang == "ar" else "") + ".png")
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
-    shift = "margin-top:-%dpx;" % offset if offset else ""
-    inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+    # The offset is a row in the CAPTURE and the crop happens in pixels before the card
+    # is built. As a css negative margin it shifted the image by `offset` css px inside a
+    # 396-wide space the card then scales by ~3, so the real cut sat at about 2.95 x the
+    # configured row - the frame showed a different part of the screen than the config named.
+    #
+    # The bottom is a measured row in a blank band of this capture and the card is padded
+    # past its cap with that band's colour, so the clip that used to land on a text row
+    # lands in paper. Without phone_h the composer clamped every card to its cap and cut
+    # whatever row sat there: that is "By row / Row 1: 2 seated" cut in google-play/en/03
+    # and the digits cut in google-play/ar/04.
+    bottom, target = None, None
+    key_b = (profile, capture, "en" if lang == "en" else "ar")
+    if key_b in getattr(cfg, "BOTTOMS", {}):
+        bottom, target = cfg.BOTTOMS[key_b]
+    if offset or bottom:
+        from PIL import Image
+        from collections import Counter
+        cropped = os.path.join(tempfile.gettempdir(),
+                               "att_crop_%s_%s_%s_%d.png" % (profile, capture, lang, offset or 0))
+        im = Image.open(src)
+        box = im.crop((0, offset or 0, im.width, bottom or im.height))
+        if target and box.height < target - (offset or 0):
+            band = Counter([box.getpixel((x, box.height - 1))
+                            for x in range(0, box.width, 3)]).most_common(1)[0][0]
+            pad = Image.new("RGB", (box.width, target - (offset or 0)), band)
+            pad.paste(box, (0, 0))
+            box = pad
+        box.save(cropped)
+        src = cropped
+    inner = ("<div style='line-height:0'><img src='file://%s' "
+             "style='display:block;width:396px'></div>" % src)
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile)
+    import re as _re
+    _cap = float(_re.search(r'data-card-cap="([0-9.]+)"', html).group(1))
+    html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
+                               motif=cfg.APP["motif"], profile=profile,
+                               phone_h=int(_cap))
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
