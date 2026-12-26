@@ -15,7 +15,7 @@ val admobAppId: String =
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") }
-        run {
+        ?: run {
                 // Google's test publisher is only ever a debug or proof fallback. A release
                 // build that resolves to it ships test ads, earns nothing and looks fine, so
                 // it fails here unless the build explicitly opts in. Pass -PallowTestAdmob=true
