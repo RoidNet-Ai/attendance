@@ -15,8 +15,6 @@ band between them was not read frame by frame; it is app content between the com
 headline and the card's last row, and the gate measures its size. A frame is clean *of
 the bands read*, which is what the column is for, so a later reader can audit the claim
 rather than trust it.
-is whole and the surface runs past the edge - a legitimate end, rule 15), **sliced** (a row,
-glyph or control with its bottom taken off - a defect), **unread**.
 
 | frame | reader | date | read | verdict | note |
 |---|---|---|---|---|---|
