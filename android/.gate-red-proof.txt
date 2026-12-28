@@ -1,0 +1,2 @@
+This file exists only to make the shared check run on this repo's own tree.
+It carries no code; the branch and this file are deleted after the run.
