@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../core/clock.dart' as clock;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -10,6 +11,7 @@ import '../core/ads/fullscreen_ads.dart';
 import '../core/ads/native_ad_card.dart';
 import '../core/ads/rewarded_ad.dart';
 import '../core/billing.dart';
+import '../core/l10n.dart' show countedNoun;
 import '../core/theme.dart';
 import '../data/store.dart';
 import 'paywall.dart';
@@ -34,7 +36,7 @@ const _statusColors = <String, Color>{
 };
 
 class _AttendancePageState extends State<AttendancePage> {
-  DateTime _day = DateTime.now();
+  DateTime _day = clock.now();
   String? _className;
   String _query = '';
   bool _showFirstHelp = false;
@@ -82,14 +84,14 @@ class _AttendancePageState extends State<AttendancePage> {
       return;
     }
     await c.saveRecord({
-      'id': 'att-${DateTime.now().microsecondsSinceEpoch}-$student',
+      'id': 'att-${clock.now().microsecondsSinceEpoch}-$student',
       'student': student,
       'class': className,
       'date': _dayKey,
       'status': status,
       'minutesLate': status == 'late' ? 5 : 0,
       'notified': false,
-      'createdAt': DateTime.now().toIso8601String(),
+      'createdAt': clock.now().toIso8601String(),
     });
     await c.ensureOnRoster(student);
   }
@@ -304,7 +306,7 @@ class _AttendancePageState extends State<AttendancePage> {
     String? statusOf(String student) {
       for (final r in c.records) {
         if ('${r['student']}' == student &&
-            '${r['class']}' == selectedClass &&
+            (selectedClass == null || '${r['class']}' == selectedClass) &&
             '${r['date']}' == _dayKey) {
           return '${r['status']}';
         }
@@ -417,6 +419,20 @@ class _AttendancePageState extends State<AttendancePage> {
                         ),
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  countedNoun(
+                    c.arabic,
+                    'registerStart',
+                    c.rosterNames
+                        .where((n) => statusOf(n) == null)
+                        .length,
+                  ),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 14),

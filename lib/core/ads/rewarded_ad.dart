@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../clock.dart' as clock;
 
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -57,7 +58,7 @@ class RewardedAds {
       _cached = null;
       cached.fullScreenContentCallback = FullScreenContentCallback(
         onAdDismissedFullScreenContent: (ad) {
-          AdsInit.lastFullscreenDismissedAt = DateTime.now();
+          AdsInit.lastFullscreenDismissedAt = clock.now();
           ad.dispose();
           if (!done.isCompleted) done.complete(earned);
           preload();
@@ -86,7 +87,7 @@ class RewardedAds {
             debugPrint('${AdsInit.logTag}: rewarded loaded');
             ad.fullScreenContentCallback = FullScreenContentCallback(
               onAdDismissedFullScreenContent: (ad) {
-                AdsInit.lastFullscreenDismissedAt = DateTime.now();
+                AdsInit.lastFullscreenDismissedAt = clock.now();
                 ad.dispose();
                 finish(earned);
               },

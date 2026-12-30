@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'core/clock.dart' as clock;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -64,9 +65,9 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
-    if (!resumed) _backgroundAt = DateTime.now();
+    if (!resumed) _backgroundAt = clock.now();
     if (resumed && !_resumed && _backgroundAt != null) {
-      FullscreenAds.maybeShowAppOpen(DateTime.now().difference(_backgroundAt!));
+      FullscreenAds.maybeShowAppOpen(clock.now().difference(_backgroundAt!));
     }
     if (resumed != _resumed) setState(() => _resumed = resumed);
   }
@@ -193,7 +194,7 @@ class _RootShellState extends State<RootShell> {
           setState(() => _index = 0);
           return;
         }
-        final now = DateTime.now();
+        final now = clock.now();
         if (_lastBack != null &&
             now.difference(_lastBack!) < const Duration(seconds: 2)) {
           SystemNavigator.pop();

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../clock.dart' as clock;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
@@ -55,7 +56,7 @@ class FullscreenAds {
         onAdLoaded: (ad) {
           debugPrint('${AdsInit.logTag}: appOpen loaded');
           _appOpen = ad;
-          _appOpenLoadedAt = DateTime.now();
+          _appOpenLoadedAt = clock.now();
         },
         onAdFailedToLoad: (error) => debugPrint(
             '${AdsInit.logTag}: appOpen load failed ${error.code}'),
@@ -67,7 +68,7 @@ class FullscreenAds {
     if (!_eligible || _showing) return;
     final last = _lastInterstitialShownAt;
     if (last != null &&
-        DateTime.now().difference(last) < const Duration(minutes: 3)) {
+        clock.now().difference(last) < const Duration(minutes: 3)) {
       return;
     }
     final ad = _interstitial;
@@ -77,10 +78,10 @@ class FullscreenAds {
     }
     _interstitial = null;
     _showing = true;
-    _lastInterstitialShownAt = DateTime.now();
+    _lastInterstitialShownAt = clock.now();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
-        AdsInit.lastFullscreenDismissedAt = DateTime.now();
+        AdsInit.lastFullscreenDismissedAt = clock.now();
         _showing = false;
         ad.dispose();
         _loadInterstitial();
@@ -108,7 +109,7 @@ class FullscreenAds {
     }
     final dismissed = AdsInit.lastFullscreenDismissedAt;
     if (dismissed != null &&
-        DateTime.now().difference(dismissed) < const Duration(seconds: 30)) {
+        clock.now().difference(dismissed) < const Duration(seconds: 30)) {
       debugPrint('${AdsInit.logTag}: appOpen cooldown after fullscreen ad');
       return;
     }
@@ -119,7 +120,7 @@ class FullscreenAds {
       _loadAppOpen();
       return;
     }
-    if (DateTime.now().difference(loadedAt) > const Duration(hours: 4)) {
+    if (clock.now().difference(loadedAt) > const Duration(hours: 4)) {
       ad.dispose();
       _appOpen = null;
       _loadAppOpen();
@@ -129,7 +130,7 @@ class FullscreenAds {
     _showing = true;
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
-        AdsInit.lastFullscreenDismissedAt = DateTime.now();
+        AdsInit.lastFullscreenDismissedAt = clock.now();
         _showing = false;
         ad.dispose();
         _loadAppOpen();

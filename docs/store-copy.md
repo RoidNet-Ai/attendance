@@ -39,6 +39,8 @@ The teacher kit is still here: the week plan with minutes per day, classroom sea
 
 Your data stays on your phone.
 
+The free version keeps 300 register entries. Pro removes ads and lifts that limit.
+
 Arabic:
 
 سجّل الحضور في ثوانٍ. اضغط حاضر أو غائب أو متأخر أو بعذر بجانب كل اسم، وتتحدث النسبة وتنبيهات الغياب فورًا.
@@ -56,6 +58,8 @@ Arabic:
 - العربية والإنجليزية، دون إنترنت، وبلا حساب
 
 بياناتك تبقى على هاتفك.
+
+تحفظ النسخة المجانية 300 سجل حضور. تزيل النسخة الكاملة الإعلانات وترفع هذا الحد.
 
 ## App Store
 
