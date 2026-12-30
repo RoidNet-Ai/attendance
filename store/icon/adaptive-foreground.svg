@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <defs>
+    <clipPath id="cardClip"><rect x="152" y="168" width="720" height="688" rx="104"/></clipPath>
+  </defs>
+  <rect x="152" y="168" width="720" height="688" rx="104" fill="#FAF6EF"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="152" y="168" width="720" height="150" fill="#2F6B63"/>
+    <rect x="336" y="126" width="44" height="100" rx="22" fill="#8A3B2E"/>
+    <rect x="644" y="126" width="44" height="100" rx="22" fill="#8A3B2E"/>
+  </g>
+  <g clip-path="url(#cardClip)">
+  <path d="M700 243l30 32 58-66" fill="none" stroke="#FAF6EF" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="336" cy="590" r="80" fill="#8A3B2E"/>
+  <path d="M196 856c0-77 63-140 140-140s140 63 140 140z" fill="#8A3B2E"/>
+  <circle cx="566" cy="612" r="58" fill="#2F6B63"/>
+  <path d="M452 856c0-63 51-114 114-114s114 51 114 114z" fill="#2F6B63"/>
+  <circle cx="762" cy="612" r="58" fill="#8A3B2E"/>
+  <path d="M648 856c0-63 51-114 114-114s114 51 114 114z" fill="#8A3B2E"/>
+  </g>
+</svg>

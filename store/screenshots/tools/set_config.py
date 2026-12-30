@@ -16,21 +16,21 @@ APP = {
     "palette": dict(primary="#8A3B2E", paper="#FAF6EF", accent="#2F6B63", ink="#20201C"),
     "motif": "notebook",
     # The commit whose test/goldens the current set was drawn from.
-    "captures_commit": "318c266",
+    "captures_commit": "237a3c7",
 }
 
 # capture, offset, caption en, caption ar
 APPLE = [
     ("home",          0, "The register takes minutes, the attendance rate is already worked out",
                           "السجل دقائق، ونسبة الحضور محسوبة سلفاً"),
+    ("calc",          0, "The rate, worked out while you mark",
+                          "النسبة تُحسب وأنت تسجّل"),
     ("plan",          0, "The week adds up before you commit to it",
                           "الأسبوع يُجمع قبل أن تلتزم به"),
     ("seating",       0, "The pair that must not sit together is flagged first",
                           "الثنائي الممنوع يُنبَّه إليه قبل الطباعة"),
     ("rubric",        0, "A mark that shows the sum behind it",
                           "درجة تُظهر الحساب الذي جاءت منه"),
-    ("calc",          0, "The rate, worked out while you mark",
-                          "النسبة تُحسب وأنت تسجّل"),
     ("tools",         0, "Eight calculators, and no spreadsheet",
                           "ثماني حاسبات، بلا جداول"),
     ("add_line",      0, "Present, late, absent, excused, in one pass",
@@ -107,6 +107,12 @@ OFFSET_UNIT = "logical_px"
 # the pad repeats it, so the clip never lands on a glyph and a tinted section still reads
 # as a section.
 BOTTOMS = {
+    # signature: the register grid runs to the bottom of its capture, so the cut
+    # lands in the flat paper band between grid rows, measured per language.
+    ('apple', 'signature', 'en'): (2151, 2152),
+    ('apple', 'signature', 'ar'): (2099, 2100),
+    ('play', 'signature', 'en'): (1623, 1624),
+    ('play', 'signature', 'ar'): (1571, 1572),
     ('apple', 'home', 'en'): (2151, 2152),
     ('apple', 'plan', 'en'): (2155, 2156),
     ('apple', 'seating', 'en'): (2155, 2156),
