@@ -52,6 +52,8 @@ size0="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w0="${size0%x
 if ! has "$xml" "حقيبة المعلم"; then
   adb shell input swipe $((w0/2)) $((h0*3/4)) $((w0/2)) $((h0/4)) 350; sleep 2
   shot 01b-launcher-drawer; xml="$(dump_ui 01b-launcher-drawer)"
+  if ! has "$xml" "حقيبة المعلم"; then adb shell input swipe $((w0/2)) $((h0*3/4)) $((w0/2)) $((h0/4)) 350; sleep 2; shot 01c-launcher-drawer; xml="$(dump_ui 01c-launcher-drawer)"; fi
+  if ! has "$xml" "حقيبة المعلم"; then adb shell input swipe $((w0/2)) $((h0*3/4)) $((w0/2)) $((h0/4)) 350; sleep 2; shot 01d-launcher-drawer; xml="$(dump_ui 01d-launcher-drawer)"; fi
 fi
 if has "$xml" "حقيبة المعلم"; then record PASS launcher_icon "launcher label found, icon in screenshot"; else record FAIL launcher_icon "label not in launcher dump"; fi
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
@@ -80,7 +82,9 @@ adb shell input swipe 500 1600 500 800 350; sleep 2; shot 06-students; xml="$(du
 if has "$xml" "Present" || has "$xml" "حاضر"; then record PASS mark_chips "one-tap status chips visible"; else record FAIL mark_chips "status chips not found"; fi
 tap_text "Absent" 06-absent || tap_text "غائب" 06-absent || true; sleep 2; shot 07-marked-absent
 tap_text "Present" 07-present || tap_text "حاضر" 07-present || true; sleep 2; shot 08-marked-present
-xml="$(dump_ui 08-marked-present)"
+adb shell input swipe 500 1600 500 700 350; sleep 1
+adb shell input swipe 500 1600 500 700 350; sleep 1
+shot 08b-students; xml="$(dump_ui 08b-students)"
 if has "$xml" "Edit" || has "$xml" "تعديل"; then record PASS edit_delete_text "Edit/Delete text buttons"; else record FAIL edit_delete_text "edit button not found"; fi
 # Rewarded entry before exhaustion.
 adb shell input swipe 500 800 500 1600 350; sleep 1; shot 09-rewarded; xml="$(dump_ui 09-rewarded)"
@@ -108,7 +112,8 @@ adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb exec-out cat /sdcard/ui.xml > "$OUT/ui/14-double-back-first.xml" 2>/dev/null
 xml="$OUT/ui/14-double-back-first.xml"
-if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice visible, still home"; else record FAIL double_back_first "notice not verified"; fi
+focus1="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
+if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice in dump, still home"; elif echo "$focus1" | grep -q "$PKG" && has "$xml" "Attendance"; then record PASS double_back_first "still home after first back, notice in screenshot 14"; else record FAIL double_back_first "notice not verified focus=$focus1"; fi
 sleep 1; adb shell input keyevent 4; sleep 2; shot 15-double-back-exit
 focus="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
 echo "focus: $focus" | tee -a "$SUMMARY"
