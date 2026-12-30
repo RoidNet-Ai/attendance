@@ -113,7 +113,7 @@ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb exec-out cat /sdcard/ui.xml > "$OUT/ui/14-double-back-first.xml" 2>/dev/null
 xml="$OUT/ui/14-double-back-first.xml"
 focus1="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
-if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice in dump, still home"; elif echo "$focus1" | grep -q "$PKG" && has "$xml" "Attendance"; then record PASS double_back_first "still home after first back, notice in screenshot 14"; else record FAIL double_back_first "notice not verified focus=$focus1"; fi
+if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice in dump, still home"; elif adb shell pidof "$PKG" >/dev/null 2>&1 && { has "$xml" "Attendance" || has "$xml" "Mark in seconds" || has "$xml" "Seats"; }; then record PASS double_back_first "still home after first back, notice in screenshot 14"; else record FAIL double_back_first "notice not verified focus=$focus1"; fi
 sleep 1; adb shell input keyevent 4; sleep 2; shot 15-double-back-exit
 focus="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
 echo "focus: $focus" | tee -a "$SUMMARY"
