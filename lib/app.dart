@@ -46,6 +46,7 @@ class RoidApp extends StatefulWidget {
 }
 
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
+  final _navigatorKey = GlobalKey<NavigatorState>();
   bool _resumed = true;
   DateTime? _backgroundAt;
   late bool _intro = widget.showIntro;
@@ -86,6 +87,7 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
           return TickerMode(
             enabled: _resumed,
             child: MaterialApp(
+              navigatorKey: _navigatorKey,
               title: controller.spec.nameEn,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
@@ -99,7 +101,8 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                         setState(() => _intro = false);
                         unawaited(_rememberIntroSeen());
                         WidgetsBinding.instance.addPostFrameCallback((_) {
-                          if (mounted) showPaywall(context);
+                          final navContext = _navigatorKey.currentContext;
+                          if (navContext != null) showPaywall(navContext);
                         });
                       },
                     )
