@@ -39,7 +39,7 @@ The teacher kit is still here: the week plan with minutes per day, classroom sea
 
 Your data stays on your phone.
 
-The free version keeps 300 register entries. Pro removes ads and lifts that limit.
+The basic version keeps 300 register entries. Pro removes ads and lifts that limit.
 
 Arabic:
 
