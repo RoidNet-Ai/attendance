@@ -1,11 +1,16 @@
 import 'dart:async';
+import 'core/clock.dart' as clock;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/theme.dart';
 import 'data/store.dart';
+import 'ui/attendance_page.dart';
 import 'ui/home_page.dart';
+import 'ui/paywall.dart';
+import 'core/ads/fullscreen_ads.dart';
+import 'package:flutter/services.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
 import 'ui/plan_page.dart';
@@ -42,6 +47,7 @@ class RoidApp extends StatefulWidget {
 
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   bool _resumed = true;
+  DateTime? _backgroundAt;
   late bool _intro = widget.showIntro;
 
   @override
@@ -59,6 +65,10 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
+    if (!resumed) _backgroundAt = clock.now();
+    if (resumed && !_resumed && _backgroundAt != null) {
+      FullscreenAds.maybeShowAppOpen(clock.now().difference(_backgroundAt!));
+    }
     if (resumed != _resumed) setState(() => _resumed = resumed);
   }
 
@@ -88,6 +98,9 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                       onDone: () {
                         setState(() => _intro = false);
                         unawaited(_rememberIntroSeen());
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted) showPaywall(context);
+                        });
                       },
                     )
                   : const RootShell(),
@@ -152,6 +165,7 @@ class _ExampleBanner extends StatelessWidget {
 
 class _RootShellState extends State<RootShell> {
   int _index = 0;
+  DateTime? _lastBack;
 
   @override
   Widget build(BuildContext context) {
@@ -160,6 +174,7 @@ class _RootShellState extends State<RootShell> {
     // words and the glyphs; no app inherits another app's five tabs.
     final tabs = c.spec.tabs;
     Widget pageFor(String id) => switch (id) {
+          'attendance' => const AttendancePage(),
           'records' => const RecordsPage(),
           'library' => const LibraryPage(),
           'tools' => const ToolsPage(),
@@ -171,7 +186,29 @@ class _RootShellState extends State<RootShell> {
         };
     final pages = [for (final t in tabs) pageFor(t.id)];
     final index = _index < pages.length ? _index : 0;
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (index != 0) {
+          setState(() => _index = 0);
+          return;
+        }
+        final now = clock.now();
+        if (_lastBack != null &&
+            now.difference(_lastBack!) < const Duration(seconds: 2)) {
+          SystemNavigator.pop();
+          return;
+        }
+        _lastBack = now;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(c.strings.t('exitAgain')),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      },
+      child: Scaffold(
       body: Column(
         children: [
           if (c.examplesActive) _ExampleBanner(controller: c),
@@ -194,6 +231,7 @@ class _RootShellState extends State<RootShell> {
               label: t.label(c.arabic),
             ),
         ],
+      ),
       ),
     );
   }

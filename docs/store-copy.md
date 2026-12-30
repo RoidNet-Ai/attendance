@@ -16,48 +16,50 @@ as it stands; nothing here is a translation of a block that will be rewritten.
 
 ### Short description (limit 80)
 
-    EN  The week plan, the seating and the marking, in one app.
-    AR  خطة الأسبوع والجلوس والتقييم في تطبيق واحد.
+    EN  Attendance in seconds, with plan, seats and marking.
+    AR  الحضور في ثوانٍ، مع الخطة والمقاعد والتقييم.
 
 ### Full description (limit 4000)
 
 English:
 
-Teacher Kit is three things a teacher does every week, in one app: the plan, the seating, and the marking.
+Mark attendance in seconds. Tap Present, Absent, Late or Excused beside each name, and the rate and absence warnings update at once.
 
-The plan holds a unit as lessons with an objective, a standard, the resources and the homework each one needs, and shows the week with the minutes each day runs to. Copy last week's plan and change what moved.
+Keep every class in one place. Add students one by one or paste many names at once. Search a student, edit or delete any name, and share a clear report.
 
-The seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend. It also prints one card per student, four to a row, sorted by row and seat, which is what Monday morning actually asks for: cut, and walk the room.
+See the month at a glance. Each day shows how many students were present, and students who miss too often are flagged early.
 
-The rubric is the marking grid: criteria down the side, four bands across, a weight for each. The weighted total is printed with its own arithmetic beside it, which is what a mark has to have when a student or a parent asks.
+The teacher kit is still here: the week plan with minutes per day, classroom seating with keep-apart and front-row warnings, and marking with a weighted total that shows its arithmetic.
 
-- One home that shows today: the lessons and the minutes they run
-- Week plan with minutes per day and copy last week's plan
-- Seating grid with keep-apart and front-row warnings, and the room counted
-- Seat cards printed one per student, four to a row, sorted by row and seat
-- Rubric with a weighted total and the sum that produced it
+- One-tap attendance for every class
+- Attendance rate and absence warnings
+- Month view and shareable report
+- Week plan, seating and marking
 - Arabic and English, offline, no account
 
-The app keeps 300 register entries, which is one class of thirty marked for two weeks. The plan, the seating and the rubric are not capped. The one-time Pro unlock removes the ads and lifts the register limit.
+Your data stays on your phone.
+
+The basic version keeps 300 register entries. Pro removes ads and lifts that limit.
 
 Arabic:
 
-حقيبة المعلم ثلاث مهام يقوم بها المعلم كل أسبوع في تطبيق واحد: الخطة، والجلوس، والتقييم.
+سجّل الحضور في ثوانٍ. اضغط حاضر أو غائب أو متأخر أو بعذر بجانب كل اسم، وتتحدث النسبة وتنبيهات الغياب فورًا.
 
-تحفظ الخطة الوحدة دروساً، لكل درس هدفه ومعياره وموارده وواجبه، وتعرض الأسبوع بدقائق كل يوم. انسخ خطة الأسبوع الماضي وغيّر ما تغيّر.
+احتفظ بكل صف في مكان واحد. أضف الطلاب واحدًا واحدًا أو الصق أسماء كثيرة مرة واحدة. ابحث عن طالب، وعدّل أو احذف أي اسم، وشارك تقريرًا واضحًا.
 
-يرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه. وتطبع بطاقة لكل طالب، أربعاً في السطر، مرتّبة بالصف ثم بالمقعد، وهو ما يطلبه صباح الاثنين فعلاً: قصّ، ثم جولة على الغرفة.
+شاهد الشهر كله بنظرة واحدة. يعرض كل يوم عدد الحاضرين، ويظهر تنبيه مبكر للطالب الذي يتكرر غيابه.
 
-وسلّم التقييم شبكة التصحيح: المعايير في جانب، وأربعة مستويات في الأعلى، ووزن لكل معيار. ويُطبع المجموع الموزون ومعه حسابه، وهو ما تحتاجه الدرجة إذا سأل طالب أو والد.
+حقيبة المعلم موجودة أيضًا: خطة الأسبوع مع دقائق كل يوم، ومقاعد الصف مع تنبيهات الفصل والصف الأول، والتقييم مع مجموع موزون يعرض حسابه.
 
-- شاشة واحدة تعرض اليوم: الدروس ودقائقها
-- خطة أسبوعية بدقائق كل يوم ونسخ خطة الأسبوع الماضي
-- شبكة جلوس بتحذيرات التفريق والمقدمة، والغرفة محسوبة
-- بطاقات مقاعد تُطبع واحدة لكل طالب، أربعاً في السطر، مرتّبة بالصف والمقعد
-- سلّم تقييم بمجموع موزون والمجموع الذي أنتجه
+- حضور بضغطة واحدة لكل صف
+- نسبة الحضور وتنبيهات الغياب
+- عرض الشهر وتقرير للمشاركة
+- خطة الأسبوع والمقاعد والتقييم
 - العربية والإنجليزية، دون إنترنت، وبلا حساب
 
-يحفظ التطبيق 300 قيد في السجل، وهي حصة صف من ثلاثين يُعلَّم لأسبوعين. وخطة الدروس والجلوس وسلّم التقييم بلا حد. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع حد السجل.
+بياناتك تبقى على هاتفك.
+
+تحفظ النسخة الأساسية 300 سجل حضور. تزيل النسخة الكاملة الإعلانات وترفع هذا الحد.
 
 ## App Store
 
@@ -68,18 +70,18 @@ Arabic:
 
 ### Subtitle (limit 30)
 
-    EN  Plans, seating and rubrics
-    AR  خطط ومقاعد وسلالم تقييم
+    EN  Attendance, plan and seats
+    AR  الحضور والخطة والمقاعد
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  planner,lessons,rubric,register,attendance,grades,marking,objectives,standards,curriculum,offline
-    AR  مخطط,دروس,تصحيح,أهداف,معايير,منهج,واجب,طلاب,دون,إنترنت,عربي
+    EN  attendance,register,teacher,class,students,absent,planner,seating,rubric,offline
+    AR  حضور,غياب,معلم,صف,طلاب,سجل,خطة,مقاعد,تقييم,مدرسة
 
 ### Promotional text (limit 170, changeable without a new build)
 
-    EN  The week plan, the seating that flags a keep-apart pair, and the weighted rubric, printed and ready for Monday.
-    AR  خطة الأسبوع، والجلوس الذي ينبّه إلى ثنائي يجب تفريقه، وسلّم التقييم الموزون، مطبوعة وجاهزة للاثنين.
+    EN  Mark attendance with one tap. Rates, warnings, month view, plan, seats and marking.
+    AR  سجّل الحضور بضغطة واحدة. النسبة والتنبيهات وعرض الشهر والخطة والمقاعد والتقييم.
 
 ### Description
 
@@ -100,10 +102,10 @@ list of every app, and it is what the per-app page points to at the end.
 
 ## Declarations on the store page
 
-- Contains ads: yes, a banner. It is non-personalised only, and the app requests
-  no tracking permission, so the page states no tracking and no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the register limit.
+- Contains ads: yes, banner, interstitial, app open, native and rewarded.
+  Non-personalised only, no tracking permission, no ATT prompt.
+- In-app purchases: pro_weekly, pro_monthly, pro_yearly, pro_lifetime and
+  discount yearly/lifetime. Pro removes ads and lifts the register limit.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
