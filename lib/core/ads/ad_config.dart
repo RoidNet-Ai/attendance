@@ -84,7 +84,7 @@ class AdConfig {
     'ca-app-pub-3940256099942544/4411468910',
   );
   static String get appOpenUnitId => _pick(
-    isIos ? _iosAppOpen : _androidAppOpen,
+    isIos ? _iosAppOpen : (_androidAppOpen.isNotEmpty ? _androidAppOpen : _androidAppOpenAlt),
     'ca-app-pub-3940256099942544/9257395921',
     'ca-app-pub-3940256099942544/5575463023',
   );
