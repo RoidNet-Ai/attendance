@@ -400,6 +400,7 @@ class AppController extends ChangeNotifier {
       prefs,
     );
     controller.language = prefs.getString('language') ?? 'system';
+    controller.rewardBonus = prefs.getInt('reward_bonus') ?? 0;
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
@@ -1201,7 +1202,16 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  int rewardBonus = 0;
+  int get effectiveFreeLimit => spec.freeLimit + rewardBonus;
+  bool get atFreeLimit => records.length >= effectiveFreeLimit;
+
+  /// A rewarded video adds room; it never removes the free tier.
+  Future<void> addRewardBonus(int n) async {
+    rewardBonus += n;
+    await _prefs.setInt('reward_bonus', rewardBonus);
+    notifyListeners();
+  }
 
   // Checklist progress -----------------------------------------------------
 

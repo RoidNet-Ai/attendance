@@ -4,9 +4,9 @@
   "nameEn": "Teacher Kit: Plan, Seat, Mark",
   "nameAr": "حقيبة المعلم: خطط ومقاعد",
   "shortNameEn": "Teacher Kit",
-  "taglineEn": "The week plan, the seating and the marking, in one place",
-  "taglineAr": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
-  "descriptionEn": "Teacher Kit is three things a teacher does every week, in one app: the plan, the seating, and the marking.\n\nThe plan holds a unit as lessons with an objective, a standard, the resources and the homework each one needs, and shows the week with the minutes each day runs to. Copy last week's plan and change what moved.\n\nThe seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend. It also prints one card per student, four to a row, sorted by row and seat, which is what Monday morning actually asks for: cut, and walk the room.\n\nThe rubric is the marking grid: criteria down the side, four bands across, a weight for each. The weighted total is printed with its own arithmetic beside it, which is what a mark has to have when a student or a parent asks.\n\n- One home that shows today: the lessons and the minutes they run\n- Week plan with minutes per day and copy last week's plan\n- Seating grid with keep-apart and front-row warnings, and the room counted\n- Seat cards printed one per student, four to a row, sorted by row and seat\n- Rubric with a weighted total and the sum that produced it\n- Arabic and English, offline, no account\n\nThe app keeps 300 register entries, which is one class of thirty marked for two weeks. The plan, the seating and the rubric are not capped. The one-time Pro unlock removes the ads and lifts the register limit.",
+  "taglineEn": "Attendance first, with the week plan, seating and marking",
+  "taglineAr": "الحضور أولًا، مع خطة الأسبوع والمقاعد والتقييم",
+  "descriptionEn": "Mark attendance in seconds. Tap Present, Absent, Late or Excused beside each name, and the rate and absence warnings update at once.\n\nKeep every class in one place. Add students one by one or paste many names at once. Search a student, edit or delete any name, and share a clear report.\n\nSee the month at a glance. Each day shows how many students were present, and students who miss too often are flagged early.\n\nThe teacher kit is still here: the week plan with minutes per day, classroom seating with keep-apart and front-row warnings, and marking with a weighted total that shows its arithmetic.\n\n- One-tap attendance for every class\n- Attendance rate and absence warnings\n- Month view and shareable report\n- Week plan, seating and marking\n- Arabic and English, offline, no account\n\nYour data stays on your phone.",
   "readmeEn": "Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.",
   "motif": "notebook",
   "homeVariant": "grid",
@@ -333,9 +333,9 @@
   "signature": "registergrid",
   "tabs": [
     {
-      "id": "home",
-      "labelEn": "Register",
-      "labelAr": "السجل",
+      "id": "attendance",
+      "labelEn": "Attendance",
+      "labelAr": "الحضور",
       "icon": "checklist"
     },
     {
@@ -370,11 +370,23 @@
     },
     "en": {
       "exportTitle": "Export the register",
-      "exportBody": "One file with every student, date and status. CSV opens in a spreadsheet; PDF is the one you print."
+      "exportBody": "One file with every student, date and status. CSV opens in a spreadsheet; PDF is the one you print.",
+      "intro1Title": "Attendance in seconds",
+      "intro1Body": "Tap Present, Absent, Late or Excused beside each name.",
+      "intro2Title": "Plan, seats and marks",
+      "intro2Body": "Your week plan, classroom seats and marking stay in the same app.",
+      "intro3Title": "Rates and warnings",
+      "intro3Body": "See the attendance rate and who needs attention, at once."
     },
     "ar": {
       "exportTitle": "تصدير السجل",
-      "exportBody": "ملف واحد فيه كل طالب والتاريخ والحالة. CSV يفتح في جدول، وPDF هو ما تطبعه."
+      "exportBody": "ملف واحد فيه كل طالب والتاريخ والحالة. CSV يفتح في جدول، وPDF هو ما تطبعه.",
+      "intro1Title": "الحضور في ثوانٍ",
+      "intro1Body": "اضغط حاضر أو غائب أو متأخر أو بعذر بجانب كل اسم.",
+      "intro2Title": "الخطة والمقاعد والتقييم",
+      "intro2Body": "خطة الأسبوع ومقاعد الصف والتقييم في التطبيق نفسه.",
+      "intro3Title": "النسبة والتنبيهات",
+      "intro3Body": "شاهد نسبة الحضور ومن يحتاج إلى متابعة، فورًا."
     }
   },
   "examples": [
@@ -1194,5 +1206,5 @@
       "examples": []
     }
   ],
-  "descriptionAr": "حقيبة المعلم ثلاث مهام يقوم بها المعلم كل أسبوع في تطبيق واحد: الخطة، والجلوس، والتقييم.\n\nتحفظ الخطة الوحدة دروساً، لكل درس هدفه ومعياره وموارده وواجبه، وتعرض الأسبوع بدقائق كل يوم. انسخ خطة الأسبوع الماضي وغيّر ما تغيّر.\n\nيرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه. وتطبع بطاقة لكل طالب، أربعاً في السطر، مرتّبة بالصف ثم بالمقعد، وهو ما يطلبه صباح الاثنين فعلاً: قصّ، ثم جولة على الغرفة.\n\nوسلّم التقييم شبكة التصحيح: المعايير في جانب، وأربعة مستويات في الأعلى، ووزن لكل معيار. ويُطبع المجموع الموزون ومعه حسابه، وهو ما تحتاجه الدرجة إذا سأل طالب أو والد.\n\n- شاشة واحدة تعرض اليوم: الدروس ودقائقها\n- خطة أسبوعية بدقائق كل يوم ونسخ خطة الأسبوع الماضي\n- شبكة جلوس بتحذيرات التفريق والمقدمة، والغرفة محسوبة\n- بطاقات مقاعد تُطبع واحدة لكل طالب، أربعاً في السطر، مرتّبة بالصف والمقعد\n- سلّم تقييم بمجموع موزون والمجموع الذي أنتجه\n- العربية والإنجليزية، دون إنترنت، وبلا حساب\n\nيحفظ التطبيق 300 قيد في السجل، وهي حصة صف من ثلاثين يُعلَّم لأسبوعين. وخطة الدروس والجلوس وسلّم التقييم بلا حد. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع حد السجل."
+  "descriptionAr": "سجّل الحضور في ثوانٍ. اضغط حاضر أو غائب أو متأخر أو بعذر بجانب كل اسم، وتتحدث النسبة وتنبيهات الغياب فورًا.\n\nاحتفظ بكل صف في مكان واحد. أضف الطلاب واحدًا واحدًا أو الصق أسماء كثيرة مرة واحدة. ابحث عن طالب، وعدّل أو احذف أي اسم، وشارك تقريرًا واضحًا.\n\nشاهد الشهر كله بنظرة واحدة. يعرض كل يوم عدد الحاضرين، ويظهر تنبيه مبكر للطالب الذي يتكرر غيابه.\n\nحقيبة المعلم موجودة أيضًا: خطة الأسبوع مع دقائق كل يوم، ومقاعد الصف مع تنبيهات الفصل والصف الأول، والتقييم مع مجموع موزون يعرض حسابه.\n\n- حضور بضغطة واحدة لكل صف\n- نسبة الحضور وتنبيهات الغياب\n- عرض الشهر وتقرير للمشاركة\n- خطة الأسبوع والمقاعد والتقييم\n- العربية والإنجليزية، دون إنترنت، وبلا حساب\n\nبياناتك تبقى على هاتفك."
 }

@@ -6,17 +6,27 @@ import '../core/billing.dart';
 import '../core/theme.dart';
 import 'artwork.dart';
 
-Future<void> showPaywall(BuildContext context) {
-  return showModalBottomSheet<void>(
+/// First paywall; closing it immediately shows the discount offer with
+/// its real products, and closing that goes back to the free app.
+Future<void> showPaywall(BuildContext context) async {
+  final bought = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (_) => const PaywallSheet(),
   );
+  if (bought == true || !context.mounted || Billing.isPro.value) return;
+  await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const PaywallSheet(discount: true),
+  );
 }
 
 class PaywallSheet extends StatefulWidget {
-  const PaywallSheet({super.key});
+  const PaywallSheet({super.key, this.discount = false});
+  final bool discount;
 
   @override
   State<PaywallSheet> createState() => _PaywallSheetState();
@@ -34,7 +44,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
   }
 
   Future<void> _load() async {
-    final packages = await Billing.packages();
+    final packages = await Billing.packages(discount: widget.discount);
     if (!mounted) return;
     setState(() {
       _packages = packages;
@@ -48,7 +58,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (ok) {
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppScope.of(context).strings.t('proThanks'))),
       );
@@ -95,9 +105,9 @@ class _PaywallSheetState extends State<PaywallSheet> {
             const SizedBox(height: 16),
             HeroArt(motif: c.spec.motif, height: 120),
             const SizedBox(height: 18),
-            Text(s.t('proTitle'), style: theme.textTheme.headlineMedium),
+            Text(widget.discount ? s.t('discountTitle') : s.t('proTitle'), style: theme.textTheme.headlineMedium),
             const SizedBox(height: 8),
-            Text(s.t('proBody'), style: theme.textTheme.bodyLarge),
+            Text(widget.discount ? s.t('discountBody') : s.t('proBody'), style: theme.textTheme.bodyLarge),
             const SizedBox(height: 14),
             _Benefit(text: s.t('proBenefit1')),
             _Benefit(text: s.t('proBenefit2')),

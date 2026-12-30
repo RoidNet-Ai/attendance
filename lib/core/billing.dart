@@ -55,7 +55,7 @@ class Billing {
   @visibleForTesting
   static List<Package>? debugPackages;
 
-  static Future<List<Package>> packages() async {
+  static Future<List<Package>> packages({bool discount = false}) async {
     if (debugPackages != null) return debugPackages!;
     if (!configured) return const [];
     try {
@@ -76,7 +76,7 @@ class Billing {
       }
 
       return [
-        for (final id in IapConfig.productIds)
+        for (final id in discount ? IapConfig.discountProductIds : IapConfig.productIds)
           if (match(id) != null) match(id)!,
       ];
     } catch (e) {

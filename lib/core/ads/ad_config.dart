@@ -44,6 +44,9 @@ class AdConfig {
   static const String _androidAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_ANDROID',
   );
+  static const String _androidAppOpenAlt = String.fromEnvironment(
+    'ADMOB_APPOPEN_ANDROID',
+  );
   static const String _iosAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_IOS',
   );
@@ -61,12 +64,40 @@ class AdConfig {
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
   static String get appId => isIos ? _iosAppId : _androidAppId;
-  static String get bannerUnitId => isIos ? _iosBanner : _androidBanner;
-  static String get interstitialUnitId =>
-      isIos ? _iosInterstitial : _androidInterstitial;
-  static String get appOpenUnitId => isIos ? _iosAppOpen : _androidAppOpen;
-  static String get nativeUnitId => isIos ? _iosNative : _androidNative;
-  static String get rewardedUnitId => isIos ? _iosRewarded : _androidRewarded;
+  // Google's public test units, proof builds only (ADMOB_PROOF, non-release).
+  static String _pick(String real, String testAndroid, String testIos) =>
+      proofMode ? (isIos ? testIos : testAndroid) : real;
+
+  static String get appIdResolved => proofMode
+      ? (isIos
+            ? 'ca-app-pub-3940256099942544~1458002511'
+            : 'ca-app-pub-3940256099942544~3347511713')
+      : appId;
+  static String get bannerUnitId => _pick(
+    isIos ? _iosBanner : _androidBanner,
+    'ca-app-pub-3940256099942544/6300978111',
+    'ca-app-pub-3940256099942544/2934735716',
+  );
+  static String get interstitialUnitId => _pick(
+    isIos ? _iosInterstitial : _androidInterstitial,
+    'ca-app-pub-3940256099942544/1033173712',
+    'ca-app-pub-3940256099942544/4411468910',
+  );
+  static String get appOpenUnitId => _pick(
+    isIos ? _iosAppOpen : _androidAppOpen,
+    'ca-app-pub-3940256099942544/9257395921',
+    'ca-app-pub-3940256099942544/5575463023',
+  );
+  static String get nativeUnitId => _pick(
+    isIos ? _iosNative : _androidNative,
+    'ca-app-pub-3940256099942544/2247696110',
+    'ca-app-pub-3940256099942544/3986624511',
+  );
+  static String get rewardedUnitId => _pick(
+    isIos ? _iosRewarded : _androidRewarded,
+    'ca-app-pub-3940256099942544/5224354917',
+    'ca-app-pub-3940256099942544/1712485313',
+  );
 
   static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
 
@@ -76,5 +107,5 @@ class AdConfig {
       _shape.hasMatch(id) && (proofMode || !id.startsWith(testPublisher));
 
   static bool get isConfigured =>
-      !captureMode && isUsable(appId) && isUsable(bannerUnitId);
+      !captureMode && isUsable(appIdResolved) && isUsable(bannerUnitId);
 }

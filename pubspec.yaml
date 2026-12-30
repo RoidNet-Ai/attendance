@@ -1,7 +1,7 @@
 name: attendance
 description: "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0
