@@ -87,6 +87,8 @@ adb shell input swipe 500 1600 500 700 350; sleep 1
 shot 08b-students; xml="$(dump_ui 08b-students)"
 if has "$xml" "Edit" || has "$xml" "تعديل"; then record PASS edit_delete_text "Edit/Delete text buttons"; else record FAIL edit_delete_text "edit button not found"; fi
 # Rewarded entry before exhaustion.
+adb shell input swipe 500 800 500 1600 350; sleep 1
+adb shell input swipe 500 800 500 1600 350; sleep 1
 adb shell input swipe 500 800 500 1600 350; sleep 1; shot 09-rewarded; xml="$(dump_ui 09-rewarded)"
 if has "$xml" "Watch a video" || has "$xml" "شاهد فيديو"; then record PASS rewarded_entry "rewarded entry visible"; else record FAIL rewarded_entry "rewarded entry not found"; fi
 size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"; h="${size#*x}"
