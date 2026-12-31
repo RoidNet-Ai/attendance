@@ -27,39 +27,19 @@ class AdConfig {
   static const bool captureMode =
       bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
-  static const String _androidAppId = String.fromEnvironment(
-    'ADMOB_APP_ID_ANDROID',
-  );
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
-  static const String _androidBanner = String.fromEnvironment(
-    'ADMOB_BANNER_ANDROID',
-  );
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
-  static const String _androidInterstitial = String.fromEnvironment(
-    'ADMOB_INTERSTITIAL_ANDROID',
-  );
-  static const String _iosInterstitial = String.fromEnvironment(
-    'ADMOB_INTERSTITIAL_IOS',
-  );
-  static const String _androidAppOpen = String.fromEnvironment(
-    'ADMOB_APP_OPEN_ANDROID',
-  );
-  static const String _androidAppOpenAlt = String.fromEnvironment(
-    'ADMOB_APPOPEN_ANDROID',
-  );
-  static const String _iosAppOpen = String.fromEnvironment(
-    'ADMOB_APP_OPEN_IOS',
-  );
-  static const String _androidNative = String.fromEnvironment(
-    'ADMOB_NATIVE_ANDROID',
-  );
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
-  static const String _androidRewarded = String.fromEnvironment(
-    'ADMOB_REWARDED_ANDROID',
-  );
-  static const String _iosRewarded = String.fromEnvironment(
-    'ADMOB_REWARDED_IOS',
-  );
+  static const String _androidAppId = String.fromEnvironment('ADMOB_APP_ID_ANDROID', defaultValue: 'ca-app-pub-1953373847953177~6227723614');
+  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS', defaultValue: 'ca-app-pub-1953373847953177~1111128309');
+  static const String _androidBanner = String.fromEnvironment('ADMOB_BANNER_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/6363454983');
+  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: 'ca-app-pub-1953373847953177/9566746553');
+  static const String _androidInterstitial = String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/6443346030');
+  static const String _iosInterstitial = String.fromEnvironment('ADMOB_INTERSTITIAL_IOS', defaultValue: 'ca-app-pub-1953373847953177/6860692163');
+  static const String _androidAppOpen = String.fromEnvironment('ADMOB_APP_OPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/3192909895');
+  static const String _androidAppOpenAlt = String.fromEnvironment('ADMOB_APPOPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/3192909895');
+  static const String _iosAppOpen = String.fromEnvironment('ADMOB_APP_OPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/2504101024');
+  static const String _androidNative = String.fromEnvironment('ADMOB_NATIVE_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/4505991569');
+  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS', defaultValue: 'ca-app-pub-1953373847953177/9814158567');
+  static const String _androidRewarded = String.fromEnvironment('ADMOB_REWARDED_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/6201528252');
+  static const String _iosRewarded = String.fromEnvironment('ADMOB_REWARDED_IOS', defaultValue: 'ca-app-pub-1953373847953177/7323038233');
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
