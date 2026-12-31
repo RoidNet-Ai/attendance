@@ -36,17 +36,20 @@ def shot(html, path, size):
     # silently changes nothing while reporting success.
     if os.path.exists(path):
         os.remove(path)
-    hp = path.replace(".png", ".html")
+    hp = os.path.abspath(path.replace(".png", ".html"))
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
+    import shutil as _shutil
+    _prof = tempfile.mkdtemp(prefix="chrome-shot-")
+    _result = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                    "--hide-scrollbars", "--force-device-scale-factor=1", "--user-data-dir=" + _prof,
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
                     "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=1500", "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
+    _shutil.rmtree(_prof, ignore_errors=True)
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        raise RuntimeError("render failed: %s rc=%s stderr=%s" % (path, _result.returncode, _result.stderr[-1000:]))
     return path
 
 
@@ -163,6 +166,7 @@ def creatives(lang, out_dir):
     """Apple header 3840x1646 and search 3840x2560 from a real capture."""
     cap = cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")
     src = os.path.join(ROOT, "test", "goldens", cap + ".png")
+    src = os.path.abspath(src)
     p = pal(); rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
