@@ -42,7 +42,7 @@ jobs:
         run: ls -l test/goldens | head -40 && echo "count=$(ls test/goldens | wc -l)"
       - name: render frames
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow numpy
           python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
           find store/screenshots -type f -name '*.png' | sort
       - uses: actions/upload-artifact@v4

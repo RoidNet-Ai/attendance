@@ -39,8 +39,8 @@ APPLE = [
                           "تصدير جاهز للإدارة بضغطة واحدة"),
     ("settings",      0, "Your records leave as a file you own",
                           "تصدير السجلات في ملف خاص بك"),
-    ("sheet",         0, "The whole class sheet, ready to print",
-                          "ورقة الفصل كاملة وجاهزة للطباعة"),
+    ("sheet",         0, "Participation and behaviour for each student",
+                          "المشاركة والسلوك لكل طالب"),
 ]
 
 PLAY = APPLE[:8]
