@@ -33,14 +33,27 @@ jobs:
           flutter-version: '3.50.3'
           channel: stable
           cache: true
+      - uses: browser-actions/setup-chrome@v1
       - name: Dependencies
         run: flutter pub get
       - name: Capture
         run: flutter test --update-goldens test/ --dart-define=CAPTURE_MODE=true
       - name: What was captured
         run: ls -l test/goldens | head -40 && echo "count=$(ls test/goldens | wc -l)"
+      - name: render frames
+        run: |
+          pip install --quiet pillow numpy
+          python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
+          find store/screenshots -type f -name '*.png' | sort
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: store-captures
-          path: test/goldens/
+          name: attendance-store-frames
+          path: |
+            test/goldens/
+            store/screenshots/app-store
+            store/screenshots/google-play
+            store/screenshots/graphics
+            store/screenshots/header
+            store/screenshots/search-ads
           if-no-files-found: error

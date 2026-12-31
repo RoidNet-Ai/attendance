@@ -36,17 +36,20 @@ def shot(html, path, size):
     # silently changes nothing while reporting success.
     if os.path.exists(path):
         os.remove(path)
-    hp = path.replace(".png", ".html")
+    hp = os.path.abspath(path.replace(".png", ".html"))
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
+    import shutil as _shutil
+    _prof = tempfile.mkdtemp(prefix="chrome-shot-")
+    _result = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                    "--hide-scrollbars", "--force-device-scale-factor=1", "--user-data-dir=" + _prof,
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
                     "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=1500", "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
+    _shutil.rmtree(_prof, ignore_errors=True)
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        raise RuntimeError("render failed: %s rc=%s stderr=%s" % (path, _result.returncode, _result.stderr[-1000:]))
     return path
 
 
@@ -158,6 +161,47 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
          cfg.SEARCH["size"])
 
 
+
+def creatives(lang, out_dir):
+    """Apple header 3840x1646 and search 3840x2560 from a real capture."""
+    cap = cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")
+    src = os.path.join(ROOT, "test", "goldens", cap + ".png")
+    src = os.path.abspath(src)
+    p = pal(); rtl = lang == "ar"
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    headline = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
+    made = 0
+    for kind, (W, H) in (("header", (3840, 1646)), ("search", (3840, 2560))):
+        phone_h = int(H * (0.80 if kind == "header" else 0.62))
+        phone_w = int(phone_h * 1170 / 2532.0)
+        head_size = 150 if len(headline) < 46 else (128 if len(headline) < 62 else 108)
+        html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:%dpx;height:%dpx;overflow:hidden;font-family:%s}
+.g{position:relative;width:%dpx;height:%dpx;overflow:hidden;background:linear-gradient(135deg,%s 0%%,%s 70%%,%s 100%%);color:#fff}
+.brand{position:absolute;inset-inline-start:220px;top:150px;display:flex;align-items:center;gap:26px}
+.dot{width:96px;height:96px;border-radius:30px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.bname{font-size:56px;font-weight:700;color:rgba(255,255,255,.95)}
+h1{position:absolute;inset-inline-start:220px;top:330px;width:%dpx;font-size:%dpx;font-weight:800;line-height:1.18}
+.dev{position:absolute;inset-inline-end:220px;top:%dpx;width:%dpx;height:%dpx;border-radius:64px;overflow:hidden;background:%s;box-shadow:0 60px 160px rgba(0,0,0,.38)}
+.dev img{display:block;width:%dpx}
+</style></head><body><div class="g">
+<div class="brand"><div class="dot">%s</div><span class="bname">%s</span></div>
+<h1>%s</h1><div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+            lang, "rtl" if rtl else "ltr", fonts_css(rtl), W, H, fam, W, H,
+            p.primary, p.deep, darken(p.deep, 0.22), int(W * 0.44), head_size,
+            int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
+            p.paper, phone_w, icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
+        if kind == "header":
+            out = os.path.join(os.path.dirname(out_dir), "header", lang, "header.png")
+        else:
+            out = os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png")
+        shot(html, out, (W, H)); made += 1
+    return made
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -192,6 +236,7 @@ def main():
             # search image in the folder that takes one 1024x500 file.
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
+            made += creatives(lang, os.path.join(args.out, "graphics"))
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
 
