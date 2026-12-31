@@ -83,6 +83,11 @@ Arabic:
     EN  Mark attendance with one tap. Rates, warnings, month view, plan, seats and marking.
     AR  سجّل الحضور بضغطة واحدة. النسبة والتنبيهات وعرض الشهر والخطة والمقاعد والتقييم.
 
+### What's New
+
+    EN  Mark attendance with one tap, see rates and absence warnings, plan the week, arrange seats and mark with clear arithmetic.
+    AR  سجّل الحضور بضغطة واحدة، وتابع النسبة وتنبيهات الغياب، وخطط الأسبوع ورتّب المقاعد وقيّم بحساب واضح.
+
 ### Description
 
 The App Store description is the Google Play full description above, in the same

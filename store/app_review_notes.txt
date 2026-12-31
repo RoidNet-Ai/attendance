@@ -1,0 +1,40 @@
+Teacher Kit: Plan, Seat, Mark - App Review notes
+
+Purpose: a teacher's register and classroom kit. Mark attendance in
+seconds (Present, Absent, Late, Excused), see the attendance rate,
+absence warnings and a month view, keep a week plan with minutes per
+day, arrange classroom seating with keep-apart and front-row warnings,
+and mark work with a weighted total that shows its arithmetic.
+
+No account or sign-in, and no demo account exists: everything is
+reachable immediately after the short onboarding. All classes,
+students and records stay on the device; there is no server, no sync
+and no student accounts.
+
+How to review: finish onboarding (one question per page), close the
+paywall to see the discount offer, close that to reach home. Add a
+class and students one by one or paste many names at once, then mark
+attendance with one tap per student. The month view, plan, seats and
+marking tools are on the bottom tabs. Every student and record can be
+edited or deleted, and a clear report can be shared.
+
+Free tier: the basic version keeps 300 register entries; classes,
+students, plan, seats and marking are usable. A rewarded ad is offered
+before the limit is reached.
+
+What Pro unlocks: removes all ads and lifts the register-entry limit.
+Products: pro_weekly, pro_monthly, pro_yearly, pro_lifetime, plus
+pro_yearly_discount and pro_lifetime_discount on the discount offer
+shown after closing the first paywall. Apple product ids carry the
+com.roidnet.attendance prefix; the paywall shows the live store price
+for each product. Restore Purchases is on the paywall.
+
+External services: RevenueCat for purchases, Google AdMob for
+non-personalized ads (banner, interstitial, app open, native,
+rewarded). No App Tracking Transparency prompt and no tracking. No
+analytics and no AI.
+
+Regional differences: Arabic UI shows a WhatsApp contact button;
+English UI shows a support email button first (info@roidnet.com).
+Content is otherwise the same worldwide. English and Arabic with full
+RTL and Latin digits.
