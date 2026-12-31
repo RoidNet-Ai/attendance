@@ -538,6 +538,13 @@ class _AttendancePageState extends State<AttendancePage> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 14),
+                if (!Billing.isPro.value)
+                  OutlinedButton.icon(
+                    onPressed: () => _reward(c),
+                    icon: const Icon(Icons.play_circle_fill),
+                    label: Text(s.t('attReward')),
+                  ),
                 if (_showFirstHelp) ...[
                   const SizedBox(height: 14),
                   Card(
@@ -559,13 +566,6 @@ class _AttendancePageState extends State<AttendancePage> {
                     ),
                   ),
                 ],
-                const SizedBox(height: 14),
-                if (!Billing.isPro.value)
-                  OutlinedButton.icon(
-                    onPressed: () => _reward(c),
-                    icon: const Icon(Icons.play_circle_fill),
-                    label: Text(s.t('attReward')),
-                  ),
                 const SizedBox(height: 14),
                 NativeAdCard(lang: c.arabic ? 'ar' : 'en'),
                 if (visible.isEmpty)
