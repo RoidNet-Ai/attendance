@@ -2,6 +2,8 @@
 # Written by scripts/art_manifest.py --write; checked by --check.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
+store/icon-1024.png	bfc50d810e4450981130cf6ecb884305f229b0ed50433c37ec001666954f6e54
+store/icon-512.png	e8d3ade53f0f34108a30d38df5609f2426b42c1ce1ae99858cf9e67c94d716cc
 store/screenshots/app-store/ar/01.png	3d8418e4bc284bfbf1cc40aab380277ec72437cd3570d451576826f53ec7c471
 store/screenshots/app-store/ar/02.png	2b6dbc61986891f0d63867977a485636cf420b04547d43022ceee1e175a85b03
 store/screenshots/app-store/ar/03.png	b6457378577256a4b9562fb4602e1d6305ed405194c6b31f1a999a1f72d9855b
