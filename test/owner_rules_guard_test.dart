@@ -57,6 +57,25 @@ void main() {
     }
   });
 
+  test('discount sheet reads the discount offering, no template residue', () {
+    final billing = read('lib/core/billing.dart');
+    expect(billing, contains('discountOfferingId'));
+    expect(billing, isNot(contains('freeVehicles')));
+    expect(read('lib/core/iap_config.dart'), isNot(contains('mileage')));
+    expect(File('lib/core/guest_summary.dart').existsSync(), isFalse);
+    expect(File('lib/core/year_summary.dart').existsSync(), isFalse);
+  });
+
+  test('settings version matches pubspec, rate uses official review UI', () {
+    final pubspec = read('pubspec.yaml');
+    final version =
+        RegExp(r'version: ([0-9.]+)').firstMatch(pubspec)!.group(1);
+    expect(read('lib/ui/settings_page.dart'), contains("value: '$version'"));
+    expect(read('lib/core/review_prompt.dart'), contains('requestReview'));
+    expect(read('lib/ui/settings_page.dart'),
+        contains('ReviewPrompt.openStoreListing'));
+  });
+
   test('contact by market, number never shown as text', () {
     final settings = read('lib/ui/settings_page.dart');
     expect(settings, contains('contactEmail'));
