@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app_config.dart';
 import '../core/billing.dart';
+import '../core/review_prompt.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
@@ -183,7 +184,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.1.0'),
+              FactRow(label: s.t('version'), value: '1.1.2'),
               FactRow(label: s.t('packageLabel'), value: c.spec.package),
             ],
           ),
@@ -226,12 +227,10 @@ class SettingsPage extends StatelessWidget {
                 ),
               ],
               TextButton.icon(
-                onPressed: () => launchUrl(
-                  Uri.parse(
-                    'https://play.google.com/store/apps/details?id=${c.spec.package}',
-                  ),
-                  mode: LaunchMode.externalApplication,
-                ),
+                // Official store review UI first, store page as fallback;
+                // the old button opened Google Play even on iOS.
+                onPressed: () =>
+                    ReviewPrompt.openStoreListing(c.spec.package),
                 icon: const Icon(Icons.star_outline),
                 label: Text(s.t('rateApp')),
               ),
