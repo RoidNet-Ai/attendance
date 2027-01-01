@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart';
 
-/// What this app sells. One thing: a one-time lifetime unlock.
+/// What this app sells: Pro, as weekly/monthly/yearly subscriptions or a
+/// one-time lifetime unlock, with a real discount pair shown when the first
+/// paywall is closed.
 ///
-/// The app has no server and nothing recurring to pay for, and a mileage log
-/// is the user's own record, so a subscription would be rent on their own
-/// data. Free stays what it was promised: unlimited manual logging, every
-/// rate, CSV and PDF reports, no account, offline. The unlock takes the ads
-/// away and lifts the one-vehicle limit.
+/// Free stays generous: one-tap marking, classes, month view, absence
+/// warnings, shareable report and backup/restore, up to 300 register
+/// entries (a rewarded video adds 50 more). Pro removes the ads and lifts
+/// the register limit. No account, offline, data stays on the phone.
 ///
 /// The RevenueCat SDK key comes from the build (RC_ANDROID_KEY / RC_IOS_KEY,
 /// the same defines the rest of the fleet uses). No key in this file: an
@@ -16,6 +17,7 @@ class IapConfig {
 
   static const String entitlementId = 'pro';
   static const String defaultOfferingId = 'default';
+  static const String discountOfferingId = 'discount';
 
   /// Fleet naming: `pro_<period>` on Google Play, and the same id behind the
   /// bundle prefix on the App Store. Billing matches either shape.
