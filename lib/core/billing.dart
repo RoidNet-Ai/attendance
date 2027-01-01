@@ -18,9 +18,6 @@ class Billing {
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
-
   static bool get gating => !isPro.value;
 
   static Future<void> start() async {
@@ -60,8 +57,15 @@ class Billing {
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final offering = offerings.getOffering(IapConfig.defaultOfferingId) ??
-          offerings.current;
+      // The discount products live in their own offering; reading only the
+      // default offering made the discount sheet empty when they were not
+      // duplicated there.
+      final offering = discount
+          ? (offerings.getOffering(IapConfig.discountOfferingId) ??
+              offerings.getOffering(IapConfig.defaultOfferingId) ??
+              offerings.current)
+          : (offerings.getOffering(IapConfig.defaultOfferingId) ??
+              offerings.current);
       final available = offering?.availablePackages ?? const <Package>[];
       Package? match(String id) {
         for (final p in available) {
